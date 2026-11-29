@@ -4,23 +4,28 @@
 > El Documento Maestro manda sobre la arquitectura; este archivo solo dice en qué paso vamos.
 > Cada tarea tiene un **criterio de cierre** medible: si no se cumple, la tarea no está cerrada.
 
-**Última actualización:** 23-nov-2026 (hoja de energía del esquemático revisada contra los datasheets; guía v4.4)
+**Última actualización:** 29-nov-2026 (hoja 1 del esquemático verificada contra su netlist; guía v4.6)
 
 ## Cómo retomar (leer primero en un chat nuevo)
 
-**Para el siguiente chat (23-nov-2026): revisar la hoja 2 (`usb_charging`) del esquemático contra sus datasheets.** Así se hizo la hoja de energía y así se repite:
-1. Leer la sección 5 de la guía (`hardware/guia_esquematico/guia_esquematico.html`) y `hardware/datasheets/README.md`.
-2. Exportar la netlist del archivo del usuario (solo lectura; KiCad puede estar abierto):
+**Siguiente (H1): el usuario dibuja la hoja 2 (`usb_charging.kicad_sch`, sección 5 de la guía) y después se revisa contra su netlist**, igual que la hoja 1.
+- **Hoja 1 (`1_power`): terminada y verificada contra su netlist el 29-nov-2026** (`hardware/auditoria_guia_v3.md`, sección 9). ERC: 1 error esperado ("Input Power pin not driven" en `+3V3`, se va al poner el CH340C, cuyo `V3` es `power_out`) y 19 advertencias `pin_to_pin` de las piezas importadas. No hay que tocarla salvo que la hoja 2 lo pida.
+- **Antes de dibujar la hoja 2, el usuario decide las dos PROPUESTAS de la v4.5** (auditoría, sección 8): pin 5 del USBLC6 a `+3V3` con C23 de 100 nF, en lugar de `VBUS`; R30 de 1.5 Ω en serie con C7. Si las acepta, cambiar `PROPUESTA` por `DECIDIDO` en la guía.
+- Ya puestos en la hoja 1 y que la hoja 2 reutiliza: `VBUS`, `+3V3` y `GND` son **símbolos de energía** (tecla P); `BATP` y las demás redes de energía son etiquetas globales. `VBUS` ya tiene su `PWR_FLAG`: no se repite en la hoja 2. **No poner** `PWR_FLAG` en `BATP` ni en `+3V3` (A11).
+- El proyecto de KiCad (`hardware/dash_nodo/`) está en `.gitignore` "hasta que el esquemático esté revisado". Decisión del usuario: cuándo meterlo al repo.
+
+Cómo se revisa una hoja (así se hicieron la 1 y la 2):
+1. Leer la sección de la guía (`hardware/guia_esquematico/guia_esquematico.html`) y `hardware/datasheets/README.md`.
+2. Exportar la netlist y el ERC del archivo del usuario (solo lectura; KiCad puede estar abierto). Funcionó el 28 y el 29-nov:
    `"/mnt/c/Users/aagus/AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe" sch export netlist --format kicadxml -o "$(wslpath -w <scratchpad>/net.xml)" "$(wslpath -w hardware/dash_nodo/dash_nodo.kicad_sch)"`
-   Las hojas son `energy.kicad_sch` y `usb_charging.kicad_sch`; al 22-nov, `usb_charging` estaba vacía.
-3. Comparar cada pieza contra la hoja **del fabricante de su código LCSC** (ya están en `hardware/datasheets/2_usb_carga/`: USB-C HRO, USBLC6-2SC6, TP4056 Top Power, CH340C, MMBT3904, LED). Revisar la revisión de cada hoja: la copia de LCSC puede ser vieja (pasó con el TPS63021).
-4. Registrar el resultado como en `hardware/auditoria_guia_v3.md`, sección 7 (tabla pieza por pieza, hallazgos retirados, lo que no resuelven las hojas), corregir la guía, subir la versión y regenerar el PDF. El usuario hace los commits.
-   Puntos ya conocidos para la hoja 2: el TP4056 ya se revisó (16-nov: 3 kΩ dan ~370 mA, I = 1100 V / R); el sobretiro al enchufar el USB con C7 cerámico (máximo absoluto de VCC del TP4056: 8 V; ver qué sujeta el USBLC6 en VBUS); el pin R232 del CH340C; CC1/CC2 con 5.1 kΩ.
-   **La hoja de energía no está terminada de cablear** (usuario, 23-nov): faltan R4/J7 (VSYS → VBB; sin ellos VBB no tiene fuente), el divisor de batería, el NTC de placa, C5, y cambiar C19 a `C_Polarized` (v4.4). El usuario la termina después; volver a exportar la netlist cuando lo diga.
+   `... sch erc --severity-all -o "$(wslpath -w <scratchpad>/erc.txt)" ...` y `... sch export pdf ...` para ver la hoja (pasarla a PNG con pymupdf del `.venv`).
+   Los `PWR_FLAG` y los símbolos de energía no salen en la netlist: se ven en el `.kicad_sch` (lib_id `power:*`) o en el ERC.
+3. Comparar cada pieza contra la hoja **del fabricante de su código LCSC** y revisar la revisión de la hoja (la de LCSC puede ser vieja: TPS63021, USBLC6). Comparar también los pines del símbolo y la huella de KiCad.
+4. Registrar como en la auditoría, secciones 7–9; corregir la guía, subir la versión y regenerar el PDF. El usuario hace los commits.
 
 Dónde quedó todo al 26-oct-2026:
 - **Hecho y documentado:** Exp. 0 y 0b, sensor (barridos, corrida larga con vidrio y **al cielo abierto, S2b**), Documento Maestro **v2.3**, página del coach (W1), guía del esquemático v2, ADR-013.
-- **El usuario está haciendo:** el esquemático en KiCad (H1) con `hardware/guia_esquematico/guia_esquematico.pdf`, ya en la **v4.4** (23-nov-2026; v4 del 12-nov: auditoría y ADR-014; v4.2: VINA sin unir a VIN; v4.3: hoja de energía contra datasheets, R3 = 1 kΩ; v4.4: C19 de polímero). La PCB no se manda a fabricar antes del Experimento 1.
+- **El usuario está haciendo:** el esquemático en KiCad (H1) con `hardware/guia_esquematico/guia_esquematico.pdf`, ya en la **v4.6** (29-nov-2026; v4 del 12-nov: auditoría y ADR-014; v4.2: VINA sin unir a VIN; v4.3: hoja de energía contra datasheets, R3 = 1 kΩ; v4.4: C19 de polímero; v4.5: hoja 2 contra datasheets; v4.6: hoja 1 contra su netlist, `PWR_FLAG` en el VCC del DW01A). La PCB no se manda a fabricar antes del Experimento 1.
 - **Lo siguiente en banco, en este orden:**
   1. **E1**: riel de 3.3 V con osciloscopio.
   2. **Experimento 1**: necesita un segundo sensor cableado al nodo. Ahora tiene una pregunta concreta: el cambio de fase de ~9.9 ms en cada cruce (sensor, sección 12.5).
@@ -39,7 +44,7 @@ Cómo correr lo que ya existe:
 |---|---|---|---|
 | E1 | Riel de 3.3 V del hub con osciloscopio bajo carga S3 (guía, sección 8) (requiere: Hub del 0b en modo ráfagas + teléfonos; batería y módulo buck-boost para la corrida 4) | Vmin de 3V3 medido en las 4 corridas; criterio propuesto ≥ 3.1 V con batería; predicción escrita antes | Siguiente en banco |
 | S3 | Experimento 1 (dos sensores, misma puerta). Sketches, análisis y procedimiento en `experimentos/exp1/` (15-nov-2026). Predicción: la del Maestro 16.3; el usuario no agrega. Lugar: cielo abierto, como S2b | σ_exp1 medida contra la predicción escrita (9.5 / 10.7 ms), con el control de interferencia hecho antes y la corrida válida según `procedimiento.md` | Siguiente en banco: falta cableado y montaje (usuario) |
-| H1 | Esquemático de la placa de nodo en KiCad (`hardware/dash_nodo/`); lo dibuja el usuario con la **guía v4** para KiCad 10, con hoja de referencia rápida (`hardware/guia_esquematico/guia_esquematico.pdf`, ADR-013, ADR-014) | ERC sin errores y revisión contra "Cómo lo revisamos" (sección 9 de la guía) | En curso (usuario). Hoja de energía: buck-boost, protección y carga compartida cableados y verificados contra la netlist (22-nov); faltan R4/J7, divisor, NTC, C5 y el cambio de C19. Siguiente: revisar la hoja 2 contra sus datasheets |
+| H1 | Esquemático de la placa de nodo en KiCad (`hardware/dash_nodo/`); lo dibuja el usuario con la **guía v4** para KiCad 10, con hoja de referencia rápida (`hardware/guia_esquematico/guia_esquematico.pdf`, ADR-013, ADR-014) | ERC sin errores y revisión contra "Cómo lo revisamos" (sección 9 de la guía) | En curso (usuario). Hoja 1 (`1_power`) completa y verificada contra su netlist (29-nov, guía v4.6). Hoja 2 revisada contra datasheets en la guía (v4.5, 23-nov); siguiente: el usuario decide las 2 PROPUESTAS, la dibuja y se compara su netlist |
 
 ## Siguiente
 
@@ -82,6 +87,8 @@ Experimento 1 → Experimento 2 (sol y alcance) → ruteo y fabricación de la P
 
 | Fecha | Qué | Evidencia |
 |---|---|---|
+| 29-nov-2026 | **Hoja 1 (`1_power`) del esquemático verificada contra su netlist (guía v4.6).** Todas las conexiones coinciden con la sección 4 de la guía; símbolos y huellas importados (FS8205A, TPS63021, L1) contra su hoja. Corregido por el usuario: el − de C5 iba a una etiqueta `VDD` suelta (ahora GND); `VBUS` y `+3V3` como símbolos de energía; `PWR_FLAG` completos; hoja renombrada a `1_power`. Guía: `PWR_FLAG` en el VCC del DW01A (faltaba en A11). ERC: 1 error esperado (`+3V3` sin el CH340C) | `hardware/auditoria_guia_v3.md` sección 9 |
+| 23-nov-2026 | **Guía v4.5: hoja 2 (USB y carga) contra datasheets.** Sin netlist (la hoja estaba vacía): se revisó la guía. Hallazgo: el pull-up interno de D+ del CH340C (alimentado de +3V3) alimentaría `VBUS` por el diodo interno del USBLC6 (~2.2 V estimado) y dejaría a Q7 medio apagado en campo (VGS ≈ −1.1 a −1.4 V contra un umbral de −0.5 a −1.3 V). PROPUESTA: pin 5 del USBLC6 a +3V3 con C23 (figura 15 de ST). PROPUESTA: R30 de 1.5 Ω en serie con C7 contra el sobretiro al enchufar (TP4056 p. 13). Sin PWR_FLAG en BATP ni +3V3 (choque de `power_out`). R232 del CH340C puede quedar al aire. Huella del USB-C de KiCad: ranuras de 1.2 mm contra 1.4 mm de la hoja HRO | `hardware/auditoria_guia_v3.md` sección 8; `hardware/datasheets/README.md` |
 | 23-nov-2026 | **Guía v4.4: C19 de polímero.** El bulk de 47 µF de entrada del TPS63021 pasa de cerámico (sin justificar) a polímero de tántalo Panasonic 10TPE47MAZB (C147768), como pide TI (8.2.2.4). Tántalo MnO2 descartado: su hoja pide 1/3 del nominal en baja impedancia y falla en corto | `hardware/auditoria_guia_v3.md` sección 7; `hardware/datasheets/1_energia/` |
 | 22-nov-2026 | **Carpeta de datasheets** por hoja del esquemático, una hoja por código LCSC, con índice de qué se verificó. La copia de LCSC del TPS63021 es la rev. E (VINA unida a VIN); se guarda la rev. I de TI | `hardware/datasheets/README.md` |
 | 16-nov-2026 | **Hoja de energía contra datasheets (guía v4.2 y v4.3).** VINA del TPS63021 sin unir a VIN (tarjeta de evaluación SLVU365 y rev. I de la hoja). R3 del DW01A de 2 kΩ a 1 kΩ (PUOLOP y H&M). Retirado: "TD va a OD" (era el contorno del integrado). Corregidos en el texto: caída del B5819W (hasta 0.6 V) y carga con 3 kΩ (~370 mA) | `hardware/auditoria_guia_v3.md` sección 7; commit `a77928d` |

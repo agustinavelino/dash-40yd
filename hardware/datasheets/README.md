@@ -33,12 +33,12 @@ Descargadas el 22-nov-2026 desde la página de LCSC de cada código, salvo donde
 
 | Ref | Pieza | Fabricante | LCSC | Archivo | Revisión de la hoja | Verificado | También en |
 |---|---|---|---|---|---|---|---|
-| J3 | TYPE-C-31-M-12 | HRO | C165948 | `TYPE-C-31-M-12_HRO_C165948.pdf` | — | pendiente | |
-| U3 | USBLC6-2SC6 | ST | C7519 | `USBLC6-2SC6_ST_C7519.pdf` | — | pendiente | |
-| U4 | TP4056 | Top Power | C16581 | `TP4056_TopPower_C16581.pdf` | REV 2.4 | 16-nov: CE, capacitores, LED, TEMP 45–80 %, I = 1100 V / RPROG | |
-| U5 | CH340C | WCH | C84681 | `CH340C_WCH_C84681.pdf` | — | pendiente | |
-| Q3, Q4 | MMBT3904 | JSCJ | C20526 | `MMBT3904_JSCJ_C20526.pdf` | — | pendiente | Q6 (hoja 4) |
-| D2 | KT-0603R (LED rojo) | KENTO | C2286 | `KT-0603R_KENTO_C2286.pdf` | — | pendiente | D4 (hoja 4) |
+| J3 | TYPE-C-31-M-12 | HRO | C165948 | `TYPE-C-31-M-12_HRO_C165948.pdf` | 2020-12-08 | 23-nov: pines; huella de KiCad con ranuras de 1.2 mm (la hoja pide 1.4) y postes de Ø 0.65 (la hoja: 0.60) | |
+| U3 | USBLC6-2SC6 | ST | C7519 | `USBLC6-2SC6_ST_C7519.pdf` | **Rev 5, oct-2011 (vieja; bajar la vigente de st.com a mano)** | 23-nov: pinout, topología con diodos a VBUS (2.1), figura 15; pin 5 pasa a +3V3 (guía v4.5) | |
+| U4 | TP4056 | Top Power | C16581 | `TP4056_TopPower_C16581.pdf` | REV 2.4 | 16-nov: CE, capacitores, LED, TEMP 45–80 %, I = 1100 V / RPROG. 23-nov: pinout contra el símbolo; 1.5 Ω en serie con el cerámico de VCC (p. 13); TEMP 43–45 / 80–82 % | |
+| U5 | CH340C | WCH | C84681 | `CH340C_WCH_C84681.pdf` | V3C (2024) | 23-nov: pinout, R232 con pull-down interno, figura 7.6, VCC 3.1–3.6 V, −20 a 70 °C | |
+| Q3, Q4 | MMBT3904 | JSCJ | C20526 | `MMBT3904_JSCJ_C20526.pdf` | Rev 2.1 | 23-nov: pinout 1 B, 2 E, 3 C; VEBO 6 V | Q6 (hoja 4) |
+| D2 | KT-0603R (LED rojo) | KENTO | C2286 | `KT-0603R_KENTO_C2286.pdf` | A.0, 2018 | 23-nov: VF 1.8–2.4 V, IF máx. 25 mA | D4 (hoja 4) |
 
 ## 3_esp32 (hoja 3)
 

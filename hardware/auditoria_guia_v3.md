@@ -113,3 +113,77 @@ Otra revisión leyó en la página 3 de la hoja de PUOLOP que TD va unido a OD. 
 - Temperatura del FS8205A, del PTC y del inductor dentro del gabinete.
 
 Fuentes adicionales: hojas de datos enlazadas desde las páginas de LCSC de cada código de la tabla (consultadas el 16-nov-2026); PUOLOP DW01A en <https://cdn.promelec.ru/upload/items/2024/07/19/PUOLOP-DW01A_.pdf>; H&M DW01A en <https://hmsemi.com/downfile/DW01A.PDF>; TI SLVU365 (TPS63020EVM-487).
+
+## 8. Revisión de la hoja 2 (`2_usb_charging`) contra las hojas de datos (23-nov-2026, guía v4.5)
+
+El archivo `usb_charging.kicad_sch` del usuario estaba **vacío** el 23-nov (solo el encabezado), así que no hubo netlist que comparar: se revisó lo que la guía (sección 5) pide dibujar, contra la hoja del fabricante de cada código LCSC (`hardware/datasheets/2_usb_carga/`) y contra los símbolos y huellas de KiCad 10 instalados. La comparación contra la netlist queda para cuando el usuario dibuje la hoja.
+
+| Pieza (LCSC) | Hoja consultada | Qué se comprobó | Resultado |
+|---|---|---|---|
+| USBLC6-2SC6 (C7519, ST) | ST Doc ID 11265 **rev. 5 (oct-2011)** | Pinout SOT23-6 (1/6 I/O1, 2 GND, 3/4 I/O2, 5 VBUS) contra el símbolo de KiCad; topología interna (2.1); VBR ≥ 6 V a 1 mA (sin máximo); figuras 14 y 15 | Pinout bien. **Cambio: pin 5 a `+3V3` con 100 nF (C23), no a `VBUS`** (ver abajo). La hoja es vieja; ST tiene revisiones posteriores y st.com bloquea la descarga automática: bajarla a mano |
+| TP4056 (C16581, Top Power) | Top Power rev. 2.4, p. 3, 5, 7, 10, 13 | Pinout contra el símbolo `TP4056-42-ESOP8` (1 TEMP … 8 CE, 9 EPAD); aplicación típica 1 (LED rojo en CHRG, verde en STDBY, 1 kΩ desde VCC); TEMP 43–45 % / 80–82 %; p. 13, capacitor de VCC | Bien en conexiones. **Cambio: R30 de 1.5 Ω en serie con C7**, como pide la p. 13 contra el sobretiro al enchufar. Ventana del NTC con tolerancias: ~1.5–4 °C y ~39–41 °C |
+| CH340C (C84681, WCH) | WCH CH340DS1 **V3C** (2024) | Pinout SOP-16 contra el símbolo de KiCad; R232 (pull-down interno); pin 7 "must be suspended"; pin 8 OUT# en lotes nuevos; UD+/UD− sin resistencias; 7.6 (misma fuente que el microcontrolador); 6.3 (3.3 V); 6.1 (temperatura); baudios | Bien. **Resuelto lo que la guía dejaba abierto:** R232 puede quedar al aire. El conexionado de la guía es el de la figura 7.6. Límites nuevos en la guía: VCC 3.1–3.6 V; operación −20 a 70 °C (−40 a 85 °C en lotes que empiezan con 4). 921 600 baud está en la lista; error de transmisión < 1.2 %, tolerancia de recepción ~2 % |
+| TYPE-C-31-M-12 (C165948, HRO) | Dibujo HRO, 2020-12-08 | Tabla de pines (A6/B6 DP, A7/B7 DN, A5/B5 CC, A8/B8 SBU); huella recomendada contra `USB_C_Receptacle_HRO_TYPE-C-31-M-12` de KiCad 10; 5 A, 20 V, −30 a 80 °C | Pines bien. **Huella:** posiciones iguales, pero las ranuras de la carcasa del lado de la orilla miden 0.6 × 1.4 mm en la hoja y 0.6 × 1.2 mm en KiCad, y los postes Ø 0.60 contra Ø 0.65. Se corrige antes de rutear (guía, sección 10) |
+| MMBT3904 (C20526, JSCJ) | JSCJ rev. 2.1 | Pinout 1 B, 2 E, 3 C contra `Q_NPN_BEC`; VEBO 6 V | Bien. En el auto-reset la unión B-E ve hasta 3.3 V en inversa (DTR bajo, RTS alto), debajo de 6 V |
+| KT-0603R (C2286, KENTO) | KENTO A.0, 2018 | VF 1.8–2.4 V a 20 mA; IF máx. 25 mA; VR 5 V | Bien. D2 con 1 kΩ desde 5 V y VOL ≤ 0.6 V: ~2.5–3 mA. D4 (hoja 5) con 100 Ω desde 3.3 V: ≤ ~15 mA, debajo de 25 mA |
+
+### Hallazgo principal: el CH340C alimentaba `VBUS` por dentro del USBLC6 (confirmado con las hojas; el voltaje es estimado)
+
+La cadena, pieza por pieza:
+
+1. El CH340C trae el pull-up de D+ por dentro (WCH, 5.1: *"built-in USB pull-up resistor"*) y no tiene pin para detectar VBUS. Se alimenta de `+3V3` (figura 7.6), así que el pull-up está activo siempre que el sistema esté encendido, haya USB o no.
+2. El USBLC6 tiene un diodo de cada I/O a su pin 5 (ST, 2.1: *"rail to rail topology"*, V<sub>CL+</sub> = V<sub>TRANSIL</sub> + V<sub>F</sub>). Con el pin 5 en `VBUS`, D+ a 3.3 V empuja corriente hacia `VBUS`.
+3. Sin USB, la única carga de `VBUS` es R28 (10 kΩ) en paralelo con R23 + NTC (~16.8 kΩ a 25 °C); el TP4056 está por debajo de su UVLO. **Estimado:** (3.3 − ~0.6) V × 6.3 kΩ / (6.3 + 1.5) kΩ ≈ **2.2 V** en `VBUS`, con ~0.3 mA del riel de 3.3 V.
+4. Esos 2.2 V están en el gate de Q7 (ADR-014). Con la celda a 3.3–3.6 V, V<sub>GS</sub> ≈ −1.1 a −1.4 V. El umbral del AO3401A es de −0.5 a −1.3 V (hoja de AOS) y su R<sub>DS(on)</sub> solo está especificada hasta −2.5 V. Q7 queda medio apagado durante buena parte de la descarga, y la corriente del sistema pasa por su diodo interno: ~0.7 V perdidos y, a 0.6 A, ~0.4 W en un SOT-23 (R<sub>θJA</sub> 100–125 °C/W). Es justo el modo de campo: sistema encendido, sin USB.
+
+**Corrección (PROPUESTA, guía v4.5):** el pin 5 del USBLC6 a `+3V3` con 100 nF (C23). Los diodos sujetan D+/D− a 3.3 V + V<sub>F</sub>, el pull-up nunca los hace conducir y nada alimenta `VBUS`. La misma hoja de ST conecta así ese pin en la figura 15 (al voltaje del transceptor, con 100 nF). Con el interruptor apagado no hay pull-up, así que el host no maneja las líneas y nada entra a `+3V3` por ahí. Se pierde el zener del USBLC6 sobre `VBUS`: lo cubre R30 (siguiente punto), y la descarga electrostática en `VBUS` la absorbe C7 (estimado: 8 kV × 150 pF = 1.2 µC en 10 µF son ~0.12 V).
+Alternativa no elegida: un protector de dos líneas sin diodo hacia VBUS; habría que elegir pieza y revisar su hoja.
+Prueba en la primera placa: `VBUS` con el interruptor encendido y sin cable. Predicción ~0 V; criterio propuesto < 0.3 V.
+
+### Sobretiro al enchufar el USB (pendiente de la sección 7)
+
+Con el interruptor apagado, que es como se carga normalmente, D6 no ve nada detrás del interruptor abierto y en `VBUS` solo queda C7, cerámico. La hoja del TP4056 (p. 13) lo advierte: *"high voltage transients can be generated … connecting the charger input to a live power source. Adding a 1.5 Ω resistor in series with a ceramic capacitor will minimize start-up voltage transients."* **Estimado** con un cable de ~1 µH y ~0.2 Ω: ζ ≈ 0.3 y un pico de ~6.8 V, debajo de los 8 V del TP4056 pero con poco margen. Con R30 de 1.5 Ω, ζ ≈ 2.7 (sobreamortiguado). Con el interruptor encendido, el pico pasa por D6 a `VBB` (máximo del TPS63021: 7 V), donde C19 (polímero) lo amortigua. **Corrección (PROPUESTA):** R30 de 1.5 Ω en serie con C7. Se mide en la primera placa (guía, sección 10; criterio propuesto: pico < 7 V).
+
+### ERC: dos `PWR_FLAG` que chocan
+
+En KiCad 10, el pin `BAT` del TP4056 y el `V3` del CH340C son de tipo `power_out`. La guía pedía `PWR_FLAG` en `BATP` y en `+3V3`; dos `power_out` en la misma red son error de ERC. **Corrección:** sin `PWR_FLAG` en esas dos redes (A11, sección 9 y hoja de referencia). En modo 3.3 V, `V3` en realidad es una entrada (WCH 5.1), pero para el ERC basta con que esa red ya tenga un `power_out`.
+
+### Hallazgos retirados
+
+- **"El auto-reset pelea con el DTR# como pin de configuración"** (WCH 5.1: DTR# se lee al enumerar; con 4.7 kΩ a GND pide más corriente al host). Con el circuito de la DevKitC, DTR# queda arriba (por Q4 desde RTS# o por sí solo), que es la configuración por omisión. No cambia nada.
+- **"El CH340C necesita los dos 100 nF o solo uno"**: la figura 7.6 dibuja exactamente dos (C41 y C42) con `V3` unido a `VCC`. Se quedan los dos.
+
+### Lo que estas hojas no resuelven
+
+- El voltaje real de `VBUS` sin USB (depende de la V<sub>F</sub> del USBLC6 a ~0.3 mA, que la hoja no da) y el sobretiro real al enchufar (depende del cable). Ambos se miden en la primera placa.
+- Si el fabricante ensambla la carcasa de inserción del USB-C en el mismo paso que lo SMD, y a qué costo (H2).
+- Qué lote de CH340C se recibe (determina si su límite es 70 u 85 °C).
+- Revisión vigente de la hoja del USBLC6 (la de LCSC es la rev. 5 de 2011).
+
+Fuentes: hojas de `hardware/datasheets/2_usb_carga/` (descargadas de LCSC el 22-nov-2026); AOS AO3401A rev. 3.1 (`1_energia/`); símbolos `Battery_Management`, `Interface_USB`, `Power_Protection`, `Connector` y `Transistor_BJT` y huella `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12` de KiCad 10 (instalación local, 23-nov-2026).
+
+## 9. Hoja de energía (`1_power`) contra la netlist del archivo del usuario (28 y 29-nov-2026, guía v4.6)
+
+La hoja ya estaba completa (R4/J7, divisor de batería, NTC de placa, C5 y C19 como `C_Polarized`). Se exportó la netlist con `kicad-cli` (archivo guardado el 29-nov a las 09:00) y se comparó, red por red, contra la sección 4 de la guía. También se compararon los símbolos y las huellas importados contra su hoja de datos.
+
+| Bloque | Qué se comprobó | Resultado |
+|---|---|---|
+| J1, Q1, F1, D1 | J1.1 `VBAT`, J1.2 `BAT-`; Q1 D a `VBAT`, S a F1, G a `BAT-` por R1; F1 a `BATP`; D1 pin 1 (cátodo; el símbolo hereda de SM6T6V8A) a `BATP` | Bien |
+| U1 DW01A, Q2 FS8205A | VCC por R2 a `BATP` y C1 a `BAT-`; GND a `BAT-`; OD → G1, OC → G2; CS → R3 → GND; TD al aire. S1 a `BAT-`, S2 a GND, drenajes (2 y 5) solo entre sí. Símbolo `dash:FS8205A` y huella SOT-23-6 de EasyEDA con la numeración estándar (1 frente a 6, 3 frente a 4) | Bien |
+| Q7, D6, R28 | Q7 D a `BATP`, S a `VPATH`, G a `VBUS`; D6 ánodo a `VBUS`, cátodo a `VPATH`; R28 de `VBUS` a GND | Bien (el diodo interno de Q7 no pasa el USB a la celda) |
+| J2, R4, J7 | J2 de `VPATH` a `VSYS`; R4 (DNP) y J7 en paralelo de `VSYS` a `VBB` | Bien |
+| U2 TPS63021, L1 | Pines del símbolo y de la huella `VSON-14…TI_DSJ` (pad 15 = almohadilla) contra SLVS916I rev. I, p. 4; VIN, EN y PS/SYNC a `VBB`; VINA solo a C4; FB y VOUT a `+3V3`; PG al aire | Bien |
+| C2, C3, C19, C20–C22, C5 | Entrada y salida del TPS63021; C19 con el + en `VBB`; C5 con el + en `3V3_MOD` | **Corregido por el usuario:** el − de C5 estaba en una etiqueta `VDD` (al aire); ahora va a GND |
+| R5, R6, C6; R29, TH1, C18 | Divisor de `VSYS` a `VBAT_ADC`; NTC de placa con R29 desde `+3V3` en `TEMP_ADC` | Bien |
+| L1 (huella) | `dash:IND-SMD_L5.0-W5.0_1` contra el patrón recomendado de CENKER (p. 2, CKCS5040: G 1.8, H 4.2, F 1.4 mm) | Aceptable: pads de 1.8 × 4.2 mm con separación de 1.6 mm (la hoja recomienda 1.4) |
+
+Cambios hechos por el usuario durante la revisión: `VBUS` y `+3V3` pasaron de etiqueta global a símbolo de energía (sección 2 de la guía); la hoja se renombró de `1_energy` a `1_power`; `PWR_FLAG` en `VBUS`, `VPATH`, `VSYS`, `VBB`, `3V3_MOD` y en el VCC del DW01A; cables sueltos y extremos fuera de la rejilla de 1.27 mm corregidos. Se probó papel A5 y se regresó a A4 (quedaba amontonado).
+
+**ERC final:** 1 error y 19 advertencias. El error es "Input Power pin not driven" en `+3V3`: esperado, se va cuando el CH340C (pin `V3`, `power_out`) entre en la hoja 2. Las 19 advertencias son `pin_to_pin` de los pines `unspecified` que trae easyeda2kicad (U2 y Q2); son inofensivas.
+
+**Hueco de la guía (corregido en la v4.6):** la lista de `PWR_FLAG` de A11 no incluía el VCC del DW01A, que llega por R2 y daba el único error de ERC de la hoja.
+
+### Lo que la netlist no resuelve
+- La polaridad del cable real de la celda contra J1 (pin 1 = +): se revisa con multímetro en el portapilas.
+- Que la serigrafía de C19, C5, D1 y D6 marque el pad 1 (+ o cátodo): se revisa en el editor de PCB.
+- Los campos `LCSC` de todas las piezas siguen vacíos (H2).
