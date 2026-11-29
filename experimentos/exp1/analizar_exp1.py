@@ -52,19 +52,21 @@ def traza(campos):
 
 
 def leer(ruta):
-    R, H, N, S = [], [], [], None
+    R, H, N, S, I = [], [], [], None, None
     malas = 0
     with open(ruta, encoding="utf-8", errors="replace") as f:
         for linea in f:
             linea = linea.strip()
-            if not linea or linea.startswith("#") or linea[0] not in "RHNS":
+            if not linea or linea.startswith("#") or linea[0] not in "IRHNS":
                 continue
             if not checksum_ok(linea):
                 malas += 1
                 continue
             c = linea.rpartition("*")[0].split(",")
             try:
-                if c[0] == "R":
+                if c[0] == "I":
+                    I = int(c[1])
+                elif c[0] == "R":
                     R.append({"t": int(c[2]), "offset": int(c[3]), "rtt": int(c[4]), "pongs": int(c[5])})
                 elif c[0] == "H":
                     e = {"k": int(c[1]), "ciclo": int(c[2]), "cue": int(c[3]), "t": int(c[4]), "offset": int(c[5])}
@@ -80,7 +82,7 @@ def leer(ruta):
                     S = dict(zip(claves, (int(v) for v in c[1:])))
             except (ValueError, IndexError):
                 malas += 1
-    return R, H, N, S, malas
+    return R, H, N, S, I, malas
 
 
 def emparejar(H, N):
@@ -132,7 +134,7 @@ def main():
     ap.add_argument("--sigma0-us", type=float, default=168.0, help="sigma del Exp. 0 (us)")
     a = ap.parse_args()
 
-    R, H, N, S, malas = leer(a.crudo)
+    R, H, N, S, I, malas = leer(a.crudo)
     print(f"Archivo: {a.crudo}")
     print(f"Lineas descartadas por checksum o formato: {malas}")
     if S:
@@ -161,6 +163,17 @@ def main():
     if seqs:
         faltan = (seqs[-1] - seqs[0] + 1) - len(seqs)
         print(f"Nodo: seq {seqs[0]}..{seqs[-1]}, mensajes que no llegaron al hub: {faltan}")
+
+    # --- parpadeo previo (30 s): ahi el usuario acomoda el montaje, no cuenta ---
+    if I:
+        off_ref = R[0]["offset"] if R else (H[0]["offset"] if H else 0)
+        H_prev = [h for h in H if h["ciclo"] < 0]
+        N_prev = [n for n in N if n["t"] - off_ref < I]
+        H = [h for h in H if h["ciclo"] >= 0]
+        N = [n for n in N if n["t"] - off_ref >= I]
+        print(f"Excluidas por caer en el parpadeo previo: hub {len(H_prev)}, nodo {len(N_prev)}")
+    else:
+        print("AVISO: no hay linea I; no se excluye el parpadeo previo")
 
     # --- pares ---
     pares, uH, uN = emparejar(H, N)

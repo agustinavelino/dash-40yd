@@ -44,6 +44,8 @@ uint8_t macNodo[] = {0xB0, 0xCB, 0xD8, 0xCA, 0x11, 0xF0};
 #define PIN_SDA     21
 #define PIN_SCL     22
 #define PIN_XSHUT   17
+#define PIN_LED     2       // LED azul de la placa
+#define PIN_CUE     18      // LED externo (solo cableado en el hub)
 #define IMP_MS      25
 #define BUDGET_US   20000
 #define N_FASE      150
@@ -181,6 +183,16 @@ void setup() {
   if (!soyHub) return;                         // el nodo trabaja en loop()
 
   // ---------------- hub ----------------
+  // Identificacion fisica: el hub parpadea 5 s con su LED azul (GPIO2) y el
+  // LED externo (GPIO18). Si el externo no parpadea, el LED esta cableado a
+  // la placa equivocada (el nodo) y hay que pasarlo al hub antes de la corrida.
+  pinMode(PIN_LED, OUTPUT); pinMode(PIN_CUE, OUTPUT);
+  for (int i = 0; i < 20; i++) {
+    digitalWrite(PIN_LED, i % 2); digitalWrite(PIN_CUE, i % 2);
+    delay(250);
+  }
+  digitalWrite(PIN_LED, LOW); digitalWrite(PIN_CUE, LOW);
+
   Ctl r;
   Serial.println("# esperando al nodo...");
   while (!comando(2, r)) delay(500);

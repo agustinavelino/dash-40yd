@@ -29,7 +29,9 @@
 //   interpolacion del flanco (9.5) sin otra corrida.
 //
 // CRUCES GUIADOS (referencia registrada, ver feedback del 24-oct)
-//   LED (GPIO18 externo y GPIO2): parpadeo rapido PREVIO_MS = preparate.
+//   LED (GPIO18 externo y GPIO2): parpadeo rapido PREVIO_MS = preparate
+//   (30 s, a pedido del usuario: tiempo para acomodarse junto al montaje;
+//   las detecciones de ese rato quedan con ciclo -1 y el analisis las excluye).
 //   Despues, N_CICLOS ciclos de CUE_PERIODO_MS; encendido CUE_ENCENDIDO_MS
 //   = un cruce. Cada deteccion guarda el ciclo y si el LED estaba encendido.
 //   El resync periodico (cada >= 30 s) solo se lanza al final del ciclo,
@@ -38,7 +40,7 @@
 //   de su lectura. Solo cambia CUANDO se llama a hacerResync, no el algoritmo.
 //
 // SALIDA (diferida, regla 5; cada linea con checksum *HH)
-//   R = rafagas de resync, H = detecciones del hub, N = detecciones del
+//   I = inicio de los ciclos, R = rafagas de resync, H = detecciones del hub, N = detecciones del
 //   nodo recibidas por ESP-NOW, S = resumen, y al final "# fin".
 //   El emparejamiento por proximidad (+-100 ms, regla 12) y la sigma los
 //   hace analizar_exp1.py sobre el crudo, no el firmware.
@@ -49,7 +51,7 @@
 //   LED: GPIO18 -> 330 ohm -> anodo, catodo -> GND
 //   Sin cable entre placas: hablan solo por ESP-NOW.
 //
-// Logger: --fin "^# fin$" --max-s 1100 --idle-s 1000 (calla ~13 min).
+// Logger: --fin "^# fin$" --max-s 1100 --idle-s 1000 (calla ~13.5 min).
 // Libreria: "VL53L1X" de Pololu 1.3.1
 // =====================================================================
 
@@ -89,7 +91,7 @@ uint8_t macNodo[] = {0xB0, 0xCB, 0xD8, 0xCA, 0x11, 0xF0};  // MAC STA del nodo
 // --- cruces guiados [exp1] ---
 #define PIN_LED     2
 #define PIN_CUE     18
-#define PREVIO_MS   4000    // parpadeo rapido: preparate
+#define PREVIO_MS   30000   // parpadeo rapido: preparate (30 s)
 #define CUE_PERIODO_MS   3500
 #define CUE_ENCENDIDO_MS 1000
 #define RESYNC_DESDE_MS  2300   // ventana del ciclo donde se permite el resync
@@ -177,6 +179,7 @@ volatile uint32_t nColaLlena = 0;
 
 // --- cruces guiados ---
 uint32_t tCue0 = 0, tFin = 0;
+int64_t  tInicioCiclos = 0;   // [exp1] reloj del hub al empezar el ciclo 0 (fin del parpadeo)
 int16_t  cicloAct = -1;
 uint8_t  cueAct = 0;
 enum { ARRANQUE, CORRIENDO, COLA, TERMINADO } fase = ARRANQUE;
@@ -367,6 +370,10 @@ void imprimirResultados() {
   Serial.printf("# exp1 hub | IMP %d ms | umbral %d mm | N_LIBRE %d | traza %d+1+%d | ciclos %d de %d ms (LED %d ms)\n",
                 IMP_MS, UMBRAL_MM, N_LIBRE, PRE, POST, N_CICLOS, CUE_PERIODO_MS, CUE_ENCENDIDO_MS);
 
+  Serial.println("# I,t_inicio_ciclos_us,previo_ms   (antes de esto todo es parpadeo previo)");
+  snprintf(l, sizeof(l), "I,%lld,%d", (long long)tInicioCiclos, PREVIO_MS);
+  lineaConChecksum(l);
+
   Serial.println("# R,k,t_hub_us,offset_us,rtt_us,pongs");
   for (int k = 0; k < nR; k++) {
     snprintf(l, sizeof(l), "R,%d,%lld,%lld,%lld,%u", k, (long long)regR[k].t,
@@ -489,6 +496,7 @@ void loop() {
       digitalWrite(PIN_LED, p); digitalWrite(PIN_CUE, p);
       return;
     }
+    if (tInicioCiclos == 0) tInicioCiclos = esp_timer_get_time();
     int32_t ciclo = rel / CUE_PERIODO_MS;
     int32_t enCiclo = rel % CUE_PERIODO_MS;
     if (ciclo >= N_CICLOS) {

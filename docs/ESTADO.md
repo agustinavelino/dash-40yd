@@ -4,7 +4,7 @@
 > El Documento Maestro manda sobre la arquitectura; este archivo solo dice en qué paso vamos.
 > Cada tarea tiene un **criterio de cierre** medible: si no se cumple, la tarea no está cerrada.
 
-**Última actualización:** 29-nov-2026 (hoja 1 del esquemático verificada contra su netlist; guía v4.6)
+**Última actualización:** 29-nov-2026 (Experimento 1 aprobado: σ por sensor 7.73 ms; hoja 1 del esquemático verificada; guía v4.6)
 
 ## Cómo retomar (leer primero en un chat nuevo)
 
@@ -43,7 +43,6 @@ Cómo correr lo que ya existe:
 | # | Tarea | Criterio de cierre | Estado |
 |---|---|---|---|
 | E1 | Riel de 3.3 V del hub con osciloscopio bajo carga S3 (guía, sección 8) (requiere: Hub del 0b en modo ráfagas + teléfonos; batería y módulo buck-boost para la corrida 4) | Vmin de 3V3 medido en las 4 corridas; criterio propuesto ≥ 3.1 V con batería; predicción escrita antes | Siguiente en banco |
-| S3 | Experimento 1 (dos sensores, misma puerta). Sketches, análisis y procedimiento en `experimentos/exp1/` (15-nov-2026). Predicción: la del Maestro 16.3; el usuario no agrega. Lugar: cielo abierto, como S2b | σ_exp1 medida contra la predicción escrita (9.5 / 10.7 ms), con el control de interferencia hecho antes y la corrida válida según `procedimiento.md` | Siguiente en banco: falta cableado y montaje (usuario) |
 | H1 | Esquemático de la placa de nodo en KiCad (`hardware/dash_nodo/`); lo dibuja el usuario con la **guía v4** para KiCad 10, con hoja de referencia rápida (`hardware/guia_esquematico/guia_esquematico.pdf`, ADR-013, ADR-014) | ERC sin errores y revisión contra "Cómo lo revisamos" (sección 9 de la guía) | En curso (usuario). Hoja 1 (`1_power`) completa y verificada contra su netlist (29-nov, guía v4.6). Hoja 2 revisada contra datasheets en la guía (v4.5, 23-nov); siguiente: el usuario decide las 2 PROPUESTAS, la dibuja y se compara su netlist |
 
 ## Siguiente
@@ -55,7 +54,7 @@ Cómo correr lo que ya existe:
 
 ## Después
 
-Experimento 1 → Experimento 2 (sol y alcance) → ruteo y fabricación de la PCB (cuando estén E1, H2 y el Exp. 2) → firmware de producto (binario único, rol por jumpers) → embeber la webapp (W2) → Experimento 3 (gabinete) → Experimento 4 (campo) → nube.
+Experimento 2 (sol y alcance) → ruteo y fabricación de la PCB (cuando estén E1, H2 y el Exp. 2) → firmware de producto (binario único, rol por jumpers) → embeber la webapp (W2) → Experimento 3 (gabinete) → Experimento 4 (campo) → nube.
 
 ## Decisiones abiertas
 
@@ -80,13 +79,16 @@ Experimento 1 → Experimento 2 (sol y alcance) → ruteo y fabricación de la P
   - 12.1 y 12.2: carga compartida, que cambia "los 5 V solo van al cargador".
   - 12.1: buzzer en las 4 unidades, NTC de placa y header de programación.
   - 18: agregar el ADR-014.
+  - **Del Exp. 1:** 6 (cuantización medida: 7.73 ms por sensor, cota superior); 9.2 (la ranura es propia de cada chip, 0.76 % entre dos; la rejilla no se mueve con el salto de fase); 9.5 (interpolación: no aplica con blanco plano; la ventana previa a la detección es la ranura nominal, apoyado pero sin validar el sesgo); 16.3 (resultado; un sensor por placa en su propio bus, aclarar el párrafo de XSHUT "en el mismo bus"; control de interferencia); 0.2 (firmeza: cuantización pasa a medida).
   - 11.2, 12.4 y 17: regla de carga. Se propone "no cargar en campo, al sol ni mojado" en lugar de "no cargar con el gabinete cerrado". **Falta que el usuario la confirme.**
-- **Nuevo (S2b): cambio de fase de ~9.9 ms en cada cruce.** Sin blanco, el INT va ~9.9 ms adelantado; la primera muestra válida llega en la fase con blanco (29/29 cruces al cielo, 30/31 con vidrio). Si la ventana de cuantización de la detección es el intervalo completo (~33.2 ms), σ por sensor ≈ 9.6 ms en vez de 6.73 ms. **No medido:** lo mide el Experimento 1; su predicción escrita (9.5 / 10.7 ms) no se ajusta.
+- **Cambio de fase de ~9.9 ms en cada cruce (S2b): resuelto por el Exp. 1 (29-nov-2026).** Aparece en ~90 % de los cruces, pero la rejilla de muestreo no se mueve; solo el INT llega antes cuando no hay blanco. La ventana de 33.2 ms queda refutada (σ_exp1 sería 13.6 ms; se midió 10.93).
+- **Del Exp. 1, pendientes sin decisión:** (a) el periodo de muestreo es propio de cada chip (23.227 contra 23.404 ms, 0.76 %): caracterizar la cadencia de cada sensor de producto al armarlo; (b) la interpolación del flanco (9.5) no se pudo medir con una cartulina plana: hace falta un blanco con rampa de distancia (Exp. 3 o 4); (c) ~3.8 ms por sensor no son cuantización (cartulina que se dobla, cobertura parcial del haz, diferencias entre chips) y no se separaron.
 
 ## Hecho
 
 | Fecha | Qué | Evidencia |
 |---|---|---|
+| 29-nov-2026 | **S3: Experimento 1 APROBADO. σ_exp1 = 10.93 ms (IC 95 % 9.98–11.82) → σ por sensor 7.73 ms** (presupuesto ±10 ms, margen 1.3×). 215 pares en 220 ciclos, 0 pérdidas, corrida válida. Predicción escrita: 10.7 ms dentro del IC, 9.5 fuera; la hipótesis de S2b (13.6 ms) queda refutada. Distribución triangular (curtosis 2.55): domina la cuantización. Hallazgos: el periodo difiere 0.76 % entre los dos chips, y la rejilla de cada uno sigue sin moverse durante el cielo (fase predicha con < 1 ms en 206/214 cruces); el diente de sierra de la serie es aliasing. Control de interferencia: Δ media ≤ 0.9 mm. Sesgo −2.77 ms por el montaje | `experimentos/exp1/experimento1_resultados.md`; `exp1_2026-11-29.txt` |
 | 29-nov-2026 | **Hoja 1 (`1_power`) del esquemático verificada contra su netlist (guía v4.6).** Todas las conexiones coinciden con la sección 4 de la guía; símbolos y huellas importados (FS8205A, TPS63021, L1) contra su hoja. Corregido por el usuario: el − de C5 iba a una etiqueta `VDD` suelta (ahora GND); `VBUS` y `+3V3` como símbolos de energía; `PWR_FLAG` completos; hoja renombrada a `1_power`. Guía: `PWR_FLAG` en el VCC del DW01A (faltaba en A11). ERC: 1 error esperado (`+3V3` sin el CH340C) | `hardware/auditoria_guia_v3.md` sección 9 |
 | 23-nov-2026 | **Guía v4.5: hoja 2 (USB y carga) contra datasheets.** Sin netlist (la hoja estaba vacía): se revisó la guía. Hallazgo: el pull-up interno de D+ del CH340C (alimentado de +3V3) alimentaría `VBUS` por el diodo interno del USBLC6 (~2.2 V estimado) y dejaría a Q7 medio apagado en campo (VGS ≈ −1.1 a −1.4 V contra un umbral de −0.5 a −1.3 V). PROPUESTA: pin 5 del USBLC6 a +3V3 con C23 (figura 15 de ST). PROPUESTA: R30 de 1.5 Ω en serie con C7 contra el sobretiro al enchufar (TP4056 p. 13). Sin PWR_FLAG en BATP ni +3V3 (choque de `power_out`). R232 del CH340C puede quedar al aire. Huella del USB-C de KiCad: ranuras de 1.2 mm contra 1.4 mm de la hoja HRO | `hardware/auditoria_guia_v3.md` sección 8; `hardware/datasheets/README.md` |
 | 23-nov-2026 | **Guía v4.4: C19 de polímero.** El bulk de 47 µF de entrada del TPS63021 pasa de cerámico (sin justificar) a polímero de tántalo Panasonic 10TPE47MAZB (C147768), como pide TI (8.2.2.4). Tántalo MnO2 descartado: su hoja pide 1/3 del nominal en baja impedancia y falla en corto | `hardware/auditoria_guia_v3.md` sección 7; `hardware/datasheets/1_energia/` |
