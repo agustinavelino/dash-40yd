@@ -2,7 +2,7 @@
 BOARD=(100,50,150,130)
 EDGE_OK=['J3']
 POWER={'+3V3','3V3_MOD','VBAT','BAT-','BATP','VBUS','VPATH','VSYS','VBB','Net-(L1-Pad1)','Net-(L1-Pad2)','Net-(Q1-S)'}
-RESERVE=[(100.5,105.5,113.5,118.5,'BZ1 >=12mm')]
+RESERVE=[]  # la reserva de BZ1 (100.5,105.5)-(113.5,118.5) ya la ocupa BZ1 (2-dic-2026)
 P={
 'H1':(104,54,0),'H2':(146,54,0),'H3':(104,126,0),'H4':(146,126,0),
 'U6':(126,61,0),
@@ -40,6 +40,7 @@ P={
 'C16':(133.0,121.0,90),'C17':(131.5,106.0,0),
 'J6':(148.1,84.0,0),
 'Q6':(116.5,112.0,0),'D5':(116.5,116.0,0),
+'BZ1':(107.0,112.0,0),  # buzzer magnetico C409843, centro de la antigua reserva; pad 1 (+3V3) a la izquierda
 }
 tp_e=['TP1','TP2','TP3','TP4','TP5','TP6','TP7','TP8','TP9']
 for i,t in enumerate(tp_e): P[t]=(123.8+i*2.6,96.6,0)

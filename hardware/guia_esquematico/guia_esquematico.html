@@ -66,10 +66,10 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
 <body>
 
 <h1>Guía del esquemático — placa de nodo DASH</h1>
-<div class="sub">Para dibujarlo en <b>KiCad 10</b> · versión 4.11, 2 de diciembre de 2026 · Fuente: Documento Maestro v2.3 (11.2, 12, 15.1), ADR-013 (módulo soldado, ensamblado por el fabricante), ADR-014 (carga compartida) y la auditoría de la v3 (<code>hardware/auditoria_guia_v3.md</code>)</div>
+<div class="sub">Para dibujarlo en <b>KiCad 10</b> · versión 4.12, 2 de diciembre de 2026 · Fuente: Documento Maestro v2.3 (11.2, 12, 15.1), ADR-013 (módulo soldado, ensamblado por el fabricante), ADR-014 (carga compartida) y la auditoría de la v3 (<code>hardware/auditoria_guia_v3.md</code>)</div>
 
 <div class="caja">
-  <h3>Qué cambió en la versión 4 (4.1 a 4.11)</h3>
+  <h3>Qué cambió en la versión 4 (4.1 a 4.12)</h3>
   <ul style="margin:0">
     <li><b>TPS63021 completo según su hoja de datos</b>: PS/SYNC, VINA y PG; salida de 3 × 22 µF y entrada de 2 × 10 µF + 47 µF (la v3 sugería 10 µF).</li>
     <li><b>Carga compartida</b> (ADR-014): con USB, el sistema se alimenta del USB y la carga termina bien. Se programa sin celda.</li>
@@ -88,6 +88,7 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
     <li><b>v4.9:</b> hojas 4 (<code>4_sensor</code>) y 5 (<code>5_ui_test</code>) dibujadas y revisadas (auditoría, sección 12): el esquemático queda completo, con ERC en 0 errores. J7 (pads I_MEAS de la hoja 1) se marca DNP, como ya pedía A8. Se definen los 15 test points, y BZ1 queda sin huella hasta elegir la pieza.</li>
     <li><b>v4.10:</b> huellas comparadas contra la hoja de cada pieza (auditoría, sección 13; paso 1–2 de P1). J3 pasa a una copia corregida de la USB-C (<code>dash:USB_C_Receptacle_HRO_TYPE-C-31-M-12_C165948</code>: pads de señal, ranuras y postes según HRO). Q2 pasa a <code>Package_TO_SOT_SMD:SOT-23-6</code>. C5 pasa a <code>CP_EIA-7343-40_Kemet-Y</code> (mismos pads; el 6TPB470M mide 3.8 mm de alto). En <code>dash.pretty</code>: pads de L1 a la separación de la hoja (1.4 mm), pasta y vías térmicas del TPS63021 según TI, y courtyard rehecho en todas las importadas.</li>
     <li><b>v4.11:</b> al crear la PCB (auditoría, sección 14), U4 y U6 pasan a copias de sus huellas de KiCad con las vías térmicas de 0.3 mm en lugar de 0.2, el taladro estándar de JLCPCB: <code>dash:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias0.3</code> y <code>dash:ESP32-WROOM-32UE_Via0.3</code>.</li>
+    <li><b>v4.12:</b> BZ1 elegido: buzzer magnético pasivo de 12 mm <b>Fengming YS-MBZ12085C03R16</b> (C409843; 3 V, bobina de 16 ± 4 Ω, 50 mA máx., 85 dB mín. a 10 cm). Huella propia <code>dash:Buzzer_Magnetic_D12mm_P6.5mm_Fengming_YS-MBZ12085C03R16_C409843</code> (patas Ø 0.6 a 6.5 mm, taladro 1.0). La hoja dice que <b>solo admite soldadura manual</b>. <b>R26 pasa de 1 kΩ a 330 Ω</b> (C23138) para que Q6 sature a 50 mA (auditoría, sección 16). D5 se queda como rueda libre.</li>
   </ul>
 </div>
 
@@ -533,8 +534,8 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
 <table class="piezas">
   <tr><th>Ref</th><th>Qué es</th><th>Símbolo</th><th>Huella</th><th>Valor</th><th>LCSC</th></tr>
   <tr><td>D4 · R25</td><td>LED indicador</td><td>Device:<wbr>LED · Device:<wbr>R</td><td>LED_<wbr>0603 · R_<wbr>0603</td><td>RED · 100</td><td>C2286 · C22775</td></tr>
-  <tr><td>BZ1</td><td>Buzzer (en las 4)</td><td>Device:<wbr>Buzzer</td><td>vacía hasta elegir la pieza (v4.9); se importa a <code>dash:</code></td><td>BUZZER</td><td>≥ 12 mm, 2–4 kHz, pasivo; el MLT-5030 (C95297) es de 5 mm <span class="e x">PENDIENTE</span></td></tr>
-  <tr><td>Q6 · R26</td><td>Driver del buzzer</td><td>Transistor_<wbr>BJT:<wbr>MMBT3904 · Device:<wbr>R</td><td>(la trae) · R_<wbr>0603</td><td>MMBT3904 · 1k</td><td>C20526 · C21190</td></tr>
+  <tr><td>BZ1</td><td>Buzzer (en las 4)</td><td>Device:<wbr>Buzzer</td><td>dash:<wbr>Buzzer_<wbr>Magnetic_<wbr>D12mm_<wbr>P6.5mm_<wbr>Fengming_<wbr>YS-MBZ12085C03R16_<wbr>C409843 (v4.12)</td><td>YS-MBZ12085C03R16</td><td>C409843 · magnético pasivo de 12 mm, 2048 Hz; pin 1 = + a <code>+3V3</code>. <b>Soldadura manual</b> (la hoja prohíbe la ola) <span class="e f">DECIDIDO</span></td></tr>
+  <tr><td>Q6 · R26</td><td>Driver del buzzer</td><td>Transistor_<wbr>BJT:<wbr>MMBT3904 · Device:<wbr>R</td><td>(la trae) · R_<wbr>0603</td><td>MMBT3904 · 330 (v4.12; era 1k)</td><td>C20526 · C23138</td></tr>
   <tr><td>D5</td><td>Rueda libre (si el buzzer es magnético)</td><td>Diode:<wbr>1N4148W</td><td>(la trae) Diode_<wbr>SMD:<wbr>D_<wbr>SOD-123</td><td>1N4148W</td><td>C81598 · Basic</td></tr>
   <tr><td>SW4 · SW5 · C16 · C17</td><td>Botones A y B (DNP)</td><td>Switch:<wbr>SW_<wbr>MEC_<wbr>5G · Device:<wbr>C</td><td>dash:<wbr> (como SW1) · C_<wbr>0603</td><td>BTN_A · BTN_B · 100nF</td><td>C318884 · C14663</td></tr>
   <tr><td>J6</td><td>Header de programación (DNP)</td><td>Connector_<wbr>Generic:<wbr>Conn_<wbr>01x06</td><td>Connector_<wbr>PinHeader_<wbr>2.54mm:<wbr>PinHeader_<wbr>1x06_<wbr>P2.54mm_<wbr>Vertical</td><td>PROG</td><td>sin LCSC (se suelda a mano si hace falta)</td></tr>
@@ -610,13 +611,13 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
   <tr><td>Medición del riel de 3.3 V (sección 8)</td><td>Bulk, desacoplo, PTC</td><td>Corridas 1–4 con el osciloscopio</td></tr>
   <tr><td>Existencias del TPS63021 (184 piezas el 29-oct)</td><td>Buck-boost o su encapsulado</td><td>Revisar al cotizar; si no alcanza, buscar equivalente y registrar el cambio</td></tr>
   <tr><td>Disponibilidad y costo en el catálogo del fabricante</td><td>Piezas equivalentes, presupuesto (Maestro 15.2)</td><td>Códigos LCSC y cotización de 5 placas ensambladas</td></tr>
-  <tr><td>Huellas importadas (FS8205A, TPS63021, inductor, botones, DIP, buzzer)</td><td>Footprints</td><td><b>Cerrado el 2-dic (v4.10)</b>: comparadas contra su hoja y corregidas (auditoría, sección 13). Queda el buzzer, sin pieza</td></tr>
+  <tr><td>Huellas importadas (FS8205A, TPS63021, inductor, botones, DIP, buzzer)</td><td>Footprints</td><td><b>Cerrado el 2-dic (v4.10)</b>: comparadas contra su hoja y corregidas (auditoría, sección 13). El buzzer, el 2-dic (v4.12, auditoría 16)</td></tr>
   <tr><td>Huella del USB-C (la de KiCad)</td><td>Footprint de J3</td><td>Comparada el 23-nov contra la hoja de HRO (C165948, 2020): posiciones iguales, pero las dos ranuras de la carcasa del lado de la orilla miden 0.6 × <b>1.4</b> mm en la hoja y 0.6 × <b>1.2</b> mm en KiCad, y los dos postes de ubicación miden Ø 0.60 contra Ø 0.65. <b>Ajustada el 2-dic (v4.10)</b>: copia en <code>dash.pretty</code> con ranuras, postes y además los pads de señal (1.14 mm, de −4.24 a −3.10 mm; KiCad: 1.45 mm) según la hoja; auditoría, sección 13. Las patas de la carcasa son de inserción: confirmar con el fabricante que la ensambla</td></tr>
   <tr><td><code>VBUS</code> sin USB, con el sistema encendido</td><td>Pin 5 del USBLC6 (v4.5)</td><td>Medir <code>VBUS</code> con el interruptor encendido y sin cable. Predicción: ~0 V con el pin 5 en <code>+3V3</code>; ~2.2 V (estimado) si se hubiera dejado en <code>VBUS</code>. Criterio propuesto: &lt; 0.3 V <span class="e p">PROPUESTA</span></td></tr>
   <tr><td>Sobretiro al enchufar el USB con el interruptor apagado</td><td>R30, C7</td><td>Osciloscopio en <code>V_CC</code> del TP4056, disparo por flanco de subida, enchufando 10 veces con el cable más largo que se vaya a usar. Criterio propuesto: pico &lt; 7 V (máximo absoluto del TP4056: 8 V) <span class="e p">PROPUESTA</span></td></tr>
   <tr><td>I2C a 400 kHz</td><td>Poblar o no las resistencias DNP</td><td>Cerrado para la v0.1: el módulo trae 10 kΩ (medido) y basta a 100 kHz. Solo se reabre si se quiere 400 kHz</td></tr>
-  <tr><td>Piezas sin código LCSC todavía (D6 a verificar, 22 µF, R9 de 3 kΩ, NTC de 100 kΩ, buzzer)</td><td>BOM</td><td>H2. Si no hay NTC de 100 kΩ, usar el de 10 kΩ con el divisor alimentado desde un GPIO (sección 4)</td></tr>
-  <tr><td>Buzzer</td><td>Pieza, huella y orificio del gabinete</td><td>Elegir uno ≥ 12 mm; criterio propuesto: se escucha a 15 m con ruido de entrenamiento</td></tr>
+  <tr><td>Piezas sin código LCSC todavía (D6 a verificar, 22 µF, R9 de 3 kΩ, NTC de 100 kΩ)</td><td>BOM</td><td>H2. Si no hay NTC de 100 kΩ, usar el de 10 kΩ con el divisor alimentado desde un GPIO (sección 4)</td></tr>
+  <tr><td>Buzzer</td><td>Orificio del gabinete; volumen en campo</td><td>Pieza y huella cerradas el 2-dic (C409843, v4.12). Falta el orificio del gabinete y la prueba con el gabinete cerrado: se escucha a 15 m con ruido de entrenamiento <span class="e p">PROPUESTA</span></td></tr>
   <tr><td>Flash N4 contra N8</td><td>Variante del módulo</td><td>Medir el binario del hub cuando esté definido su firmware y decidir la OTA</td></tr>
   <tr><td>Consumo con el interruptor apagado</td><td>TVS (D1) y diodo D6</td><td>Medirlo en la primera placa. El SMAJ5.0A especifica hasta 800 µA de fuga a 5 V (LCSC C10758); a 4.2 V debería ser mucho menor, pero no hay dato. Criterio propuesto: ≤ 20 µA <span class="e p">PROPUESTA</span></td></tr>
   <tr><td>Header de expansión (GPIO libres a pads sin poblar)</td><td>Un conector más</td><td>Decisión pendiente del usuario (auditoría, sección 2)</td></tr>

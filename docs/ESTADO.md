@@ -4,7 +4,7 @@
 > El Documento Maestro manda sobre la arquitectura; este archivo solo dice en qué paso vamos.
 > Cada tarea tiene un **criterio de cierre** medible: si no se cumple, la tarea no está cerrada.
 
-**Última actualización:** 2-dic-2026 (P1, pasos 1–5: huellas corregidas, PCB de 4 capas, colocación en 50 × 80 mm sin choques; falta la revisión del usuario y la serigrafía; guía v4.11)
+**Última actualización:** 2-dic-2026 (P1: huellas, PCB de 4 capas, colocación en 50 × 80 mm y BZ1 colocado: paridad esquemático ↔ PCB en 0; R26 = 330 Ω; celda sin portapilas (opción A); falta la serigrafía; guía v4.12. Camino a la orden de fabricación en "Después")
 
 ## Cómo retomar (leer primero en un chat nuevo)
 
@@ -12,7 +12,7 @@
 
 **Siguiente, en paralelo:**
 1. **R1: revisión externa con Codex.** Instrucciones en `hardware/REVISION_CODEX.md`. Conexiones, piezas contra hojas de datos, veredicto de las PROPUESTAS, buzzer y códigos LCSC. Codex deja `hardware/revision_codex_resultados.md` y `hardware/lcsc_propuesta.csv`; después se decide con el usuario qué se aplica.
-2. **P1: huellas y colocación de la PCB** (tabla "Siguiente"). **Pasos 1–2 hechos el 2-dic** (auditoría, sección 13). Cambian J3 (USB-C corregida en `dash.pretty`), Q2 (SOT-23-6 de KiCad) y C5 (7343-40), además de los pads de L1, la pasta y las vías del TPS63021 y los courtyards de todas las importadas. **Sección B hecha el 2-dic** (auditoría, sección 14): 4 capas (decisión del usuario), contorno de 50 × 70 mm, M3 en las esquinas, plano GND en In1, reglas de JLCPCB y clase Power. U4 y U6 pasan a vías de 0.3 mm (guía v4.11). DRC: 0 errores; paridad: solo BZ1. F8 comprobado por el usuario: sin cambios (solo BZ1 y las pestañas MP de los JST, auditoría 14). **Sección C hecha el 2-dic** (auditoría 15): colocación sin choques; **el contorno pasa a 50 × 80 mm** (en 50 × 70 no cupo), pendiente de que el usuario lo confirme. DRC: 0 errores, solo avisos de serigrafía. Planos en `hardware/export/dash_nodo_pcb_colocacion_*.png`. **Falta:** revisión del usuario y la pasada de serigrafía. Se puede seguir sin esperar a R1: lo que R1 cambie se jala con "Update PCB from Schematic".
+2. **P1: huellas y colocación de la PCB** (tabla "Siguiente"). **Pasos 1–2 hechos el 2-dic** (auditoría, sección 13). Cambian J3 (USB-C corregida en `dash.pretty`), Q2 (SOT-23-6 de KiCad) y C5 (7343-40), además de los pads de L1, la pasta y las vías del TPS63021 y los courtyards de todas las importadas. **Sección B hecha el 2-dic** (auditoría, sección 14): 4 capas (decisión del usuario), contorno de 50 × 70 mm, M3 en las esquinas, plano GND en In1, reglas de JLCPCB y clase Power. U4 y U6 pasan a vías de 0.3 mm (guía v4.11). DRC: 0 errores; paridad: solo BZ1. F8 comprobado por el usuario: sin cambios (solo BZ1 y las pestañas MP de los JST, auditoría 14). **Sección C hecha el 2-dic** (auditoría 15): colocación sin choques; **el contorno pasa a 50 × 80 mm** (en 50 × 70 no cupo; confirmado por el usuario: la PCB manda y el gabinete se diseña alrededor). DRC: 0 errores, solo avisos de serigrafía. Planos en `hardware/export/dash_nodo_pcb_colocacion_*.png`. **Falta:** revisión del usuario y la pasada de serigrafía. Se puede seguir sin esperar a R1: lo que R1 cambie se jala con "Update PCB from Schematic".
 
 **Pendiente del usuario para cerrar H1:**
 - Revisar las hojas 3–5 en KiCad.
@@ -22,7 +22,7 @@
   - pull-ups de EN e IO0 a `3V3_MOD`.
 
   Las tres ya están dibujadas; si las acepta, cambiar `PROPUESTA` por `DECIDIDO` en la guía.
-- Elegir el buzzer (BZ1 sin huella; R1 propone pieza).
+- ~~Elegir el buzzer~~ Hecho el 2-dic: C409843, magnético de 12 mm (auditoría 16). Queda decidir la resistencia de 100 kΩ en la base de Q6 y si BZ1 se suelda a mano (ver "Decisiones abiertas").
 - Decidir si excluye las 19 advertencias del ERC (A10).
 - Decidir cuándo meter `hardware/dash_nodo/` al repo (hoy en `.gitignore`).
 
@@ -61,19 +61,35 @@ Cómo correr lo que ya existe:
 |---|---|---|---|
 | E1 | Riel de 3.3 V del hub con osciloscopio bajo carga S3 (guía, sección 8) (requiere: Hub del 0b en modo ráfagas + teléfonos; batería y módulo buck-boost para la corrida 4) | Vmin de 3V3 medido en las 4 corridas; criterio propuesto ≥ 3.1 V con batería; predicción escrita antes | Siguiente en banco |
 | H1 | Esquemático de la placa de nodo en KiCad (`hardware/dash_nodo/`); lo dibuja el usuario con la **guía v4** para KiCad 10, con hoja de referencia rápida (`hardware/guia_esquematico/guia_esquematico.pdf`, ADR-013, ADR-014) | ERC sin errores y revisión contra "Cómo lo revisamos" (sección 9 de la guía) | Esquemático completo con ERC en 0 errores (1-dic, v4.9). Falta para cerrar: revisión del usuario en KiCad y sus decisiones (ver "Cómo retomar") |
-| R1 | Revisión externa del esquemático con Codex (`hardware/REVISION_CODEX.md`) | `hardware/revision_codex_resultados.md` con veredicto por sección (conexiones, piezas contra hojas, PROPUESTAS, buzzer, LCSC) y `hardware/lcsc_propuesta.csv`; cada hallazgo, aplicado o descartado con su razón en la auditoría | Listo para lanzar (usuario) |
+| R1 | Revisión externa del esquemático con Codex (`hardware/REVISION_CODEX.md`) | `hardware/revision_codex_resultados.md` con veredicto por sección (conexiones, piezas contra hojas, PROPUESTAS, buzzer, LCSC) y `hardware/lcsc_propuesta.csv`; cada hallazgo, aplicado o descartado con su razón en la auditoría | Resultados entregados (`hardware/revision_codex_resultados.md`, 2-dic). Aplicados: huellas de P1, buzzer (auditoría 16), Q1 por la opción A (auditoría 15). Falta revisar con el usuario el resto (consumo del USB, F1, LED KENTO, R14 abierta) |
 
 ## Siguiente
 
 | # | Tarea | Depende de | Criterio de cierre |
 |---|---|---|---|
-| P1 | Huellas y colocación de la PCB (`hardware/dash_nodo/dash_nodo.kicad_pcb`). **Pasos 1–5 hechos (2-dic-2026; auditoría 13–15; guía v4.11). Contorno de 50 × 80 mm. Falta la revisión del usuario y la serigrafía.** Pasos: (1) copiar la huella del USB-C a `dash.pretty` y corregir las ranuras a 1.4 mm y los postes a Ø 0.60 (guía, sección 10); (2) comparar contra su hoja las huellas importadas (FS8205A, TPS63021 VSON-14, L1 con separación de 1.6 contra 1.4 mm) y la JST de J4; (3) "Update PCB from Schematic"; (4) decidir con el usuario capas (2 o 4) y contorno; (5) colocar: USB-C en una orilla (DECIDIDO), antena U.FL con espacio libre, LED D4 en una orilla, J4 hacia la cuña del sensor, TPS63021 con L1 y sus capacitores según el layout de su hoja (SLVS916I), CH340C y USBLC6 junto al USB-C, test points accesibles, H1–H4 | H1 para las huellas (R1 puede correr en paralelo); el contorno depende del gabinete (se diseña alrededor de la placa) | Todas las huellas comparadas contra su hoja y registradas en la auditoría; colocación revisada con el usuario; DRC sin errores con las reglas de JLCPCB. El ruteo final y la fabricación esperan a E1, H2 y el Exp. 2 |
+| P1 | Huellas y colocación de la PCB (`hardware/dash_nodo/dash_nodo.kicad_pcb`). **Pasos 1–5 hechos (2-dic-2026; auditoría 13–15; guía v4.11). Contorno de 50 × 80 mm (confirmado). Falta la serigrafía. BZ1 hecho (2-dic): huella propia del C409843 colocada en la reserva, R26 = 330 Ω, paridad en 0 (auditoría 16, guía v4.12). Q1 de la R1: resuelto sin cambiar el circuito (opción A, celda con lengüetas y JST polarizado, sin portapilas; auditoría 15).** Pasos: (1) copiar la huella del USB-C a `dash.pretty` y corregir las ranuras a 1.4 mm y los postes a Ø 0.60 (guía, sección 10); (2) comparar contra su hoja las huellas importadas (FS8205A, TPS63021 VSON-14, L1 con separación de 1.6 contra 1.4 mm) y la JST de J4; (3) "Update PCB from Schematic"; (4) decidir con el usuario capas (2 o 4) y contorno; (5) colocar: USB-C en una orilla (DECIDIDO), antena U.FL con espacio libre, LED D4 en una orilla, J4 hacia la cuña del sensor, TPS63021 con L1 y sus capacitores según el layout de su hoja (SLVS916I), CH340C y USBLC6 junto al USB-C, test points accesibles, H1–H4 | H1 para las huellas (R1 puede correr en paralelo); el contorno depende del gabinete (se diseña alrededor de la placa) | Todas las huellas comparadas contra su hoja y registradas en la auditoría; colocación revisada con el usuario; DRC sin errores con las reglas de JLCPCB. El ruteo final y la fabricación esperan a E1, H2 y el Exp. 2 |
 | W2 | Embeber `webapp/index.html` en el hub (gzip en PROGMEM o LittleFS) e implementar PROTOCOLO.md en el firmware | Firmware de producto (o el hub del 0b como banco) | La página carga desde el teléfono en el SoftAP sin datos móviles; `probar.py` adaptado contra el hub real pasa |
-| H2 | Códigos LCSC de cada pieza y cotización de 5 placas ensambladas (JLCPCB); arranca de `hardware/lcsc_propuesta.csv` de R1 | H1, R1 | Costo real contra los $600 MXN del Maestro 15.2; piezas sin stock sustituidas. Incluye las piezas que la v4 dejó sin código: D6 (C8598, hoja verificada el 16-nov), 22 µF 0805, R9 de 3 kΩ, NTC de 100 kΩ en 0603 y el buzzer de ≥ 12 mm; y el precio del módulo N4 contra el N8 |
+| H2 | Códigos LCSC de cada pieza y cotización de 5 placas ensambladas (JLCPCB); arranca de `hardware/lcsc_propuesta.csv` de R1 | H1, R1 | Costo real contra los $600 MXN del Maestro 15.2; piezas sin stock sustituidas. Incluye las piezas que la v4 dejó sin código: D6 (C8598, hoja verificada el 16-nov), 22 µF 0805, R9 de 3 kΩ, NTC de 100 kΩ en 0603 el buzzer (C409843, elegido el 2-dic) y R26 de 330 Ω (C23138); y el precio del módulo N4 contra el N8 |
 
 ## Después
 
 Experimento 2 (sol y alcance) → ruteo final y fabricación de la PCB (cuando estén E1, H2, P1 y el Exp. 2) → firmware de producto (binario único, rol por jumpers) → embeber la webapp (W2) → Experimento 3 (gabinete) → Experimento 4 (campo) → nube.
+
+### Camino a la orden de fabricación (2-dic-2026)
+
+Lo que falta, en orden; cada paso con su criterio en la tabla de arriba o en la auditoría:
+1. **Decisiones rápidas del usuario:** las tres PROPUESTAS de H1 (C23, R30, pull-ups); excluir o no las 19 advertencias del ERC; 100 kΩ en la base de Q6 y BZ1 a mano (auditoría 16); referencias de pasivos en serigrafía o solo en F.Fab; meter `hardware/dash_nodo/` al repo (hoy en `.gitignore`: la PCB no está versionada).
+2. **Resto de la R1:** cada hallazgo, aplicado o descartado con su razón en la auditoría (consumo del USB ≈ 0.87 A, huella y margen en caliente de F1, pin 1 de los LED KENTO en el CPL, prueba con R14 abierta).
+3. **E1** (una tarde de banco): fija C5/bulk y F1 antes de rutear la energía.
+4. **Exp. 2** (sol y alcance): puede cambiar la interfaz del sensor (J4, ventana, filtro).
+5. **Ruteo:** energía primero (TPS63021 según SLVS916I, lazo de L1 corto), par USB D+/D−, antena U.FL libre, In1 GND entero, costura de vías a GND. DRC en 0 y paridad en 0.
+6. **Serigrafía:** referencias sin encimarse, versión y fecha, "DO NOT CHARGE IN THE FIELD", tabla de roles, nombre y pin 1 de cada conector, "+" de BZ1.
+7. **H2:** código LCSC de cada pieza, existencias (TPS63021) y cotización de 5 placas ensambladas contra los $600 MXN del Maestro 15.2.
+8. **Archivos de fabricación:** Gerbers y taladros, BOM con códigos LCSC, CPL. En el visor de JLCPCB, revisar rotación y polaridad de U2, U4, U5, U6, Q1–Q7, D1–D6, LED y USB-C antes de pagar.
+9. **Maestro v2.4** (lista de la auditoría §4) para que el documento describa la placa que se va a pedir.
+10. **Orden.** Aparte: packs 18650 con lengüetas, cables JST PH armados, interruptor, módulos del sensor, antenas U.FL–SMA, buzzers y tornillería.
+
+No hace falta para pedir: el gabinete (se diseña alrededor de la placa) ni el firmware de producto (la placa se prueba con sketches de banco).
 
 ## Decisiones abiertas
 
@@ -88,6 +104,8 @@ Experimento 2 (sol y alcance) → ruteo final y fabricación de la PCB (cuando e
   - **Rol:** DIP de 2 posiciones con rótulo por fuera (se descartaron el rotativo y el rol en el código).
   - **Placa:** NTC de la celda **poblado**; NTC de placa a GPIO35 (100 kΩ si hay pieza); buzzer en las 4 unidades, más grande y con orificio acústico; header de programación de respaldo; agujeros de montaje.
   - **Carga compartida (ADR-014, aceptado).**
+  - **Buzzer (2-dic-2026):** C409843 elegido. Abierto: (a) resistencia de 100 kΩ de la base de Q6 a GND (PROPUESTA, una 0603); (b) regla de firmware: buzzer solo por LEDC, en reposo el pin en BAJO, con duración máxima por nota (si GPIO26 se queda en alto, 165–275 mA en directa contra 200 mA de Q6); (c) soldar BZ1 a mano y no pedirlo a JLCPCB (la hoja prohíbe la ola). Auditoría 16.
+  - **Celda (2-dic-2026, opción A):** sin portapilas. 18650 con lengüetas soldadas de fábrica y cable con JST PH polarizado a J1; polaridad del cable verificada con multímetro al armarlo. Cierra el hallazgo crítico de Q1 de la R1 sin cambiar el circuito (auditoría 15). Pendiente para el Maestro v2.4 (BOM 15.1).
   - **Pendientes:** header de expansión (decisión del usuario); OTA y flash N4/N8 (cuando esté el firmware del hub); ventilación (después de medir la celda al sol en el Exp. 2; criterio propuesto ≤ 60 °C tras 2 h).
   - **Carga a 400 mA (R9 = 3 kΩ): decidido el 15-nov-2026.**
 - **Para el Exp. 2 (anotado en la auditoría):** registrar la temperatura interna con el NTC de placa (o un termómetro mientras no haya placa) y rociar la ventana del sensor (REQ-NF-06). Criterio: detección ≥ 99 % (REQ-NF-03) y cero disparos falsos.
@@ -107,6 +125,7 @@ Experimento 2 (sol y alcance) → ruteo final y fabricación de la PCB (cuando e
 
 | Fecha | Qué | Evidencia |
 |---|---|---|
+| 2-dic-2026 | **P1: buzzer BZ1 (guía v4.12).** Fengming YS-MBZ12085C03R16 (C409843): huella propia (Ø 12, patas a 6.5 mm, taladro 1.0) colocada en la reserva; R26 de 1 kΩ a 330 Ω para que Q6 sature a 50 mA (beta forzada 10.9 en el peor caso). DRC: 0 errores, **paridad 0**. La hoja prohíbe la soldadura de ola. **Celda: opción A** (lengüetas de fábrica y JST polarizado, sin portapilas) cierra el hallazgo crítico de Q1 sin cambiar el circuito | `hardware/auditoria_guia_v3.md` secciones 15 y 16; `hardware/scripts_kicad/agregar_bz1.py` |
 | 2-dic-2026 | **P1, sección C: colocación.** 106 huellas sin choques de courtyard en **50 × 80 mm** (en 50 × 70, más de 50 choques). U6 arriba con el U.FL libre; JST con la entrada hacia las orillas; USB-C abajo con el ESD pegado; TPS63021 con sus capacitores según TI; reserva para el buzzer. DRC: 0 errores; 135 avisos de serigrafía pendientes | `hardware/auditoria_guia_v3.md` sección 15; `hardware/export/dash_nodo_pcb_colocacion_plano.png`, `…_3d.png` |
 | 2-dic-2026 | **P1, sección B: PCB creada desde el esquemático (guía v4.11).** 4 capas (F.Cu / In1 GND / In2 PWR / B.Cu), contorno de 50 × 70 mm con R 2, H1–H4 a 4 mm de las orillas, plano GND en In1. Reglas del proceso estándar de JLCPCB y clase Power (0.5 mm). U4 y U6 pasan a copias con vías de 0.3 mm (KiCad las trae de 0.2). DRC: 0 errores, 223 sin rutear, paridad solo BZ1 | `hardware/auditoria_guia_v3.md` sección 14; `hardware/scripts_kicad/crear_pcb.py` |
 | 2-dic-2026 | **P1, pasos 1–2: huellas contra sus hojas (guía v4.10).** USB-C: copia corregida (pads de señal de 1.14 mm de −4.24 a −3.10, que KiCad pone de 1.45 de −4.77 a −3.32; ranuras de 1.4; postes de 0.60). Q2 a la SOT-23-6 de KiCad (la importada no cubre el talón en el peor caso). C5 a 7343-40 (3.8 mm de alto). L1 con 1.4 mm de separación. TPS63021 con la pasta de TI (81 %) y 8 vías térmicas. Courtyards de las 7 importadas rehechos (eran más chicos que los pads). ESP32, TP4056 y C19 coinciden con su hoja. ERC 0 errores | `hardware/auditoria_guia_v3.md` sección 13; `hardware/dash_nodo/lib/dash.pretty/` |

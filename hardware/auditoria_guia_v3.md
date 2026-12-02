@@ -59,6 +59,7 @@ La figura de la aplicación típica de la revisión I (figura 7) **no dibuja la 
 - **12.1 y 12.2:** carga compartida (ADR-014); "los 5 V solo van al cargador" cambia.
 - **12.1:** buzzer en las 4 unidades; NTC de placa; header de programación.
 - **18:** agregar el ADR-014.
+- **15.1:** "Portapilas 18650" → celda 18650 con lengüetas soldadas de fábrica y cable con JST PH polarizado a J1 (opción A, 2-dic-2026; auditoría §15). Q1 se queda.
 
 ## 5. Lo que estaba bien
 
@@ -343,7 +344,7 @@ Lo hizo Claude con KiCad cerrado. El método:
 3. `scripts_kicad/aplicar_colocacion.py` la escribe en la PCB. Respaldo: `dash_nodo-antes-P1C-2026-12-02.kicad_pcb.bak`.
 4. Comprobación: el pad 1 de J1, J4, U3 y L1 quedó en KiCad exactamente donde lo calcula el planificador, así que la convención de rotación coincide.
 
-**El contorno pasa de 50 × 70 a 50 × 80 mm.** En 50 × 70 la primera colocación dio más de 50 choques. Lo que más ocupa: 4 JST con pestañas (~96 mm² cada uno; J4, 178), 4 botones de 7.6 × 5.8, el DIP, el buzzer de ≥ 12 mm, 15 test points, J6 y los 4 M3 (~48 mm² cada uno). En 50 × 80 la v2 dio 9 choques y la v3, 0. 80 mm se parece al largo de un portapilas de 18650 (~77 mm), así que placa y celda pueden ir lado a lado en el gabinete (**preferencia**, el gabinete todavía no existe). El usuario había elegido "~50 × 70, ajustable": **lo confirma en la revisión.**
+**El contorno pasa de 50 × 70 a 50 × 80 mm.** En 50 × 70 la primera colocación dio más de 50 choques. Lo que más ocupa: 4 JST con pestañas (~96 mm² cada uno; J4, 178), 4 botones de 7.6 × 5.8, el DIP, el buzzer de ≥ 12 mm, 15 test points, J6 y los 4 M3 (~48 mm² cada uno). En 50 × 80 la v2 dio 9 choques y la v3, 0. 80 mm se parece al largo de un portapilas de 18650 (~77 mm), así que placa y celda pueden ir lado a lado en el gabinete (**preferencia**, el gabinete todavía no existe). El usuario había elegido "~50 × 70, ajustable". **Confirmado por el usuario el 2-dic-2026: 50 × 80 mm.** Criterio: la PCB manda y el gabinete se diseña alrededor de ella.
 
 | Zona | Qué va | Por qué |
 |---|---|---|
@@ -363,8 +364,56 @@ Lo hizo Claude con KiCad cerrado. El método:
 Para revisar sin KiCad: `export/dash_nodo_pcb_colocacion_plano.png` (cajas de courtyard y ratsnest) y `export/dash_nodo_pcb_colocacion_3d.png` (render; faltan los modelos 3D del módulo, los JST y el USB-C porque no están instalados).
 
 ### Lo que falta para cerrar P1
-- **Revisión del usuario:** el contorno de 50 × 80; qué orilla da hacia afuera (LED D4, J4 hacia la cuña, controles); si los LED de carga se quieren junto al USB.
+- **Revisión del usuario:** contorno de 50 × 80 confirmado (2-dic). Falta: qué orilla da hacia afuera (LED D4, J4 hacia la cuña, controles); si los LED de carga se quieren junto al USB.
 - **Pasada de serigrafía:** referencias legibles y sin encimarse (o solo en F.Fab las de pasivos chicos, **decisión del usuario**), y los textos de la guía (sección 5): versión, "DO NOT CHARGE IN THE FIELD", tabla de roles, nombre de cada conector y su pin 1.
-- BZ1: elegir la pieza, importar su huella y colocarla en la reserva. **La R1 (`revision_codex_resultados.md` §4, terminada mientras se colocaba) propone un piezo Murata PKM22 de Ø 22 mm, de pines pasantes y 12.5 mm de alto, que no cabe en la reserva de 13 × 13. La alternativa que cita, magnética de 12 mm (C409843, 50 mA a 3 V), sí cabe.** Si se elige el de 22 mm, hay que reacomodar la zona de abajo a la izquierda, o crecer la placa. Decisión del usuario, junto con el resto de la R1.
+- BZ1: elegir la pieza, importar su huella y colocarla en la reserva. **La R1 (`revision_codex_resultados.md` §4, terminada mientras se colocaba) propone un piezo Murata PKM22 de Ø 22 mm, de pines pasantes y 12.5 mm de alto, que no cabe en la reserva de 13 × 13. La alternativa que cita, magnética de 12 mm (C409843, 50 mA a 3 V), sí cabe.** Si se elige el de 22 mm, hay que reacomodar la zona de abajo a la izquierda, o crecer la placa. Decisión del usuario, junto con el resto de la R1. **Decidido por el usuario (2-dic-2026): buzzer magnético de 12 mm (C409843, el que cabe en la reserva).** Funciona con el circuito actual (Q6 en colector abierto y D5 de rueda libre); el cambio de circuito que propone la R1 era solo para el piezo. Falta: bajar su hoja, hacer la huella y colocarla. PROPUESTA (Claude): revisar R26. Con 1 kΩ, IB ≈ 1.5 mA (estimado de la R1); para ~50 mA de bobina, la beta forzada queda en ~33, y JSCJ especifica la saturación a IC/IB = 10. Con 470 Ω, IB ≈ 3.3 mA y beta forzada ~15. Se decide con la hoja del buzzer. El SPL a 15 m no está garantizado con ninguna de las dos piezas (R1 §4): se mide con el gabinete cerrado. **Hecho el 2-dic (sección 16):** huella colocada y R26 = 330 Ω (no 470: con la hoja, 330 queda en la beta forzada de 10 que garantiza JSCJ).
 - La R1 marca como **crítica** la protección de polaridad de Q1 con el cargador activo (§2). Si cambia el circuito de entrada, puede cambiar la zona de J1 y la protección.
+  **Resuelto por decisión mecánica (usuario, 2-dic-2026): opción A, la celda no se puede invertir.** El riesgo de la R1 solo existe si la celda entra al revés mientras el USB está conectado; la R1 misma lo acota a "una 18650 extraíble". Con la opción A no hay portapilas: la celda lleva **lengüetas soldadas de fábrica** (se compra así, no se suelda directo a la celda) y llega a J1 por un cable con **JST PH polarizado**. Consecuencias:
+  - El circuito no cambia: Q1 se queda como protección de respaldo (cable mal armado en el banco sin USB) y la zona de J1 no se mueve.
+  - Al armar cada cable: verificar la polaridad con multímetro en el conector, antes de enchufarlo a la placa (rojo = J1.1 `VBAT`). Es el único punto donde se puede invertir.
+  - Para cambiar la celda se cambia el pack completo con su cable; no se abre el gabinete en campo.
+  - Va a la lista del Maestro v2.4 (§4 de esta auditoría): la BOM 15.1 dice "Portapilas 18650".
+  - ¿Necesita ADR? **Preferencia (Claude): no.** No cambia la arquitectura (sigue una 18650 por nodo, con el mismo circuito de entrada); es un cambio de BOM y de montaje, como el resto de la lista de la §4. Si el usuario prefiere dejarlo como ADR, sería el ADR-015.
 - El ruteo espera a E1, H2 y el Exp. 2.
+
+## 16. Buzzer BZ1: pieza, huella y R26 (2-dic-2026, guía v4.12; P1)
+
+**Pieza (decisión del usuario, 2-dic):** Fengming **YS-MBZ12085C03R16**, LCSC C409843. Hoja: `datasheets/4_sensor_interfaz/YS-MBZ12085C03R16_Fengming_C409843.pdf` (Fengming, 2019-07-20, bajada de LCSC el 2-dic). Lo que dice la hoja:
+
+| Dato | Valor | Para qué sirve |
+|---|---|---|
+| Cuerpo | Ø 12 ± 0.2 mm, alto 8.5 ± 0.2 | Courtyard circular de Ø 13.0 (6.2 máx. + 0.25 + redondeo) |
+| Patas | 2 × Ø 0.6, a 6.5 ± 0.2 mm, largo 5.0 | Taladro de 1.0 (0.6 + 0.4 para la tolerancia del paso), pad de 1.8 |
+| Tensión | 3 V nominal, 2.0–5.0 V | Va a `+3V3` como estaba |
+| Corriente | 50 mA máx. | Dimensiona R26 |
+| Bobina | 16 ± 4 Ω | Corriente en directa si el GPIO se queda en alto (ver abajo) |
+| Sonido | ≥ 85 dB a 10 cm, 2048 Hz | Frecuencia del PWM en el firmware |
+| Montaje | 备注：本产品只适用于手工焊接，不能过波峰焊 = "solo soldadura manual, no pasa por soldadura de ola" | Ver "Ensamblado" |
+
+El dibujo no marca cuál pata es el +. Estas piezas suelen traer un "+" impreso en el cuerpo. **Se verifica con la primera pieza en mano**; la huella pone el + en el pad 1 (cuadrado) y un "+" en la serigrafía.
+
+**Huella:** `dash:Buzzer_Magnetic_D12mm_P6.5mm_Fengming_YS-MBZ12085C03R16_C409843`, dibujada por Claude: ninguna de KiCad tiene paso de 6.5 (las de 12 mm traen 7.6). Origen al centro del cuerpo. Sin modelo 3D.
+
+**Colocación:** en el centro de la antigua reserva (107, 112), con el pad 1 (`+3V3`) a la izquierda y el pad 2 hacia Q6 (116.5, 112). La reserva se quitó. DRC (`--schematic-parity --refill-zones`): 0 errores de reglas, **0 problemas de paridad** (antes quedaba BZ1), 218 sin rutear y los mismos 135 avisos de serigrafía de la sección 15 (ninguno es de BZ1). El planificador marca un choque BZ1–U4 que es falso: trata el courtyard circular como su caja cuadrada. Manda el DRC de KiCad, que usa el círculo.
+
+**R26 pasa de 1 kΩ a 330 Ω (C23138, UNI-ROYAL 0603 ±1 %, verificado en LCSC el 2-dic).** Criterio: JSCJ garantiza VCE(sat) ≤ 0.3 V con IC/IB = 10 (C20526; R1 §4). En el peor caso (VOH = 0.8 × 3.1 = 2.48 V y VBE(sat) = 0.95 V, como en la R1; R + 1 %):
+
+| R26 | IB mínima | Beta forzada a 50 mA | Corriente máx. del GPIO (3.6 V, VBE = 0) |
+|---|---|---|---|
+| 1 kΩ (antes) | 1.5 mA | 33 | 3.6 mA |
+| 470 Ω (propuesta anterior) | 3.2 mA | 15.6 | 7.7 mA |
+| **330 Ω** | **4.6 mA** | **10.9** | **11 mA** |
+
+330 Ω queda prácticamente en la condición de la hoja; la corriente del GPIO está lejos de lo que entrega el ESP32 (IOH típico de 40 mA, R1 §4). El "conservar 1 kΩ" de la R1 era para el piezo (≤ 7.3 mA de colector), no para la bobina. D5 (1N4148W) se queda como rueda libre: la R1 solo pedía quitarlo si se usaba el piezo.
+
+**Ensamblado:** como la hoja prohíbe la soldadura de ola, **lo más sencillo es soldar BZ1 a mano** (4 placas, 2 patas cada una) y no pedirlo ensamblado a JLCPCB. Es la misma idea que R4 y R14. Al cotizar se decide si se excluye de la BOM y el CPL de JLCPCB (decisión del usuario).
+
+**Hallazgo: el buzzer en directa.** La bobina mide 12–20 Ω. Si GPIO26 se queda en alto (falla del firmware o un cuelgue a media nota), circulan 3.3 / 12–20 = **165–275 mA** en directa. El máximo absoluto de Q6 es de 200 mA (C20526) y la bobina disiparía hasta 0.9 W. Esto pasa con 330 Ω o con 1 kΩ (con 1 kΩ, Q6 limita la corriente pero se calienta más). En el arranque no pasa nada: GPIO26 queda en alta impedancia tras el reset y Q6 queda apagado. Propuestas, **decisión del usuario**:
+1. **Firmware (PROPUESTA, sin costo):** el buzzer solo se maneja con LEDC (PWM de 2048 Hz, 50 %); en reposo el pin queda en BAJO, con un límite de duración por nota. Va a las reglas del firmware de producto.
+2. **Hardware (opcional):** una resistencia de 100 kΩ de la base de Q6 a GND, para que no flote durante el reset ni mientras el pin está en alta impedancia. Cuesta una pieza 0603 y cabe junto a Q6. Una resistencia en serie con la bobina también limitaría la corriente en directa, pero baja el volumen; no se recomienda sin probar el sonido primero.
+
+**Presupuesto del riel de 3.3 V:** la R1 sumó ≈ 7.3 mA para el driver del piezo. Con la bobina son hasta 50 mA, así que el peor caso pasa de ≈ 0.60 a **≈ 0.65 A** (estimado). El buzzer suena justo cuando hay cruce, y el radio transmite en ese mismo momento. En el prototipo, la medición del riel (TP7, TP6) se repite con el buzzer sonando (R1 §4 ya pide "TX, ToF, LED y tono coincidentes").
+
+### Lo que esto no resuelve
+- El volumen en campo: 85 dB a 10 cm no garantizan que se escuche a 15 m. Se mide con el gabinete cerrado y el orificio acústico (pared izquierda, junto a BZ1).
+- La polaridad física de la pieza, que se verifica con la primera pieza en mano.

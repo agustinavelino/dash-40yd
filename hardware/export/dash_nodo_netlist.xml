@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>\\wsl.localhost\FedoraLinux-43\home\aagus\dev\dash\hardware\dash_nodo\dash_nodo.kicad_sch</source>
-    <date>2026-12-02T00:28:19</date>
+    <date>2026-12-02T01:13:57</date>
     <tool>Eeschema 10.0.3</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -2196,11 +2196,13 @@
       </units>
     </comp>
     <comp ref="BZ1">
-      <value>BUZZER</value>
+      <value>YS-MBZ12085C03R16</value>
+      <footprint>dash:Buzzer_Magnetic_D12mm_P6.5mm_Fengming_YS-MBZ12085C03R16_C409843</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/3e46a9b746de73c7350183c1fdbfc1b2.pdf</datasheet>
       <description>Buzzer, polarized</description>
       <fields>
-        <field name="Footprint"/>
-        <field name="Datasheet"/>
+        <field name="Footprint">dash:Buzzer_Magnetic_D12mm_P6.5mm_Fengming_YS-MBZ12085C03R16_C409843</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/3e46a9b746de73c7350183c1fdbfc1b2.pdf</field>
         <field name="Description">Buzzer, polarized</field>
       </fields>
       <libsource lib="Device" part="Buzzer" description="Buzzer, polarized"/>
@@ -2497,7 +2499,7 @@
       </units>
     </comp>
     <comp ref="R26">
-      <value>1k</value>
+      <value>330</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <description>Resistor</description>
       <fields>

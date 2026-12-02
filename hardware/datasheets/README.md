@@ -54,7 +54,8 @@ Descargadas el 22-nov-2026 desde la página de LCSC de cada código, salvo donde
 |---|---|---|---|---|---|---|---|
 | J4 | S6B-PH-SM4-TB | JST | C265405 | `S6B-PH-SM4-TB_JST_C265405.pdf` | — | 1-dic: paso 2.0 mm y 6 pads + 2 de anclaje contra la huella de KiCad (generada de JST); el catálogo no trae el patrón de pads legible, no se comparó a detalle | |
 | D5 | 1N4148W | Shanghai Semtech | C81598 | `1N4148W_SemtechSH_C81598.pdf` | — | Rev 05, 2016: SOD-123, pin 1 = cátodo (igual que el símbolo y `D_SOD-123`) | |
-| BZ1 | MLT-5030 | Huaneng | C95297 | `MLT-5030_Huaneng_C95297.pdf` | — | candidato, no elegido: es de 5 mm y la guía pide ≥ 12 mm | |
+| BZ1 | YS-MBZ12085C03R16 | Fengming | C409843 | `YS-MBZ12085C03R16_Fengming_C409843.pdf` | 2019-07-20 | **Elegido (2-dic).** Ø 12, alto 8.5, patas Ø 0.6 a 6.5 mm, bobina 16 ± 4 Ω, 50 mA máx., 85 dB a 10 cm; solo soldadura manual. Huella propia en `dash.pretty` dibujada con estas cotas (auditoría 16). El dibujo no marca el +: verificar con la pieza | |
+| BZ1 | MLT-5030 | Huaneng | C95297 | `MLT-5030_Huaneng_C95297.pdf` | — | descartado: es de 5 mm y la guía pide ≥ 12 mm | |
 
 ## Faltan
 

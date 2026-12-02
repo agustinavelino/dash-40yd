@@ -1,4 +1,5 @@
 # P1 seccion C (2-dic-2026). Uso: .venv/bin/python planificador.py fps.json colocacion_v3.py salida.png (fps.json sale de la PCB con pcbnew)
+# Nota (2-dic-2026): los courtyards circulares (BZ1) se tratan como su caja; BZ1-U4 sale como choque falso. Manda el DRC de KiCad.
 # Planificador de colocacion: courtyard rotado, choques, orilla y dibujo con ratsnest (MST por red)
 import json, math, sys, importlib.util
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
