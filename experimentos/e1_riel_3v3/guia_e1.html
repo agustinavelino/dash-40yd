@@ -1,0 +1,789 @@
+<!doctype html>
+<!-- Fuente de guia_e1.pdf. Regenerar con: .venv/bin/python experimentos/e1_riel_3v3/a_pdf.py
+     Escrita el 29-nov-2026, ANTES de la primera corrida de E1. Base: sección 8 de la guía del esquemático (v4.6),
+     experimentos/exp0b/procedimiento.md y el sketch prueba_0b_hub (MODO_RAFAGAS: 100 ráfagas, una cada 3 s; espera de 60 s con SoftAP).
+     Los valores que aparecen en las pantallas de ejemplo son ilustrativos, NO mediciones. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DASH — E1: riel de 3.3 V del hub (guía visual de banco)</title>
+<style>
+@page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+:root { --tinta:#111; --gris:#555; --linea:#d4d4d4; --fondo:#f3f3f1;
+        --rojo:#c62828; --naranja:#e07b00; --ch1:#c49a00; --ch2:#0e8fb0; --verde:#2e7d32; --azul:#1f5fbf; }
+body { font: 10.2pt/1.42 "Noto Sans", "Segoe UI", Arial, sans-serif; color: var(--tinta); margin: 0; }
+h1 { font-size: 22pt; margin: 0 0 1mm; letter-spacing: -.01em; }
+h2 { font-size: 15pt; margin: 6mm 0 2.5mm; padding-top: 2mm; border-top: 2.5px solid var(--tinta); break-after: avoid; }
+h2 .n { display:inline-block; background: var(--tinta); color:#fff; border-radius: 50%; width: 8mm; height: 8mm; line-height: 8mm; text-align:center; font-size: 12pt; margin-right: 2mm; }
+h3 { font-size: 11.5pt; margin: 4mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.2mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+.sub { color: var(--gris); font-size: 10.5pt; margin-bottom: 4mm; }
+code, .m { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 9pt; }
+svg { width: 100%; height: auto; display: block; margin: 2mm 0 1mm; }
+.fig { break-inside: avoid; margin: 1mm 0 3mm; }
+.pie { font-size: 8.6pt; color: var(--gris); margin-top: 0; }
+.salto { break-before: page; }
+.caja { border: 1.5px solid var(--tinta); border-radius: 2.5mm; padding: 2.6mm 3.6mm; margin: 2.5mm 0 3.5mm; break-inside: avoid; }
+.caja.ojo { border-color: var(--rojo); background: #fff6f5; }
+.caja.ok { border-color: var(--verde); background: #f4faf4; }
+.caja.gris { border: 0; background: var(--fondo); }
+.caja h3 { margin-top: 0; }
+.quien { display: inline-block; font-size: 7.4pt; font-weight: 800; letter-spacing: .05em; padding: .3mm 1.6mm; border-radius: 2mm; margin-right: 1.4mm; vertical-align: 1px; }
+.tu { background: #1d4ed8; color: #fff; }
+.cl { background: #6b21a8; color: #fff; }
+.pasos { counter-reset: p; list-style: none; padding-left: 0; }
+.pasos > li { counter-increment: p; position: relative; padding-left: 9mm; margin-bottom: 2mm; break-inside: avoid; }
+.pasos > li::before { content: counter(p); position: absolute; left: 0; top: -.2mm; width: 6mm; height: 6mm; line-height: 6mm; border-radius: 50%; background: #e5e5e5; text-align: center; font-weight: 700; font-size: 9pt; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.tarjeta { border: 1.5px solid var(--tinta); border-radius: 3mm; padding: 2.5mm 3.5mm 1mm; break-inside: avoid; margin-bottom: 4mm; }
+.tarjeta h3 { margin: 0 0 1.5mm; }
+.tarjeta.c4 { border: 2.5px solid var(--rojo); }
+.etq { display:inline-block; font-size: 8pt; font-weight: 700; border: 1px solid; border-radius: 2mm; padding: 0 1.5mm; }
+table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 4mm; font-size: 9.2pt; }
+th { text-align: left; border-bottom: 2px solid var(--tinta); padding: 1.2mm 1.5mm; font-size: 8.8pt; }
+td { border-bottom: 1px solid var(--linea); padding: 1.2mm 1.5mm; vertical-align: top; }
+tr { break-inside: avoid; }
+table.registro td { height: 15mm; border: 1px solid #999; }
+table.registro th { border: 1px solid #999; background: var(--fondo); }
+.check { list-style: none; padding-left: 0; }
+.check li::before { content: "☐  "; font-size: 11pt; }
+.portada { display: grid; grid-template-columns: 1fr; }
+.chips span { display:inline-block; border:1px solid #bbb; border-radius: 3mm; padding: .5mm 2.2mm; margin: 0 1mm 1mm 0; font-size: 8.6pt; }
+.color { display:inline-block; width: 3.2mm; height: 3.2mm; border-radius: 50%; vertical-align: -0.4mm; margin-right: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- Definiciones compartidas por todos los SVG -->
+<svg style="position:absolute;width:0;height:0;margin:0" aria-hidden="true">
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#222"/></marker>
+    <marker id="fv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2e7d32"/></marker>
+    <marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c62828"/></marker>
+    <symbol id="laptop" viewBox="0 0 80 56"><rect x="8" y="2" width="64" height="40" rx="3" fill="#e8eef7" stroke="#333" stroke-width="2"/><path d="M0 46 H80 L74 54 H6 Z" fill="#cfcfcf" stroke="#333" stroke-width="2"/></symbol>
+    <symbol id="cargador" viewBox="0 0 50 62"><rect x="14" y="0" width="5" height="16" fill="#888"/><rect x="31" y="0" width="5" height="16" fill="#888"/><rect x="4" y="14" width="42" height="44" rx="7" fill="#f7f7f7" stroke="#333" stroke-width="2"/><text x="25" y="35" font-size="10" text-anchor="middle" font-weight="700">5 V</text><text x="25" y="48" font-size="10" text-anchor="middle" font-weight="700">2 A</text></symbol>
+    <symbol id="celda" viewBox="0 0 92 36"><rect x="2" y="3" width="80" height="30" rx="6" fill="#3b7d3f" stroke="#1d3f20" stroke-width="2"/><rect x="82" y="11" width="8" height="14" rx="2" fill="#aaa" stroke="#555"/><text x="40" y="23" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">18650</text><text x="72" y="23" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">+</text></symbol>
+    <symbol id="tp" viewBox="0 0 70 44"><rect x="1" y="1" width="68" height="42" rx="3" fill="#1f5fbf" stroke="#0d2f66" stroke-width="2"/><rect x="24" y="13" width="22" height="18" fill="#111"/><text x="35" y="40" font-size="8" fill="#fff" text-anchor="middle">TP4056</text></symbol>
+    <symbol id="tps" viewBox="0 0 70 44"><rect x="1" y="1" width="68" height="42" rx="3" fill="#222" stroke="#000" stroke-width="2"/><rect x="8" y="9" width="22" height="22" rx="3" fill="#888"/><text x="48" y="25" font-size="8" fill="#fff" text-anchor="middle">TPS</text><text x="48" y="35" font-size="8" fill="#fff" text-anchor="middle">63020</text></symbol>
+    <symbol id="hub" viewBox="0 0 90 60"><rect x="1" y="1" width="88" height="58" rx="4" fill="#263238" stroke="#000" stroke-width="2"/><rect x="18" y="7" width="54" height="26" rx="2" fill="#c9ccd1"/><text x="45" y="50" font-size="13" fill="#fff" text-anchor="middle" font-weight="800">HUB</text></symbol>
+    <symbol id="tel" viewBox="0 0 30 52"><rect x="1" y="1" width="28" height="50" rx="5" fill="#333"/><rect x="4" y="7" width="22" height="36" rx="1" fill="#cfe8ff"/><circle cx="15" cy="47" r="2" fill="#777"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============================== PÁGINA 1 ============================== -->
+<h1>E1 · Riel de 3.3 V del hub</h1>
+<div class="sub">Guía visual de banco · DASH Timing System · 29-nov-2026 · basada en la sección 8 de la guía del esquemático (v4.6) y en el procedimiento del Exp. 0b</div>
+
+<h2><span class="n">1</span>Qué vas a medir</h2>
+<p>Cada vez que el hub transmite por radio (WiFi del SoftAP o ESP-NOW), pide un <b>pico de corriente</b>. Ese pico hunde por un instante el voltaje del pin <b>3V3</b>. Si baja demasiado, el ESP32 se reinicia (<i>brownout</i>): en el Exp. 0b pasó <b>422 veces</b> con el hub en USB y tres teléfonos conectados. Con el osciloscopio vas a congelar <b>el punto más bajo (Vmin)</b> de esas caídas.</p>
+
+<div class="fig">
+<svg viewBox="0 0 1000 320" font-family="Noto Sans, Arial, sans-serif">
+  <text x="170" y="16" font-size="16" font-weight="700">Corriente que pide el hub</text>
+  <text x="180" y="40" font-size="14" fill="#555">picos al transmitir (WiFi / ESP-NOW)</text>
+  <line x1="170" y1="105" x2="980" y2="105" stroke="#bbb" stroke-dasharray="3 4"/>
+  <path d="M170 105 H420 V50 H438 V105 H540 V55 H554 V105 H700 V30 H722 V105 H860 V50 H878 V105 H980" fill="none" stroke="#444" stroke-width="3"/>
+  <g stroke="#bbb" stroke-dasharray="2 4"><line x1="429" y1="108" x2="429" y2="168"/><line x1="547" y1="108" x2="547" y2="168"/><line x1="711" y1="108" x2="711" y2="168"/><line x1="869" y1="108" x2="869" y2="168"/></g>
+
+  <text x="170" y="146" font-size="16" font-weight="700">Voltaje en el pin 3V3 (lo que ve el osciloscopio)</text>
+  <rect x="170" y="270" width="810" height="42" fill="#fdecea"/>
+  <text x="180" y="297" font-size="14" fill="#c62828" font-weight="700">zona de brownout: el ESP32 se reinicia</text>
+  <line x1="170" y1="170" x2="980" y2="170" stroke="#999" stroke-width="1"/>
+  <line x1="170" y1="210" x2="980" y2="210" stroke="#c49a00" stroke-width="2" stroke-dasharray="8 5"/>
+  <line x1="170" y1="230" x2="980" y2="230" stroke="#c62828" stroke-width="2" stroke-dasharray="3 4"/>
+  <text x="180" y="205" font-size="13" fill="#8a6c00" font-weight="700">disparo y criterio: 3.1 V</text>
+  <text x="180" y="225" font-size="13" fill="#c62828" font-weight="700">mínimo del ESP32: 3.0 V</text>
+  <g font-size="13" fill="#555" text-anchor="end"><text x="162" y="174">3.3 V</text><text x="162" y="214">3.1 V</text><text x="162" y="234">3.0 V</text><text x="162" y="274">2.8 V</text></g>
+  <path d="M170 170 H418 L426 205 L440 172 H538 L545 200 L556 172 H698 L708 290 L724 175 H858 L866 198 L880 172 H980" fill="none" stroke="#c49a00" stroke-width="3.5"/>
+  <line x1="455" y1="252" x2="430" y2="210" stroke="#222" stroke-width="1.5" marker-end="url(#fl)"/>
+  <text x="460" y="258" font-size="14" font-weight="700">Vmin: el punto más bajo</text>
+  <text x="732" y="292" font-size="14" fill="#c62828" font-weight="700">← si llega aquí: reinicio</text>
+</svg>
+<p class="pie">Dibujo ilustrativo, no es una medición. Las caídas duran de microsegundos a milisegundos: a simple vista (o con un multímetro) no se ven.</p>
+</div>
+
+<h2><span class="n">2</span>Las 4 corridas de un vistazo</h2>
+<p>Cambias <b>solo la alimentación del hub</b> y comparas. La carga es la del escenario S3 del Exp. 0b (SoftAP con teléfonos) más ráfagas de ESP-NOW al nodo.</p>
+<div class="fig">
+<svg viewBox="0 0 1000 290" font-family="Noto Sans, Arial, sans-serif">
+  <!-- tarjeta 1 -->
+  <g>
+    <rect x="2" y="2" width="233" height="284" rx="10" fill="#fff" stroke="#222" stroke-width="2"/>
+    <text x="16" y="28" font-size="18" font-weight="800">Corrida 1</text>
+    <text x="16" y="48" font-size="13" fill="#555">USB laptop · sin WiFi</text>
+    <use href="#laptop" x="137" y="58" width="76" height="52"/>
+    <line x1="175" y1="110" x2="175" y2="124" stroke="#777" stroke-width="4"/>
+    <use href="#hub" x="130" y="126" width="90" height="60"/>
+    <text x="20" y="150" font-size="12" fill="#555">sin teléfonos</text>
+    <text x="20" y="166" font-size="12" fill="#555">(SoftAP apagado)</text>
+    <text x="16" y="222" font-size="13" font-weight="700">Te dice:</text>
+    <text x="16" y="240" font-size="13">la referencia, sin la</text>
+    <text x="16" y="257" font-size="13">carga del WiFi</text>
+  </g>
+  <!-- tarjeta 2 -->
+  <g transform="translate(255 0)">
+    <rect x="2" y="2" width="233" height="284" rx="10" fill="#fff" stroke="#222" stroke-width="2"/>
+    <text x="16" y="28" font-size="18" font-weight="800">Corrida 2</text>
+    <text x="16" y="48" font-size="13" fill="#555">USB laptop · carga S3</text>
+    <use href="#laptop" x="137" y="58" width="76" height="52"/>
+    <line x1="175" y1="110" x2="175" y2="124" stroke="#777" stroke-width="4"/>
+    <use href="#hub" x="130" y="126" width="90" height="60"/>
+    <use href="#tel" x="14" y="128" width="28" height="48"/><use href="#tel" x="48" y="128" width="28" height="48"/><use href="#tel" x="82" y="128" width="28" height="48"/>
+    <text x="14" y="194" font-size="12" fill="#555">3 teléfonos (S3)</text>
+    <text x="16" y="222" font-size="13" font-weight="700">Te dice:</text>
+    <text x="16" y="240" font-size="13">si se repite el brownout</text>
+    <text x="16" y="257" font-size="13">del Exp. 0b</text>
+  </g>
+  <!-- tarjeta 3 -->
+  <g transform="translate(510 0)">
+    <rect x="2" y="2" width="233" height="284" rx="10" fill="#fff" stroke="#222" stroke-width="2"/>
+    <text x="16" y="28" font-size="18" font-weight="800">Corrida 3</text>
+    <text x="16" y="48" font-size="13" fill="#555">cargador 5 V / 2 A · S3</text>
+    <use href="#cargador" x="152" y="56" width="46" height="57"/>
+    <line x1="175" y1="113" x2="175" y2="124" stroke="#777" stroke-width="4"/>
+    <use href="#hub" x="130" y="126" width="90" height="60"/>
+    <use href="#tel" x="14" y="128" width="28" height="48"/><use href="#tel" x="48" y="128" width="28" height="48"/><use href="#tel" x="82" y="128" width="28" height="48"/>
+    <text x="14" y="194" font-size="12" fill="#555">3 teléfonos (S3)</text>
+    <text x="16" y="222" font-size="13" font-weight="700">Te dice:</text>
+    <text x="16" y="240" font-size="13">si mejora, la culpa era</text>
+    <text x="16" y="257" font-size="13">del USB de la laptop o del cable</text>
+  </g>
+  <!-- tarjeta 4 -->
+  <g transform="translate(765 0)">
+    <rect x="2" y="2" width="231" height="284" rx="10" fill="#fff6f5" stroke="#c62828" stroke-width="3.5"/>
+    <text x="16" y="28" font-size="18" font-weight="800">Corrida 4</text>
+    <text x="16" y="48" font-size="13" fill="#555">celda + buck-boost · S3</text>
+    <use href="#celda" x="6" y="64" width="62" height="25"/>
+    <line x1="70" y1="76" x2="84" y2="76" stroke="#222" stroke-width="2" marker-end="url(#fl)"/>
+    <use href="#tp" x="86" y="60" width="54" height="34"/>
+    <line x1="142" y1="76" x2="154" y2="76" stroke="#222" stroke-width="2" marker-end="url(#fl)"/>
+    <use href="#tps" x="156" y="60" width="54" height="34"/>
+    <line x1="183" y1="96" x2="183" y2="122" stroke="#c62828" stroke-width="3" marker-end="url(#fr)"/>
+    <text x="190" y="115" font-size="11" fill="#c62828" font-weight="700">3V3</text>
+    <use href="#hub" x="130" y="126" width="90" height="60"/>
+    <use href="#tel" x="14" y="128" width="28" height="48"/><use href="#tel" x="48" y="128" width="28" height="48"/><use href="#tel" x="82" y="128" width="28" height="48"/>
+    <text x="14" y="194" font-size="12" fill="#555">3 teléfonos · <tspan fill="#c62828" font-weight="700">hub sin USB</tspan></text>
+    <text x="16" y="222" font-size="13" font-weight="700">Te dice:</text>
+    <text x="16" y="240" font-size="13">la condición real de la placa</text>
+    <text x="16" y="257" font-size="13" fill="#c62828" font-weight="700">Criterio: Vmin ≥ 3.1 V</text>
+  </g>
+</svg>
+</div>
+
+<!-- ============================== PÁGINA 2 ============================== -->
+<h2 class="salto"><span class="n">3</span>El orden del día</h2>
+<p><span class="quien tu">TÚ</span> haces todo lo físico. <span class="quien cl">CLAUDE</span> compila, flashea y captura el serial con el agente <i>runner</i>. Cuando un paso diga "avísale a Claude", escribe en la terminal lo que viene entre comillas.</p>
+<table>
+  <tr><th style="width:7%">#</th><th style="width:12%">Quién</th><th>Qué</th><th style="width:20%">Dónde se explica</th></tr>
+  <tr><td>0</td><td><span class="quien tu">TÚ</span></td><td><b>Predicción</b> (un número de Vmin para cada corrida, o "sin predicción"). Claude la escribe en <code>docs/ESTADO.md</code> <b>antes</b> de medir</td><td>Sección 11</td></tr>
+  <tr><td>A</td><td><span class="quien tu">TÚ</span></td><td>Preparar y verificar el buck-boost con el multímetro (sin ESP32)</td><td>Sección 4</td></tr>
+  <tr><td>B</td><td><span class="quien tu">TÚ</span></td><td>Montaje base: dos placas solo con USB, puntas del osciloscopio</td><td>Sección 5</td></tr>
+  <tr><td>C</td><td><span class="quien tu">TÚ</span></td><td>Configurar el osciloscopio una vez</td><td>Sección 6</td></tr>
+  <tr><td>1</td><td><span class="quien cl">CLAUDE</span> <span class="quien tu">TÚ</span></td><td>Corrida 1: Claude flashea, tú mides</td><td>Sección 8</td></tr>
+  <tr><td>2</td><td><span class="quien cl">CLAUDE</span> <span class="quien tu">TÚ</span></td><td>Corrida 2: Claude flashea, tú conectas teléfonos y mides</td><td>Sección 8</td></tr>
+  <tr><td>3</td><td><span class="quien tu">TÚ</span></td><td>Corrida 3: cambias la alimentación al cargador de pared y mides (sin reflashear)</td><td>Sección 8</td></tr>
+  <tr><td>4</td><td><span class="quien tu">TÚ</span></td><td>Corrida 4: hub con celda + buck-boost, sin USB, y mides</td><td>Sección 9</td></tr>
+  <tr><td>5</td><td><span class="quien tu">TÚ</span> <span class="quien cl">CLAUDE</span></td><td>Pasas la hoja de registro y las fotos; Claude hace el reporte</td><td>Sección 11</td></tr>
+</table>
+<div class="caja gris">
+<b>Tiempo estimado:</b> 30–45 min de preparación (soldar y verificar el módulo) y ~10 min por corrida. <b>No necesitas cargar la celda</b> para hoy: a 3.6 V está a media carga y sirve; anota su voltaje. La carga completa (anexo, sección 12) es opcional, para repetir la corrida 4 con la celda llena.
+</div>
+
+<h2><span class="n">4</span>Batería, cargador y buck-boost</h2>
+<h3>4.1 Lo que tienes y para qué sirve cada cosa</h3>
+<div class="fig">
+<svg viewBox="0 0 1000 170" font-family="Noto Sans, Arial, sans-serif">
+  <use href="#celda" x="20" y="40" width="190" height="74"/>
+  <text x="115" y="140" font-size="15" text-anchor="middle" font-weight="700">Celda 18650 (3.6 V hoy)</text>
+  <text x="115" y="160" font-size="13" text-anchor="middle" fill="#555">la fuente de energía</text>
+  <line x1="225" y1="77" x2="285" y2="77" stroke="#222" stroke-width="2.5" marker-end="url(#fl)"/>
+  <use href="#tp" x="295" y="30" width="170" height="107"/>
+  <text x="380" y="160" font-size="15" text-anchor="middle" font-weight="700">TP4056 con protección</text>
+  <text x="380" y="178" font-size="13" text-anchor="middle" fill="#555"></text>
+  <line x1="480" y1="77" x2="540" y2="77" stroke="#222" stroke-width="2.5" marker-end="url(#fl)"/>
+  <use href="#tps" x="550" y="30" width="170" height="107"/>
+  <text x="635" y="160" font-size="15" text-anchor="middle" font-weight="700">TPS63020 buck-boost</text>
+  <line x1="735" y1="77" x2="795" y2="77" stroke="#c62828" stroke-width="3" marker-end="url(#fr)"/>
+  <text x="765" y="66" font-size="14" text-anchor="middle" fill="#c62828" font-weight="700">3.3 V</text>
+  <use href="#hub" x="805" y="37" width="150" height="100"/>
+  <text x="880" y="160" font-size="15" text-anchor="middle" font-weight="700">pin 3V3 del hub</text>
+</svg>
+</div>
+<table>
+  <tr><th style="width:24%">Pieza</th><th>Qué hace</th><th style="width:30%">En la PCB de producto</th></tr>
+  <tr><td><b>TP4056 con protección</b> (azul, USB-C)</td><td>Dos cosas: <b>carga</b> la celda cuando le conectas USB, y <b>la protege</b> (corta si baja de ~2.5 V o si hay corto) cuando la usas. En la corrida 4 la usas por la parte de protección, sin USB.</td><td>Lo mismo: TP4056 + DW01A + FS8205A (hoja 1)</td></tr>
+  <tr><td><b>TPS63020</b> (negro)</td><td>Convierte el voltaje de la celda (de 4.2 a 3.0 V según su carga) en 3.3 V fijos, suba o baje. Es "buck-boost".</td><td>TPS63021, su hermano de salida fija a 3.3 V</td></tr>
+</table>
+
+<h3>4.2 Preparar el buck-boost (con multímetro, SIN el ESP32)</h3>
+<div class="caja ojo"><b>⚠ El módulo puede venir configurado a 5 V o 4.2 V.</b> El ESP32 aguanta como máximo 3.6 V en su 3V3: si lo conectas sin medir, lo puedes quemar. <b>Primero se mide, después se conecta.</b></div>
+
+<div class="fig">
+<svg viewBox="0 0 1000 330" font-family="Noto Sans, Arial, sans-serif">
+  <!-- portapilas -->
+  <rect x="15" y="150" width="175" height="70" rx="8" fill="#333"/>
+  <use href="#celda" x="25" y="160" width="150" height="50"/>
+  <text x="102" y="243" font-size="14" text-anchor="middle" font-weight="700">portapilas + celda</text>
+  <!-- TP4056 bloque -->
+  <rect x="245" y="110" width="150" height="150" rx="6" fill="#1f5fbf" stroke="#0d2f66" stroke-width="2"/>
+  <text x="320" y="190" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">TP4056</text>
+  <rect x="300" y="100" width="40" height="18" rx="4" fill="#bbb" stroke="#666"/>
+  <text x="320" y="88" font-size="13" text-anchor="middle" fill="#555">USB-C: sin conectar</text>
+  <g fill="#fff" stroke="#333" stroke-width="2"><circle cx="245" cy="160" r="8"/><circle cx="245" cy="215" r="8"/><circle cx="395" cy="160" r="8"/><circle cx="395" cy="215" r="8"/></g>
+  <g font-size="13" fill="#fff" font-weight="700"><text x="258" y="165">B+</text><text x="258" y="220">B−</text><text x="382" y="165" text-anchor="end">OUT+</text><text x="382" y="220" text-anchor="end">OUT−</text></g>
+  <!-- cables celda -> TP -->
+  <path d="M190 172 H237 V160" fill="none" stroke="#c62828" stroke-width="4"/>
+  <path d="M190 200 H237 V215" fill="none" stroke="#222" stroke-width="4"/>
+  <!-- TPS bloque -->
+  <rect x="500" y="80" width="200" height="200" rx="6" fill="#222" stroke="#000" stroke-width="2"/>
+  <rect x="600" y="185" width="70" height="65" rx="6" fill="#888"/><text x="635" y="223" font-size="13" text-anchor="middle" fill="#222" font-weight="700">1R5</text>
+  <g fill="#fff" stroke="#333" stroke-width="2"><circle cx="500" cy="115" r="8"/><circle cx="500" cy="155" r="8"/><circle cx="500" cy="195" r="8"/><circle cx="500" cy="250" r="8"/><circle cx="700" cy="140" r="8"/><circle cx="700" cy="230" r="8"/></g>
+  <g font-size="13" fill="#fff" font-weight="700"><text x="514" y="120">VIN</text><text x="514" y="160">EN</text><text x="514" y="200">PS</text><text x="514" y="255">GND</text><text x="686" y="145" text-anchor="end">OUT</text><text x="686" y="235" text-anchor="end">GND</text></g>
+  <!-- puentes de selección -->
+  <g transform="translate(560 98)">
+    <text x="0" y="0" font-size="11" fill="#ccc">selección:</text>
+    <g fill="#d9b25c"><rect x="0" y="8" width="9" height="12"/><rect x="12" y="8" width="9" height="12"/><rect x="34" y="8" width="9" height="12"/><rect x="46" y="8" width="9" height="12"/><rect x="68" y="8" width="9" height="12"/><rect x="80" y="8" width="9" height="12"/></g>
+    <rect x="66" y="6" width="25" height="16" rx="7" fill="#c9c9c9" stroke="#fff"/>
+    <g font-size="11" fill="#fff" text-anchor="middle"><text x="10" y="36">5V</text><text x="44" y="36">4V2</text><text x="78" y="36" font-weight="800">3V3</text></g>
+  </g>
+  <!-- TP -> TPS -->
+  <path d="M403 160 H445 V115 H492" fill="none" stroke="#c62828" stroke-width="4"/>
+  <path d="M403 215 H445 V250 H492" fill="none" stroke="#222" stroke-width="4"/>
+  <!-- puente EN/PS a VIN -->
+  <path d="M470 115 V195 H492 M470 155 H492" fill="none" stroke="#2e7d32" stroke-width="4"/>
+  <circle cx="470" cy="115" r="5" fill="#2e7d32"/>
+  <text x="250" y="312" font-size="14" fill="#2e7d32" font-weight="700">verde: EN y PS unidos a VIN (igual que en la PCB)</text>
+  <!-- multímetro -->
+  <rect x="800" y="40" width="170" height="250" rx="16" fill="#f2c200" stroke="#7a6100" stroke-width="2"/>
+  <rect x="818" y="60" width="134" height="64" rx="4" fill="#cfdccb" stroke="#555"/>
+  <text x="885" y="108" font-size="38" text-anchor="middle" font-family="Noto Sans Mono, Consolas, monospace" font-weight="700">3.30</text>
+  <text x="885" y="150" font-size="16" text-anchor="middle" font-weight="700">V DC</text>
+  <circle cx="885" cy="205" r="34" fill="#333"/><line x1="885" y1="205" x2="885" y2="176" stroke="#fff" stroke-width="4"/>
+  <circle cx="850" cy="270" r="7" fill="#c62828"/><circle cx="920" cy="270" r="7" fill="#222"/>
+  <path d="M850 277 C 850 320, 760 320, 740 230 C 730 180, 720 140, 708 140" fill="none" stroke="#c62828" stroke-width="3"/>
+  <path d="M920 277 C 920 330, 790 330, 708 232" fill="none" stroke="#222" stroke-width="3"/>
+  <text x="740" y="30" font-size="14" font-weight="700">debe marcar 3.25–3.35 V</text>
+</svg>
+<p class="pie">Dibujo en bloques: en tus placas los pads están donde dice la serigrafía (en el TP4056, B± y OUT± están en el mismo borde, frente al USB). Para el ejemplo se marcó el puente <b>3V3</b>; el tuyo puede venir en otro.</p>
+</div>
+
+<ol class="pasos">
+  <li><span class="quien tu">TÚ</span> <b>Suelda</b> cables o pines a los pads del TP4056 (B+, B−, OUT+, OUT−) y del TPS63020 (VIN, GND, EN, PS, OUT, GND). No tuerzas cables: un contacto flojo hace caídas que se confunden con las del radio.</li>
+  <li>Con el multímetro, revisa <b>la polaridad del portapilas</b>: punta roja al cable rojo, negra al negro → debe marcar <b>+3.6 V</b>. Si sale −3.6 V, los cables están al revés. <b>Polaridad invertida = TP4056 quemado.</b></li>
+  <li>Conecta: rojo del portapilas → <b>B+</b>, negro → <b>B−</b>. <b>OUT+ → VIN</b> del TPS63020, <b>OUT− → GND</b> (lado de entrada). El USB del TP4056, <b>sin conectar</b>.</li>
+  <li>Mide <b>EN y PS respecto a GND</b> y anota los dos valores (≈ 3.6 V o ≈ 0 V). Después <b>únelos a VIN</b> con un cable (verde en el dibujo).</li>
+  <li>Mide <b>OUT respecto a GND</b> (lado de salida). <b>Debe dar 3.25–3.35 V.</b>
+    <ul><li>4.2 V o 5 V: quita el puente de soldadura de ese pad y ponlo en <b>3V3</b> (fig. de abajo). Vuelve a medir.</li>
+        <li>0 V: revisa que EN esté unido a VIN y que OUT+ del TP4056 tenga ~3.6 V. Si OUT+ marca 0, la protección está cortada: conecta 1 s el USB del TP4056 para "despertarla".</li></ul></li>
+  <li>Cuando marque 3.3 V, <b>desconecta la celda</b> hasta la corrida 4.</li>
+</ol>
+
+<div class="fig">
+<svg viewBox="0 0 1000 150" font-family="Noto Sans, Arial, sans-serif">
+  <g transform="translate(40 20)">
+    <text x="0" y="0" font-size="16" font-weight="800" fill="#2e7d32">✔ Así: puente en 3V3</text>
+    <g fill="#d9b25c"><rect x="0" y="20" width="26" height="36"/><rect x="34" y="20" width="26" height="36"/><rect x="100" y="20" width="26" height="36"/><rect x="134" y="20" width="26" height="36"/><rect x="200" y="20" width="26" height="36"/><rect x="234" y="20" width="26" height="36"/></g>
+    <ellipse cx="230" cy="38" rx="38" ry="22" fill="#cfcfcf" stroke="#888" stroke-width="2"/>
+    <g font-size="15" text-anchor="middle" font-weight="700"><text x="30" y="80">5V</text><text x="130" y="80">4V2</text><text x="230" y="80">3V3</text></g>
+    <text x="0" y="112" font-size="14">salida 3.3 V → se puede conectar al ESP32</text>
+  </g>
+  <g transform="translate(540 20)">
+    <text x="0" y="0" font-size="16" font-weight="800" fill="#c62828">✘ Así no: puente en 5V (o 4V2)</text>
+    <g fill="#d9b25c"><rect x="0" y="20" width="26" height="36"/><rect x="34" y="20" width="26" height="36"/><rect x="100" y="20" width="26" height="36"/><rect x="134" y="20" width="26" height="36"/><rect x="200" y="20" width="26" height="36"/><rect x="234" y="20" width="26" height="36"/></g>
+    <ellipse cx="30" cy="38" rx="38" ry="22" fill="#cfcfcf" stroke="#888" stroke-width="2"/>
+    <g font-size="15" text-anchor="middle" font-weight="700"><text x="30" y="80">5V</text><text x="130" y="80">4V2</text><text x="230" y="80">3V3</text></g>
+    <text x="0" y="112" font-size="14" fill="#c62828">salida 5 V → quema el ESP32. Muévelo y vuelve a medir</text>
+  </g>
+</svg>
+<p class="pie">Los pads del puente están en la cara de arriba del módulo, junto a las letras 5V · 4V2 · 3V3. Puede que vengan sin puente o con uno distinto: lo que manda es lo que mide el multímetro.</p>
+</div>
+
+<!-- ============================== MONTAJE BASE ============================== -->
+<h2 class="salto"><span class="n">5</span>Montaje base (corridas 1, 2 y 3)</h2>
+<p><b>Sí: las dos placas, cada una solo con su USB a la laptop, y nada más.</b> El nodo no se mide: solo contesta los pings de ESP-NOW para que el hub transmita como en el Exp. 0b. No hace falta tierra común ni cables entre placas.</p>
+
+<div class="fig">
+<svg viewBox="0 0 1000 440" font-family="Noto Sans, Arial, sans-serif">
+  <!-- laptop -->
+  <use href="#laptop" x="15" y="150" width="170" height="119"/>
+  <text x="100" y="290" font-size="15" text-anchor="middle" font-weight="700">laptop</text>
+  <!-- nodo -->
+  <rect x="30" y="345" width="140" height="62" rx="5" fill="#263238"/>
+  <rect x="55" y="352" width="70" height="30" rx="2" fill="#c9ccd1"/>
+  <text x="100" y="400" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">NODO</text>
+  <path d="M100 296 V345" stroke="#777" stroke-width="6"/>
+  <text x="110" y="330" font-size="12" fill="#555">USB</text>
+  <text x="100" y="428" font-size="13" text-anchor="middle" fill="#555">solo USB, nada más</text>
+  <!-- hub -->
+  <rect x="300" y="80" width="220" height="300" rx="8" fill="#263238" stroke="#000" stroke-width="2"/>
+  <rect x="330" y="95" width="130" height="100" rx="3" fill="#c9ccd1"/>
+  <text x="395" y="140" font-size="13" text-anchor="middle" font-weight="700">WROOM-32U</text>
+  <circle cx="450" cy="105" r="5" fill="#d4af37"/>
+  <text x="410" y="245" font-size="22" fill="#fff" text-anchor="middle" font-weight="800">HUB</text>
+  <text x="410" y="268" font-size="12" fill="#ccc" text-anchor="middle">A4:F0:0F:64:AC:68</text>
+  <g fill="#999"><rect x="306" y="104" width="12" height="12"/><rect x="306" y="124" width="12" height="12"/><rect x="306" y="144" width="12" height="12"/><rect x="306" y="164" width="12" height="12"/><rect x="306" y="184" width="12" height="12"/><rect x="306" y="204" width="12" height="12"/><rect x="306" y="224" width="12" height="12"/><rect x="306" y="244" width="12" height="12"/><rect x="306" y="264" width="12" height="12"/><rect x="306" y="284" width="12" height="12"/><rect x="306" y="304" width="12" height="12"/><rect x="306" y="324" width="12" height="12"/><rect x="306" y="344" width="12" height="12"/>
+  <rect x="502" y="144" width="12" height="12"/><rect x="502" y="164" width="12" height="12"/><rect x="502" y="184" width="12" height="12"/><rect x="502" y="204" width="12" height="12"/><rect x="502" y="224" width="12" height="12"/><rect x="502" y="244" width="12" height="12"/><rect x="502" y="264" width="12" height="12"/><rect x="502" y="284" width="12" height="12"/><rect x="502" y="304" width="12" height="12"/></g>
+  <rect x="502" y="104" width="12" height="12" fill="#c62828"/><rect x="502" y="124" width="12" height="12" fill="#000" stroke="#fff"/>
+  <rect x="502" y="324" width="12" height="12" fill="#000" stroke="#fff"/><rect x="502" y="344" width="12" height="12" fill="#e07b00"/>
+  <g font-size="12" fill="#fff" text-anchor="end" font-weight="700"><text x="496" y="114">3V3</text><text x="496" y="134">GND</text><text x="496" y="334">GND</text><text x="496" y="354">5V</text></g>
+  <!-- USB hub a laptop -->
+  <rect x="395" y="378" width="30" height="14" fill="#bbb" stroke="#555"/>
+  <path d="M410 392 V418 H215 C 195 418, 186 330, 186 268" fill="none" stroke="#777" stroke-width="6"/>
+  <text x="300" y="412" font-size="12" fill="#555">USB (corridas 1–2)</text>
+  <!-- osciloscopio -->
+  <rect x="760" y="120" width="225" height="215" rx="10" fill="#e4e4e4" stroke="#444" stroke-width="2"/>
+  <rect x="790" y="138" width="140" height="110" fill="#111"/>
+  <path d="M790 172 H850 L856 180 L862 173 H930" stroke="#e6c200" stroke-width="2" fill="none"/>
+  <path d="M790 210 H930" stroke="#26b5d6" stroke-width="2" fill="none"/>
+  <g fill="#999"><circle cx="955" cy="160" r="10"/><circle cx="955" cy="195" r="10"/><circle cx="955" cy="230" r="10"/></g>
+  <circle cx="790" cy="290" r="13" fill="#fff" stroke="#c49a00" stroke-width="5"/><text x="790" y="318" font-size="13" text-anchor="middle" font-weight="700">CH1</text>
+  <circle cx="850" cy="290" r="13" fill="#fff" stroke="#0e8fb0" stroke-width="5"/><text x="850" y="318" font-size="13" text-anchor="middle" font-weight="700">CH2</text>
+  <text x="872" y="355" font-size="15" text-anchor="middle" font-weight="700">osciloscopio</text>
+  <!-- punta CH1 -->
+  <rect x="560" y="101" width="58" height="16" rx="7" fill="#c49a00"/>
+  <line x1="560" y1="110" x2="516" y2="110" stroke="#555" stroke-width="3"/>
+  <path d="M575 117 Q 560 132 516 130" fill="none" stroke="#000" stroke-width="3"/>
+  <path d="M618 109 C 720 109, 790 180, 790 277" fill="none" stroke="#c49a00" stroke-width="4"/>
+  <text x="560" y="88" font-size="14" font-weight="700" fill="#8a6c00">CH1: punta → 3V3</text>
+  <text x="565" y="150" font-size="13">caimán → GND (corto)</text>
+  <!-- punta CH2 -->
+  <rect x="560" y="342" width="58" height="16" rx="7" fill="#0e8fb0"/>
+  <line x1="560" y1="350" x2="516" y2="350" stroke="#555" stroke-width="3"/>
+  <path d="M575 342 Q 560 328 516 330" fill="none" stroke="#000" stroke-width="3"/>
+  <path d="M618 351 C 720 351, 850 360, 850 303" fill="none" stroke="#0e8fb0" stroke-width="4"/>
+  <text x="565" y="385" font-size="14" font-weight="700" fill="#0b6f8a">CH2: punta → 5V</text>
+  <text x="565" y="320" font-size="13">caimán → GND</text>
+  <!-- teléfonos -->
+  <use href="#tel" x="170" y="20" width="26" height="45"/><use href="#tel" x="202" y="20" width="26" height="45"/><use href="#tel" x="234" y="20" width="26" height="45"/>
+  <g fill="none" stroke="#1f5fbf" stroke-width="2.5"><path d="M272 52 q 8 -10 0 -20"/><path d="M282 58 q 14 -16 0 -32"/></g>
+  <text x="170" y="12" font-size="13" fill="#555">teléfonos (corridas 2, 3 y 4)</text>
+</svg>
+<p class="pie">Las posiciones de los pines son de ejemplo. En tu tarjeta busca <b>3V3</b>, <b>GND</b> y <b>5V</b> (o <b>VIN</b>) por la serigrafía. Si el hub está en protoboard, mete un cable corto (2–3 cm) en la misma fila de cada pin y engancha la punta ahí.</p>
+</div>
+
+<div class="dos">
+<div class="caja ojo" style="margin-top:0">
+<h3>Desconecta del hub y del nodo</h3>
+<ul style="margin-bottom:0">
+  <li>Sensores VL53L1X (los del Exp. 1)</li>
+  <li>LED de cruce y su resistencia</li>
+  <li>Cable de pulsos GPIO4 → 330 Ω → GPIO16</li>
+  <li>Cualquier tierra común entre las placas</li>
+</ul>
+</div>
+<div class="caja" style="margin-top:0">
+<h3>Colores de esta guía</h3>
+<span class="color" style="background:#c62828"></span>3V3 y + de la celda ·
+<span class="color" style="background:#e07b00"></span>5V ·
+<span class="color" style="background:#222"></span>GND ·
+<span class="color" style="background:#2e7d32"></span>puente EN/PS ·
+<span class="color" style="background:#c49a00"></span>punta CH1 ·
+<span class="color" style="background:#0e8fb0"></span>punta CH2
+</div>
+</div>
+
+<h3>La tierra de la punta: corta, siempre</h3>
+<div class="fig">
+<svg viewBox="0 0 1000 200" font-family="Noto Sans, Arial, sans-serif">
+  <g>
+    <text x="0" y="20" font-size="16" font-weight="800" fill="#2e7d32">✔ Bien: resorte o caimán corto</text>
+    <rect x="30" y="140" width="20" height="20" fill="#c62828"/><rect x="62" y="140" width="20" height="20" fill="#000"/>
+    <text x="40" y="180" font-size="12" text-anchor="middle">3V3</text><text x="72" y="180" font-size="12" text-anchor="middle">GND</text>
+    <rect x="30" y="50" width="20" height="70" rx="8" fill="#c49a00"/><line x1="40" y1="120" x2="40" y2="140" stroke="#555" stroke-width="3"/>
+    <path d="M48 112 Q 72 118 72 140" fill="none" stroke="#000" stroke-width="3"/>
+    <rect x="210" y="40" width="250" height="130" fill="#111"/>
+    <path d="M210 95 H320 L328 118 L338 97 H460" fill="none" stroke="#e6c200" stroke-width="3"/>
+    <text x="335" y="190" font-size="13" text-anchor="middle">se ve la caída real</text>
+  </g>
+  <g transform="translate(520 0)">
+    <text x="0" y="20" font-size="16" font-weight="800" fill="#c62828">✘ Mal: cable de tierra largo (lazo)</text>
+    <rect x="30" y="140" width="20" height="20" fill="#c62828"/><rect x="62" y="140" width="20" height="20" fill="#000"/>
+    <rect x="30" y="50" width="20" height="70" rx="8" fill="#c49a00"/><line x1="40" y1="120" x2="40" y2="140" stroke="#555" stroke-width="3"/>
+    <path d="M48 70 C 160 40, 170 190, 72 160" fill="none" stroke="#000" stroke-width="3"/>
+    <rect x="210" y="40" width="250" height="130" fill="#111"/>
+    <path d="M210 95 l5 -9 l5 14 l5 -12 l5 8 l5 -10 l5 13 l5 -9 l5 6 l5 -11 l5 12 l5 -8 l5 10 l5 -13 l5 9 l5 -6 l5 11 l5 -12 l5 26 l5 -24 l5 10 l5 -9 l5 7 l5 -12 l5 13 l5 -10 l5 8 l5 -9 l5 12 l5 -11 l5 6 l5 -8 l5 13 l5 -12 l5 9 l5 -7 l5 10 l5 -12 l5 8 l5 -6 l5 9 l5 -10 l5 12 l5 -9 l5 6 l5 -8 l5 10 l5 -5" fill="none" stroke="#e6c200" stroke-width="2"/>
+    <text x="335" y="190" font-size="13" text-anchor="middle">el lazo capta el WiFi: picos falsos</text>
+  </g>
+</svg>
+<p class="pie">El caimán solo va a <b>GND</b>. La tierra de la punta está unida a la tierra del enchufe del osciloscopio: si la enganchas a 3V3 o a 5V, haces un corto.</p>
+</div>
+
+<!-- ============================== OSCILOSCOPIO ============================== -->
+<h2 class="salto"><span class="n">6</span>Configurar el osciloscopio (una vez)</h2>
+<div class="fig">
+<svg viewBox="0 0 1000 400" font-family="Noto Sans, Arial, sans-serif">
+  <!-- pantalla A -->
+  <text x="20" y="18" font-size="16" font-weight="800">A · Vista general (para empezar)</text>
+  <text x="20" y="44" font-size="13" fill="#e6e6e6">.</text>
+  <rect x="20" y="30" width="440" height="22" fill="#2a2a2a"/>
+  <text x="28" y="46" font-size="13" fill="#fff">H 100 µs/div</text>
+  <text x="452" y="46" font-size="13" fill="#ffd400" text-anchor="end">Trig CH1 ⬇ 3.10 V · Normal</text>
+  <rect x="20" y="52" width="440" height="264" fill="#111"/>
+  <g stroke="#3a3a3a" stroke-width="1">
+    <line x1="64" y1="52" x2="64" y2="316"/><line x1="108" y1="52" x2="108" y2="316"/><line x1="152" y1="52" x2="152" y2="316"/><line x1="196" y1="52" x2="196" y2="316"/><line x1="240" y1="52" x2="240" y2="316" stroke="#555"/><line x1="284" y1="52" x2="284" y2="316"/><line x1="328" y1="52" x2="328" y2="316"/><line x1="372" y1="52" x2="372" y2="316"/><line x1="416" y1="52" x2="416" y2="316"/>
+    <line x1="20" y1="85" x2="460" y2="85"/><line x1="20" y1="118" x2="460" y2="118"/><line x1="20" y1="151" x2="460" y2="151"/><line x1="20" y1="184" x2="460" y2="184" stroke="#555"/><line x1="20" y1="217" x2="460" y2="217"/><line x1="20" y1="250" x2="460" y2="250"/><line x1="20" y1="283" x2="460" y2="283"/>
+  </g>
+  <path d="M20 98 H234 L240 116 L252 99 H460" fill="none" stroke="#ffd400" stroke-width="2.5"/>
+  <polygon points="460,111 472,104 472,118" fill="#ffd400"/><text x="476" y="116" font-size="12" fill="#8a6c00" font-weight="700">3.1 V</text>
+  <polygon points="240,52 233,40 247,40" fill="#ffd400" transform="translate(0 0)"/>
+  <polygon points="20,316 8,309 8,323" fill="#ffd400"/><text x="26" y="310" font-size="12" fill="#ffd400">0 V</text>
+  <rect x="20" y="316" width="440" height="24" fill="#2a2a2a"/>
+  <text x="28" y="333" font-size="13" fill="#ffd400">CH1 500 mV/div · DC · ×10 · BW 20M</text>
+  <rect x="300" y="350" width="160" height="26" rx="4" fill="#ffd400"/><text x="380" y="368" font-size="14" text-anchor="middle" font-weight="700">Min CH1 = 3.05 V</text>
+  <!-- pantalla B -->
+  <text x="540" y="18" font-size="16" font-weight="800">B · Detalle (para leer Vmin)</text>
+  <rect x="540" y="30" width="440" height="22" fill="#2a2a2a"/>
+  <text x="548" y="46" font-size="13" fill="#fff">H 100 µs/div</text>
+  <text x="972" y="46" font-size="13" fill="#ffd400" text-anchor="end">Trig CH1 ⬇ 3.10 V · Normal</text>
+  <rect x="540" y="52" width="440" height="264" fill="#111"/>
+  <g stroke="#3a3a3a" stroke-width="1">
+    <line x1="584" y1="52" x2="584" y2="316"/><line x1="628" y1="52" x2="628" y2="316"/><line x1="672" y1="52" x2="672" y2="316"/><line x1="716" y1="52" x2="716" y2="316"/><line x1="760" y1="52" x2="760" y2="316" stroke="#555"/><line x1="804" y1="52" x2="804" y2="316"/><line x1="848" y1="52" x2="848" y2="316"/><line x1="892" y1="52" x2="892" y2="316"/><line x1="936" y1="52" x2="936" y2="316"/>
+    <line x1="540" y1="85" x2="980" y2="85"/><line x1="540" y1="118" x2="980" y2="118"/><line x1="540" y1="151" x2="980" y2="151"/><line x1="540" y1="184" x2="980" y2="184" stroke="#555"/><line x1="540" y1="217" x2="980" y2="217"/><line x1="540" y1="250" x2="980" y2="250"/><line x1="540" y1="283" x2="980" y2="283"/>
+  </g>
+  <path d="M540 184 H752 L762 263 L774 214 L788 196 L806 188 L830 186 H980" fill="none" stroke="#ffd400" stroke-width="2.5"/>
+  <line x1="540" y1="264" x2="980" y2="264" stroke="#fff" stroke-dasharray="5 4"/>
+  <text x="975" y="279" font-size="13" fill="#fff" text-anchor="end">cursor: Vmin ≈ 3.05 V</text>
+  <polygon points="980,250 992,243 992,257" fill="#ffd400"/>
+  <text x="548" y="179" font-size="12" fill="#bbb">3.3 V al centro</text>
+  <rect x="540" y="316" width="440" height="24" fill="#2a2a2a"/>
+  <text x="548" y="333" font-size="13" fill="#ffd400">CH1 100 mV/div · offset −3.3 V · DC</text>
+  <text x="540" y="368" font-size="13" fill="#555">Cada división vertical = 0.1 V. El centro de la pantalla = 3.3 V.</text>
+</svg>
+<p class="pie">Pantallas de ejemplo: <b>3.05 V no es una medición</b>, es para que reconozcas lo que vas a ver. Los nombres de los menús cambian según la marca (Rigol, Siglent, Owon, Hantek…); busca la función, no el texto exacto.</p>
+</div>
+
+<ol class="pasos">
+  <li><b>Punta en ×10</b>: el interruptor de la punta y el menú del canal (CH1 → Probe → 10X). Si no coinciden, todo sale 10 veces chico.</li>
+  <li><b>Compensación</b> (1 min): engancha la punta a la salida de calibración del equipo (onda cuadrada, ~1 kHz) y presiona <i>Auto</i>. Las esquinas deben salir rectas; si no, gira el tornillito de la punta.</li>
+  <li><b>CH1:</b> acoplamiento <b>DC</b>, <b>BW limit 20 MHz</b> si existe, <b>500 mV/div</b>, la marca de 0 V hasta abajo. 3.3 V queda a ~6.6 divisiones.</li>
+  <li><b>Base de tiempo:</b> 100 µs/div.</li>
+  <li><b>Disparo:</b> fuente CH1, tipo <i>Edge</i>, pendiente de <b>bajada</b> ⬇, nivel <b>3.10 V</b>, modo <b>Normal</b> (no Auto: en Auto redibuja siempre y no congela la caída).</li>
+  <li><b>Measure → Min</b> en CH1 (y en CH2). Si tiene <i>Display → Persistence → Infinite</i>, actívalo: se quedan dibujadas todas las caídas.</li>
+  <li><b>CH2</b> (5V en corridas 1–3; OUT del módulo en la 4): DC, ×10, <b>2 V/div</b>, su 0 V también hasta abajo: 5 V queda a 2.5 divisiones, debajo del trazo de CH1, y no se enciman.</li>
+</ol>
+<div class="caja gris"><b>Prueba en seco:</b> con el hub encendido por USB, sin teléfonos, debes ver una línea recta en ~3.3 V (CH1) y ~5 V (CH2). Si CH1 marca 0.33 V, revisa el ×10. Si no ves nada en modo Normal, cambia un momento a Auto para encontrar el trazo.</div>
+
+<!-- ============================== ESCALERA ============================== -->
+<h2 class="salto"><span class="n">7</span>Cómo encontrar Vmin: el método de la escalera</h2>
+<p>El modo Normal solo dibuja cuando el voltaje cruza el nivel de disparo hacia abajo. Moviendo ese nivel encierras el punto más bajo. Úsalo en <b>todas</b> las corridas, junto con el <i>Min</i> automático.</p>
+<div class="fig">
+<svg viewBox="0 0 1000 360" font-family="Noto Sans, Arial, sans-serif">
+  <text x="40" y="22" font-size="15" font-weight="800">Ejemplo (no es una medición)</text>
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <rect x="60" y="40" width="140" height="36" rx="6" fill="#fff" stroke="#bbb"/><text x="130" y="64" fill="#999">3.25 V</text>
+    <rect x="60" y="80" width="140" height="36" rx="6" fill="#fff" stroke="#bbb"/><text x="130" y="104" fill="#999">3.20 V</text>
+    <rect x="60" y="120" width="140" height="36" rx="6" fill="#fff" stroke="#bbb"/><text x="130" y="144" fill="#999">3.15 V</text>
+    <rect x="60" y="160" width="140" height="36" rx="6" fill="#fff8d6" stroke="#c49a00" stroke-width="2.5"/><text x="130" y="184">3.10 V</text>
+    <rect x="60" y="200" width="140" height="36" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/><text x="130" y="224">3.05 V</text>
+    <rect x="60" y="240" width="140" height="36" rx="6" fill="#fff" stroke="#c62828" stroke-width="2"/><text x="130" y="264">3.00 V</text>
+    <rect x="60" y="280" width="140" height="36" rx="6" fill="#fff" stroke="#bbb"/><text x="130" y="304" fill="#999">2.95 V</text>
+  </g>
+  <text x="18" y="184" font-size="13" font-weight="700" fill="#8a6c00">inicio</text>
+  <g font-size="14">
+    <text x="215" y="184" fill="#2e7d32" font-weight="700">✔ dispara → baja</text>
+    <text x="215" y="224" fill="#2e7d32" font-weight="700">✔ dispara → baja</text>
+    <text x="215" y="264" fill="#c62828" font-weight="700">✘ 1 min sin disparar</text>
+  </g>
+  <text x="60" y="345" font-size="15" font-weight="800">→ Vmin entre 3.00 y 3.05 V: anota "≈ 3.05 V"</text>
+
+  <!-- diagrama de flujo -->
+  <g font-size="14">
+    <rect x="560" y="30" width="230" height="44" rx="22" fill="#fff8d6" stroke="#c49a00" stroke-width="2"/>
+    <text x="675" y="57" text-anchor="middle" font-weight="700">Nivel de disparo en 3.10 V</text>
+    <line x1="675" y1="74" x2="675" y2="100" stroke="#222" stroke-width="2" marker-end="url(#fl)"/>
+    <polygon points="675,102 790,150 675,198 560,150" fill="#fff" stroke="#222" stroke-width="2"/>
+    <text x="675" y="146" text-anchor="middle" font-weight="700">¿Dispara en</text>
+    <text x="675" y="164" text-anchor="middle" font-weight="700">~1 minuto?</text>
+    <!-- sí -->
+    <line x1="790" y1="150" x2="840" y2="150" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#fv)"/>
+    <text x="800" y="140" fill="#2e7d32" font-weight="800">sí</text>
+    <rect x="842" y="125" width="150" height="50" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="917" y="146" text-anchor="middle">baja el nivel</text><text x="917" y="164" text-anchor="middle">0.05 V</text>
+    <path d="M917 125 V 88 H 700 V 100" fill="none" stroke="#2e7d32" stroke-width="2" marker-end="url(#fv)"/>
+    <!-- no -->
+    <line x1="675" y1="198" x2="675" y2="228" stroke="#c62828" stroke-width="2.5" marker-end="url(#fr)"/>
+    <text x="685" y="218" fill="#c62828" font-weight="800">no</text>
+    <polygon points="675,230 800,272 675,314 550,272" fill="#fff" stroke="#222" stroke-width="2"/>
+    <text x="675" y="268" text-anchor="middle" font-weight="700">¿Ya disparó en</text>
+    <text x="675" y="286" text-anchor="middle" font-weight="700">algún nivel?</text>
+    <line x1="800" y1="272" x2="840" y2="272" stroke="#222" stroke-width="2" marker-end="url(#fl)"/>
+    <text x="806" y="262" font-weight="800">sí</text>
+    <rect x="842" y="240" width="150" height="66" rx="8" fill="#222"/>
+    <text x="917" y="264" text-anchor="middle" fill="#fff" font-weight="700">Vmin ≈ el último</text>
+    <text x="917" y="283" text-anchor="middle" fill="#fff" font-weight="700">nivel que disparó</text>
+    <text x="917" y="300" text-anchor="middle" fill="#ccc" font-size="12">anótalo y toma foto</text>
+    <line x1="550" y1="272" x2="510" y2="272" stroke="#222" stroke-width="2" marker-end="url(#fl)"/>
+    <text x="520" y="262" font-weight="800">no</text>
+    <rect x="390" y="248" width="118" height="50" rx="8" fill="#fff" stroke="#222" stroke-width="2"/>
+    <text x="449" y="269" text-anchor="middle">sube el nivel</text><text x="449" y="287" text-anchor="middle">0.05 V</text>
+    <path d="M449 248 V 150 H 558" fill="none" stroke="#222" stroke-width="2" marker-end="url(#fl)"/>
+  </g>
+</svg>
+</div>
+<div class="dos">
+<div class="caja">
+<h3>Qué foto tomar en cada corrida</h3>
+<ol style="margin-bottom:0">
+  <li>Con <b>Single</b>: la peor caída congelada en la vista B (detalle), con el <i>Min</i> visible.</li>
+  <li>Con 1–2 ms/div: varias caídas seguidas (para ver cada cuánto pasan).</li>
+  <li>Si existe: la pantalla con persistencia después de 1–2 min.</li>
+</ol>
+<p style="margin:2mm 0 0">Nombre: <code>e1_c2_detalle.png</code>, <code>e1_c2_varias.png</code>… (c = corrida).</p>
+</div>
+<div class="caja">
+<h3>Duración de la caída</h3>
+<p style="margin-bottom:0">En la vista B, con los cursores de tiempo (<i>Cursor → Time</i>): desde que el trazo sale de 3.3 V hasta que regresa. Anótala en µs. Sirve para dimensionar el capacitor de bulk de la PCB.</p>
+</div>
+</div>
+
+<!-- ============================== CORRIDAS 1-3 ============================== -->
+<h2 class="salto"><span class="n">8</span>Corridas 1, 2 y 3</h2>
+<h3>Así transcurre una corrida</h3>
+<div class="fig">
+<svg viewBox="0 0 1000 170" font-family="Noto Sans, Arial, sans-serif">
+  <rect x="30" y="40" width="70" height="44" fill="#ddd"/><text x="65" y="67" font-size="13" text-anchor="middle">arranca</text>
+  <rect x="100" y="40" width="200" height="44" fill="#e8eef7"/><text x="200" y="60" font-size="13" text-anchor="middle" font-weight="700">espera ≤ 60 s</text><text x="200" y="77" font-size="12" text-anchor="middle">conecta teléfonos · Iniciar</text>
+  <rect x="300" y="40" width="600" height="44" fill="#f1f1f1"/>
+  <rect x="380" y="40" width="260" height="44" fill="#fff1b8" stroke="#c49a00" stroke-width="2"/>
+  <text x="510" y="60" font-size="14" text-anchor="middle" font-weight="800">MIDE AQUÍ ~2 min</text><text x="510" y="77" font-size="12" text-anchor="middle">escalera + fotos</text>
+  <text x="770" y="67" font-size="13" text-anchor="middle">ráfagas ESP-NOW: 100 × 3 s ≈ 5 min</text>
+  <rect x="900" y="40" width="70" height="44" fill="#ddd"/><text x="935" y="67" font-size="13" text-anchor="middle">fin</text>
+  <g font-size="12" fill="#555" text-anchor="middle"><line x1="30" y1="90" x2="30" y2="100" stroke="#555"/><text x="30" y="115">0</text><line x1="300" y1="90" x2="300" y2="100" stroke="#555"/><text x="300" y="115">~1 min</text><line x1="900" y1="90" x2="900" y2="100" stroke="#555"/><text x="900" y="115">~6 min</text></g>
+  <text x="30" y="148" font-size="13">Corrida 1 (sin SoftAP) no tiene espera: entra directo a las ráfagas. Si el hub se reinicia, todo vuelve a empezar desde "arranca": cuéntalo.</text>
+</svg>
+</div>
+
+<div class="dos">
+<div>
+<h3>Los teléfonos (corridas 2, 3 y 4)</h3>
+<div class="fig">
+<svg viewBox="0 0 500 300" font-family="Noto Sans, Arial, sans-serif">
+  <g>
+    <rect x="10" y="10" width="140" height="250" rx="18" fill="#333"/><rect x="20" y="30" width="120" height="200" rx="3" fill="#fff"/>
+    <rect x="20" y="30" width="120" height="22" fill="#eee"/><text x="80" y="45" font-size="10" text-anchor="middle">192.168.4.1/?estres=1</text>
+    <text x="30" y="85" font-size="14" font-weight="700">Descargas</text><text x="130" y="110" font-size="24" text-anchor="end" font-weight="800">57 ↑</text>
+    <text x="30" y="150" font-size="14" font-weight="700">Fallidas</text><text x="130" y="175" font-size="24" text-anchor="end" font-weight="800">0</text>
+    <text x="80" y="282" font-size="14" text-anchor="middle" font-weight="800">1 · estrés</text>
+  </g>
+  <g transform="translate(170 0)">
+    <rect x="10" y="10" width="140" height="250" rx="18" fill="#333"/><rect x="20" y="30" width="120" height="200" rx="3" fill="#fff"/>
+    <rect x="20" y="30" width="120" height="22" fill="#eee"/><text x="80" y="45" font-size="10" text-anchor="middle">192.168.4.1/</text>
+    <text x="30" y="85" font-size="13" font-weight="700">WebSocket:</text><text x="30" y="105" font-size="15" fill="#2e7d32" font-weight="800">conectado</text>
+    <rect x="32" y="160" width="96" height="34" rx="17" fill="#1f5fbf"/><text x="80" y="182" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">Iniciar corrida</text>
+    <text x="80" y="282" font-size="14" text-anchor="middle" font-weight="800">2 · escucha</text>
+  </g>
+  <g transform="translate(340 0)">
+    <rect x="10" y="10" width="140" height="250" rx="18" fill="#333"/><rect x="20" y="30" width="120" height="200" rx="3" fill="#fff"/>
+    <rect x="20" y="30" width="120" height="22" fill="#eee"/><text x="80" y="45" font-size="10" text-anchor="middle">192.168.4.1/</text>
+    <text x="30" y="85" font-size="13" font-weight="700">WebSocket:</text><text x="30" y="105" font-size="15" fill="#2e7d32" font-weight="800">conectado</text>
+    <text x="80" y="282" font-size="14" text-anchor="middle" font-weight="800">3 · escucha</text>
+  </g>
+</svg>
+</div>
+</div>
+<div>
+<h3>Antes de conectarlos</h3>
+<ul class="check">
+  <li><b>Datos móviles apagados</b> (si no, el teléfono se pasa a datos porque la red "no tiene internet")</li>
+  <li>Red <b>DASH-0b</b>, contraseña <code>dash0b2026</code></li>
+  <li>"Mantener conexión aunque no tenga internet": sí</li>
+  <li>Pantalla siempre encendida (sin bloqueo automático)</li>
+</ul>
+<p><b>Si el hub se reinicia</b>, la red DASH-0b desaparece unos segundos y en el teléfono 1 suben las <b>Fallidas</b>. Así cuentas reinicios cuando no hay serial (corridas 3 y 4). Después de cada reinicio, <b>recarga la página del teléfono 1</b>.</p>
+</div>
+</div>
+
+<div class="tarjeta salto">
+<h3>Corrida 1 · USB de la laptop · sin WiFi <span class="etq" style="color:#555">referencia</span></h3>
+<ol class="pasos">
+  <li><span class="quien tu">TÚ</span> Montaje de la sección 5. Avísale a Claude: <b>"listo para la corrida 1 de E1"</b>.</li>
+  <li><span class="quien cl">CLAUDE</span> Identifica las placas por MAC; flashea el hub con <code>prueba_0b_hub</code> en <code>-DSOFTAP_ACTIVO=0 -DMODO_RAFAGAS=1</code> y el nodo con <code>prueba_0b_nodo</code>; captura el serial del hub (cuenta brownouts). Te avisa cuando empiecen las ráfagas.</li>
+  <li><span class="quien tu">TÚ</span> Sin teléfonos. Escalera en CH1 (3V3) y Min en CH2 (5V) durante ~2 min. Fotos. Anota en la hoja.</li>
+</ol>
+</div>
+
+<div class="tarjeta">
+<h3>Corrida 2 · USB de la laptop · carga S3 <span class="etq" style="color:#c62828">repite el brownout del 0b</span></h3>
+<ol class="pasos">
+  <li><span class="quien tu">TÚ</span> Avísale a Claude: <b>"listo para la corrida 2"</b>.</li>
+  <li><span class="quien cl">CLAUDE</span> Reflashea el hub con <code>-DMODO_RAFAGAS=1</code> (SoftAP encendido) y el nodo; captura el serial. Te avisa cuando el hub arranque.</li>
+  <li><span class="quien tu">TÚ</span> Conecta los teléfonos: el 1 en <code>192.168.4.1/?estres=1</code> (que suban las Descargas), el 2 y el 3 en <code>192.168.4.1/</code>. Toca <b>Iniciar corrida</b> en uno de escucha (o espera los 60 s).</li>
+  <li><span class="quien tu">TÚ</span> Mide ~2 min: escalera, Min, duración de la caída y fotos. Anota si la red se cae (reinicios).</li>
+</ol>
+</div>
+
+<div class="tarjeta">
+<h3>Corrida 3 · cargador de pared 5 V / 2 A · carga S3 <span class="etq" style="color:#555">¿era la fuente?</span></h3>
+<ol class="pasos">
+  <li><span class="quien tu">TÚ</span> Desconecta el USB del hub de la laptop y conéctalo al <b>cargador de pared</b> con el <b>cable más corto que tengas</b>. El nodo sigue en la laptop. <b>No se reflashea</b>: el hub arranca solo con el programa de la corrida 2.</li>
+  <li><span class="quien tu">TÚ</span> Las puntas se quedan igual (CH1 en 3V3, CH2 en 5V). Reconecta los teléfonos y repite los pasos 3–4 de la corrida 2.</li>
+  <li><span class="quien tu">TÚ</span> Aquí no hay serial: <b>los reinicios los cuentas tú</b> por el teléfono 1.</li>
+</ol>
+</div>
+
+<!-- ============================== CORRIDA 4 ============================== -->
+<h2 class="salto"><span class="n">9</span>Corrida 4 · celda + buck-boost · carga S3</h2>
+<div class="caja ojo"><b>⚠ El hub NO puede tener USB conectado en esta corrida.</b> Con USB habría dos fuentes peleando en el mismo riel de 3.3 V (el regulador de la tarjeta y el buck-boost). Tampoco uses el pin 5V/VIN: el buck-boost entra por <b>3V3</b>.</div>
+
+<div class="fig">
+<svg viewBox="0 0 1000 450" font-family="Noto Sans, Arial, sans-serif">
+  <!-- osciloscopio -->
+  <rect x="20" y="15" width="220" height="150" rx="10" fill="#e4e4e4" stroke="#444" stroke-width="2"/>
+  <rect x="40" y="30" width="140" height="95" fill="#111"/>
+  <path d="M40 65 H110 L116 74 L122 66 H180" stroke="#e6c200" stroke-width="2" fill="none"/>
+  <path d="M40 95 H112 L116 99 L120 95 H180" stroke="#26b5d6" stroke-width="2" fill="none"/>
+  <circle cx="240" cy="60" r="11" fill="#fff" stroke="#c49a00" stroke-width="5"/><text x="210" y="148" font-size="13" font-weight="700">osciloscopio</text>
+  <circle cx="240" cy="110" r="11" fill="#fff" stroke="#0e8fb0" stroke-width="5"/>
+  <text x="200" y="64" font-size="12" font-weight="700" text-anchor="end">CH1</text><text x="200" y="114" font-size="12" font-weight="700" text-anchor="end">CH2</text>
+  <!-- portapilas -->
+  <rect x="15" y="250" width="160" height="66" rx="8" fill="#333"/>
+  <use href="#celda" x="25" y="258" width="140" height="50"/>
+  <text x="95" y="340" font-size="13" text-anchor="middle" font-weight="700">celda: ___ V antes</text>
+  <text x="95" y="358" font-size="13" text-anchor="middle" font-weight="700">___ V después</text>
+  <!-- TP4056 -->
+  <rect x="215" y="230" width="130" height="110" rx="6" fill="#1f5fbf" stroke="#0d2f66" stroke-width="2"/>
+  <text x="280" y="290" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">TP4056</text>
+  <rect x="262" y="222" width="36" height="14" rx="4" fill="#bbb" stroke="#666"/>
+  <text x="280" y="212" font-size="12" text-anchor="middle" fill="#555">USB: sin conectar</text>
+  <g fill="#fff" stroke="#333" stroke-width="2"><circle cx="215" cy="260" r="7"/><circle cx="215" cy="310" r="7"/><circle cx="345" cy="260" r="7"/><circle cx="345" cy="310" r="7"/></g>
+  <g font-size="11" fill="#fff" font-weight="700"><text x="226" y="264">B+</text><text x="226" y="314">B−</text><text x="334" y="264" text-anchor="end">OUT+</text><text x="334" y="314" text-anchor="end">OUT−</text></g>
+  <path d="M175 265 H208 V260" fill="none" stroke="#c62828" stroke-width="4"/>
+  <path d="M175 302 H208 V310" fill="none" stroke="#222" stroke-width="4"/>
+  <!-- TPS -->
+  <rect x="420" y="220" width="160" height="135" rx="6" fill="#222" stroke="#000" stroke-width="2"/>
+  <rect x="500" y="300" width="50" height="45" rx="5" fill="#888"/>
+  <text x="525" y="245" font-size="11" fill="#ccc" text-anchor="middle">TPS63020</text>
+  <text x="525" y="260" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">puente 3V3</text>
+  <g fill="#fff" stroke="#333" stroke-width="2"><circle cx="420" cy="245" r="7"/><circle cx="420" cy="270" r="7"/><circle cx="420" cy="295" r="7"/><circle cx="420" cy="330" r="7"/><circle cx="580" cy="270" r="7"/><circle cx="580" cy="305" r="7"/></g>
+  <g font-size="11" fill="#fff" font-weight="700"><text x="431" y="249">VIN</text><text x="431" y="274">EN</text><text x="431" y="299">PS</text><text x="431" y="334">GND</text><text x="569" y="274" text-anchor="end">OUT</text><text x="569" y="309" text-anchor="end">GND</text></g>
+  <path d="M352 260 H380 V245 H413" fill="none" stroke="#c62828" stroke-width="4"/>
+  <path d="M352 310 H380 V330 H413" fill="none" stroke="#222" stroke-width="4"/>
+  <path d="M398 245 V295 H413 M398 270 H413" fill="none" stroke="#2e7d32" stroke-width="3.5"/><circle cx="398" cy="245" r="4.5" fill="#2e7d32"/>
+  <!-- TPS -> hub -->
+  <path d="M587 270 H664" fill="none" stroke="#c62828" stroke-width="4.5"/>
+  <path d="M587 305 H664" fill="none" stroke="#222" stroke-width="4.5"/>
+  
+  <!-- hub -->
+  <rect x="660" y="150" width="210" height="245" rx="8" fill="#263238" stroke="#000" stroke-width="2"/>
+  <rect x="700" y="165" width="140" height="70" rx="3" fill="#c9ccd1"/>
+  <text x="770" y="205" font-size="12" text-anchor="middle" font-weight="700">WROOM-32U</text>
+  <text x="770" y="350" font-size="20" fill="#fff" text-anchor="middle" font-weight="800">HUB</text>
+  <rect x="666" y="264" width="12" height="12" fill="#c62828"/><rect x="666" y="299" width="12" height="12" fill="#000" stroke="#fff"/>
+  <g font-size="12" font-weight="700" text-anchor="middle"><text x="645" y="262" fill="#c62828">3V3</text><text x="645" y="322">GND</text></g>
+  <rect x="750" y="393" width="40" height="16" fill="#bbb" stroke="#555"/>
+  <g stroke="#c62828" stroke-width="6"><line x1="745" y1="388" x2="795" y2="428"/><line x1="795" y1="388" x2="745" y2="428"/></g>
+  <text x="770" y="446" font-size="14" fill="#c62828" text-anchor="middle" font-weight="800">USB del hub: DESCONECTADO</text>
+  <!-- punta CH1 en 3V3 del hub -->
+  <rect x="700" y="263" width="52" height="15" rx="7" fill="#c49a00"/>
+  <line x1="700" y1="270" x2="679" y2="270" stroke="#555" stroke-width="3"/>
+  <path d="M712 278 C 712 300, 700 305, 680 305" fill="none" stroke="#000" stroke-width="3"/>
+  <path d="M752 270 C 830 270, 820 60, 252 60" fill="none" stroke="#c49a00" stroke-width="4"/>
+  <text x="700" y="256" font-size="13" fill="#ffd400" font-weight="800">CH1</text>
+  <!-- punta CH2 en OUT del módulo -->
+  <rect x="574" y="170" width="16" height="50" rx="7" fill="#0e8fb0"/>
+  <line x1="582" y1="220" x2="582" y2="263" stroke="#555" stroke-width="3"/>
+  <path d="M590 214 C 625 240, 625 300, 587 305" fill="none" stroke="#000" stroke-width="3"/>
+  <path d="M582 170 C 582 110, 400 110, 252 110" fill="none" stroke="#0e8fb0" stroke-width="4"/>
+  <text x="430" y="190" font-size="13" fill="#0b6f8a" font-weight="800">CH2 → OUT del módulo</text>
+  <!-- teléfonos -->
+  <use href="#tel" x="890" y="40" width="26" height="45"/><use href="#tel" x="922" y="40" width="26" height="45"/><use href="#tel" x="954" y="40" width="26" height="45"/>
+  <text x="935" y="105" font-size="12" text-anchor="middle" fill="#555">S3</text>
+  <g fill="none" stroke="#1f5fbf" stroke-width="2.5"><path d="M880 130 q -10 10 -20 8"/><path d="M890 140 q -18 18 -36 14"/></g>
+</svg>
+<p class="pie">Si CH2 (salida del módulo) se mantiene y CH1 (pin del hub) cae, la caída está en los cables entre los dos: acórtalos. En la PCB esa distancia es de milímetros.</p>
+</div>
+
+<ol class="pasos">
+  <li><span class="quien tu">TÚ</span> <b>Desconecta el USB del hub.</b> El nodo sigue en la laptop. El hub ya tiene el programa de la corrida 2: no se reflashea.</li>
+  <li><span class="quien tu">TÚ</span> Mide y anota el <b>voltaje de la celda</b>.</li>
+  <li><span class="quien tu">TÚ</span> Con la celda desconectada, cablea con cables cortos: <b>OUT del módulo → 3V3 del hub</b>, <b>GND de salida → GND del hub</b>.</li>
+  <li><span class="quien tu">TÚ</span> Mueve <b>CH2</b> al pad OUT del módulo (caimán a su GND). <b>CH1</b> se queda en el 3V3 del hub.</li>
+  <li><span class="quien tu">TÚ</span> Conecta la celda. El hub debe arrancar (se enciende su LED y aparece la red DASH-0b). Si no arranca, desconecta y revisa con el multímetro que haya 3.3 V en el 3V3 del hub.</li>
+  <li><span class="quien tu">TÚ</span> Teléfonos como en la corrida 2. Mide ~2 min: escalera en CH1, Min en CH1 y CH2, duración y fotos. Reinicios por el teléfono 1.</li>
+  <li><span class="quien tu">TÚ</span> Desconecta la celda y anota su voltaje después.</li>
+</ol>
+<div class="caja ok"><b>Criterio de la corrida 4 (propuesto en la guía):</b> Vmin en el 3V3 del hub ≥ <b>3.1 V</b>. Es el piso que pide el CH340C de la PCB; el ESP32 opera hasta 3.0 V.</div>
+
+<!-- ============================== PROBLEMAS ============================== -->
+<h2 class="salto"><span class="n">10</span>Si algo sale raro</h2>
+<table>
+  <tr><th style="width:34%">Qué ves</th><th>Qué hacer</th></tr>
+  <tr><td>El trazo marca ~0.33 V en vez de 3.3 V</td><td>La punta está en ×10 y el canal en ×1 (o al revés). Iguálalos.</td></tr>
+  <tr><td>No dispara nunca, ni a 3.25 V</td><td>Revisa: pendiente de bajada, fuente CH1, modo Normal, y que el hub esté transmitiendo (teléfono 1 con Descargas subiendo). Si todo está bien, es un resultado: anótalo como "sin caídas bajo 3.25 V".</td></tr>
+  <tr><td>Dispara todo el tiempo con picos finos y simétricos</td><td>Ruido captado por el lazo de tierra: acorta el caimán de tierra (resorte). Activa BW 20 MHz.</td></tr>
+  <tr><td>El teléfono se desconecta de DASH-0b sin que el hub se reinicie</td><td>Datos móviles prendidos o "mantener conexión sin internet" apagado.</td></tr>
+  <tr><td>Corrida 4: el hub no arranca</td><td>Mide 3V3 del hub con el multímetro. 0 V: revisa EN/PS a VIN y OUT+ del TP4056 (si la protección cortó, conecta 1 s el USB del TP4056).</td></tr>
+  <tr><td>El módulo o el TP4056 se calientan mucho</td><td>Desconecta la celda de inmediato y revisa polaridad y cortos.</td></tr>
+</table>
+
+<!-- ============================== REGISTRO ============================== -->
+<h2 class="salto"><span class="n">11</span>Hoja de registro</h2>
+<div class="caja">
+<h3>Predicción (antes de la corrida 1; no se cambia después)</h3>
+<p>Vmin esperado en el 3V3 · corrida 1: ________ · corrida 2: ________ · corrida 3: ________ · corrida 4: ________</p>
+<p style="margin:0">☐ Sin predicción &nbsp;&nbsp;&nbsp; Fecha y hora: ______________________</p>
+</div>
+
+<p><b>Datos de la sesión:</b> osciloscopio (marca y modelo) ______________________ · EN/PS del módulo antes del puente: EN ______ V, PS ______ V · OUT del módulo sin carga: ______ V · cable de la corrida 3 (largo): ______ cm</p>
+
+<table class="registro">
+  <tr><th style="width:12%">Corrida</th><th style="width:15%">Vmin 3V3 (escalera)</th><th style="width:13%">Min automático 3V3</th><th style="width:15%">Vmin CH2<br><span style="font-weight:400">5V (1–3) / OUT módulo (4)</span></th><th style="width:12%">Duración caída (µs)</th><th style="width:11%">Reinicios</th><th>Notas / fotos</th></tr>
+  <tr><td><b>1</b><br>USB laptop<br>sin WiFi</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td><b>2</b><br>USB laptop<br>S3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td><b>3</b><br>cargador<br>5 V / 2 A</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td><b>4</b><br>celda ___ V<br>→ ___ V</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td><b>4b</b> (opcional)<br>celda llena</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h3>Lista final</h3>
+<ul class="check">
+  <li>Predicción escrita en <code>docs/ESTADO.md</code> antes de la corrida 1</li>
+  <li>Buck-boost verificado en 3.25–3.35 V con multímetro antes de conectarlo al hub</li>
+  <li>Hub y nodo sin sensores, LED ni cable de pulsos</li>
+  <li>Puntas en ×10, caimán corto a GND</li>
+  <li>Hoja llena y fotos con nombre <code>e1_c&lt;N&gt;_…png</code></li>
+  <li>Fotos copiadas a <code>experimentos/e1_riel_3v3/</code> y avísale a Claude: <b>"documenta E1"</b></li>
+</ul>
+
+<h2 class="salto"><span class="n">12</span>Anexo · Cargar la celda (opcional hoy)</h2>
+<div class="fig">
+<svg viewBox="0 0 1000 250" font-family="Noto Sans, Arial, sans-serif">
+  <use href="#cargador" x="30" y="70" width="80" height="99"/>
+  <text x="70" y="195" font-size="14" text-anchor="middle" font-weight="700">cargador 5 V / 2 A</text>
+  <path d="M110 135 H290" stroke="#777" stroke-width="7" fill="none"/>
+  <text x="200" y="125" font-size="13" text-anchor="middle" fill="#555">cable USB-C</text>
+  <!-- TP4056 físico -->
+  <rect x="300" y="50" width="300" height="165" rx="6" fill="#1f5fbf" stroke="#0d2f66" stroke-width="2"/>
+  <rect x="285" y="113" width="40" height="44" rx="5" fill="#bbb" stroke="#666" stroke-width="2"/>
+  <rect x="405" y="105" width="64" height="52" fill="#111"/><text x="437" y="136" font-size="11" fill="#fff" text-anchor="middle">TP4056</text>
+  <rect x="495" y="115" width="40" height="34" fill="#111"/>
+  <circle cx="350" cy="75" r="8" fill="#ff3b30" stroke="#fff" stroke-width="2"/><circle cx="380" cy="75" r="8" fill="#2f7bff" stroke="#fff" stroke-width="2"/>
+  <g fill="#fff" stroke="#333" stroke-width="2"><circle cx="580" cy="72" r="9"/><circle cx="580" cy="115" r="9"/><circle cx="580" cy="152" r="9"/><circle cx="580" cy="195" r="9"/></g>
+  <g font-size="13" fill="#fff" font-weight="700" text-anchor="end"><text x="565" y="77">OUT+</text><text x="565" y="120">B+</text><text x="565" y="157">B−</text><text x="565" y="200">OUT−</text></g>
+  <text x="590" y="240" font-size="13" fill="#555" text-anchor="end">OUT+ / OUT−: sin nada mientras carga</text>
+  <!-- portapilas -->
+  <path d="M589 115 H700" stroke="#c62828" stroke-width="4"/>
+  <path d="M589 152 H700" stroke="#222" stroke-width="4"/>
+  <text x="645" y="108" font-size="13" fill="#c62828" font-weight="700">rojo +</text>
+  <text x="645" y="172" font-size="13" font-weight="700">negro −</text>
+  <rect x="700" y="95" width="270" height="78" rx="8" fill="#333"/>
+  <use href="#celda" x="715" y="104" width="230" height="60"/>
+  <text x="835" y="200" font-size="14" text-anchor="middle" font-weight="700">portapilas + celda</text>
+  <!-- leyenda LED -->
+  <circle cx="340" cy="30" r="0" />
+  <g font-size="14"><circle cx="660" cy="22" r="8" fill="#ff3b30"/><text x="675" y="27">rojo: cargando</text>
+  <circle cx="820" cy="22" r="8" fill="#2f7bff"/><text x="835" y="27">azul: llena (~4.2 V)</text></g>
+</svg>
+</div>
+<ul>
+  <li><b>Antes de conectar la celda, revisa la polaridad del portapilas</b> con el multímetro (paso 2 de la sección 4.2): al revés, el TP4056 se quema.</li>
+  <li>Este tipo de módulo suele cargar a ~1 A (lo fija su resistencia R3/R_PROG). Desde 3.6 V tarda unas <b>2–3 h</b>. Ponlo sobre una superficie que no arda y no lo dejes solo.</li>
+  <li>Sobre la carga, la celda dice ~4.2 V; quince minutos después, ~4.1 V. Mide justo antes de la corrida.</li>
+  <li><b>No cargues y midas a la vez:</b> en la corrida 4, el USB del TP4056 queda desconectado.</li>
+</ul>
+
+
+</body>
+</html>

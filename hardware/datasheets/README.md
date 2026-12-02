@@ -44,16 +44,16 @@ Descargadas el 22-nov-2026 desde la página de LCSC de cada código, salvo donde
 
 | Ref | Pieza | Fabricante | LCSC | Archivo | Revisión de la hoja | Verificado | También en |
 |---|---|---|---|---|---|---|---|
-| U6 | ESP32-WROOM-32UE-N4 | Espressif | C701344 | `ESP32-WROOM-32E-32UE_Espressif_v2.1_C701344.pdf` (de espressif.com, en inglés; la de LCSC está en chino) | v2.1 | pendiente | |
-| SW1, SW2 | TS-1187A-B-A-B | XKB | C318884 | `TS-1187A-B-A-B_XKB_C318884.pdf` | — | pendiente | SW4, SW5 (hoja 4) |
-| SW3 | DIP de 2 posiciones | SHOU HAN | C6331180 | `DIP-2P_SHOUHAN_C6331180.pdf` | — | pendiente | |
+| U6 | ESP32-WROOM-32UE-N4 | Espressif | C701344 | `ESP32-WROOM-32E-32UE_Espressif_v2.1_C701344.pdf` (de espressif.com, en inglés; la de LCSC está en chino) | v2.1 | 1-dic: tabla 3 de pines contra el símbolo de KiCad (todos coinciden; GND en 1, 15, 38, 39); figura 9: 22 µF + 0.1 µF en 3V3, RC de EN 10 kΩ / 1 µF | |
+| SW1, SW2 | TS-1187A-B-A-B | XKB | C318884 | `TS-1187A-B-A-B_XKB_C318884.pdf` | — | 1-dic: A–B y C–D unidos por dentro; huella `dash:SW-SMD_4P…` con pads 1–4 = A–D y patrón 7.0/5.0 × 4.5/3.0 mm. Símbolo `SW_MEC_5G`, no `SW_Push` | SW4, SW5 (hoja 4) |
+| SW3 | DIP de 2 posiciones | SHOU HAN | C6331180 | `DIP-2P_SHOUHAN_C6331180.pdf` | — | 1-dic: paso 2.54, pads 1.1 × 2.2 mm a 6.6/11 mm; cada interruptor une su columna (1–4, 2–3), igual que `SW_DIP_x02` | |
 
 ## 4_sensor_interfaz (hojas 4 y 5)
 
 | Ref | Pieza | Fabricante | LCSC | Archivo | Revisión de la hoja | Verificado | También en |
 |---|---|---|---|---|---|---|---|
-| J4 | S6B-PH-SM4-TB | JST | C265405 | `S6B-PH-SM4-TB_JST_C265405.pdf` | — | pendiente | |
-| D5 | 1N4148W | Shanghai Semtech | C81598 | `1N4148W_SemtechSH_C81598.pdf` | — | pendiente | |
+| J4 | S6B-PH-SM4-TB | JST | C265405 | `S6B-PH-SM4-TB_JST_C265405.pdf` | — | 1-dic: paso 2.0 mm y 6 pads + 2 de anclaje contra la huella de KiCad (generada de JST); el catálogo no trae el patrón de pads legible, no se comparó a detalle | |
+| D5 | 1N4148W | Shanghai Semtech | C81598 | `1N4148W_SemtechSH_C81598.pdf` | — | Rev 05, 2016: SOD-123, pin 1 = cátodo (igual que el símbolo y `D_SOD-123`) | |
 | BZ1 | MLT-5030 | Huaneng | C95297 | `MLT-5030_Huaneng_C95297.pdf` | — | candidato, no elegido: es de 5 mm y la guía pide ≥ 12 mm | |
 
 ## Faltan

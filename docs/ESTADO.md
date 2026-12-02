@@ -4,13 +4,13 @@
 > El Documento Maestro manda sobre la arquitectura; este archivo solo dice en qué paso vamos.
 > Cada tarea tiene un **criterio de cierre** medible: si no se cumple, la tarea no está cerrada.
 
-**Última actualización:** 29-nov-2026 (Experimento 1 aprobado: σ por sensor 7.73 ms; hoja 1 del esquemático verificada; guía v4.6)
+**Última actualización:** 1-dic-2026 (esquemático completo: hoja 2 corregida, hojas 3–5 dibujadas por Claude; ERC 0 errores; guía v4.9)
 
 ## Cómo retomar (leer primero en un chat nuevo)
 
-**Siguiente (H1): el usuario dibuja la hoja 2 (`usb_charging.kicad_sch`, sección 5 de la guía) y después se revisa contra su netlist**, igual que la hoja 1.
+**Siguiente (H1): el usuario revisa en KiCad las hojas 3–5 y decide lo pendiente para cerrar H1** (auditoría, sección 12): PROPUESTAS (C23, R30, pull-ups a `3V3_MOD`), buzzer (BZ1 sin huella) y si excluye las 19 advertencias del ERC. Las hojas 4 y 5 las dibujó Claude el 1-dic-2026; ERC del esquemático completo: 0 errores. También se marcó J7 como DNP en la hoja 1. La hoja 3 (`esp32.kicad_sch`) la dibujó Claude a pedido del usuario el 1-dic-2026 y se verificó (auditoría, sección 11): ERC de las hojas 1–3 con 0 errores. Hallazgo: los botones TS-1187A necesitan `Switch:SW_MEC_5G`; con `SW_Push`, EN quedaba en corto a GND (vale para SW4/SW5 de la hoja 5). C11 pasa a 22 µF; pull-ups de EN e IO0 a `3V3_MOD` (PROPUESTA). La hoja 2 (`usb_charging.kicad_sch`) quedó revisada y corregida el 1-dic-2026 (auditoría, sección 10): el USB-C no estaba cableado a `VBUS`/`GND`/`USB_DP`/`USB_DN`, los dos LED de carga estaban al revés y con los colores cambiados, R27 unía TXD con RXD del propio CH340C y había un J4 suelto. Lo corrigió Claude editando el archivo con KiCad cerrado (respaldo `.bak` junto al archivo). ERC: 1 error esperado (RXD del CH340C sin quién lo maneje) y 4 etiquetas solas (`EN`, `IO0`, `TXD0`, `RXD0`); se van con la hoja 3.
+- **Pendiente del usuario: decidir las dos PROPUESTAS de la v4.5** (C23 en el pin 5 del USBLC6 a `+3V3`; R30 de 1.5 Ω en serie con C7). Ya están dibujadas; si las acepta, cambiar `PROPUESTA` por `DECIDIDO` en la guía.
 - **Hoja 1 (`1_power`): terminada y verificada contra su netlist el 29-nov-2026** (`hardware/auditoria_guia_v3.md`, sección 9). ERC: 1 error esperado ("Input Power pin not driven" en `+3V3`, se va al poner el CH340C, cuyo `V3` es `power_out`) y 19 advertencias `pin_to_pin` de las piezas importadas. No hay que tocarla salvo que la hoja 2 lo pida.
-- **Antes de dibujar la hoja 2, el usuario decide las dos PROPUESTAS de la v4.5** (auditoría, sección 8): pin 5 del USBLC6 a `+3V3` con C23 de 100 nF, en lugar de `VBUS`; R30 de 1.5 Ω en serie con C7. Si las acepta, cambiar `PROPUESTA` por `DECIDIDO` en la guía.
 - Ya puestos en la hoja 1 y que la hoja 2 reutiliza: `VBUS`, `+3V3` y `GND` son **símbolos de energía** (tecla P); `BATP` y las demás redes de energía son etiquetas globales. `VBUS` ya tiene su `PWR_FLAG`: no se repite en la hoja 2. **No poner** `PWR_FLAG` en `BATP` ni en `+3V3` (A11).
 - El proyecto de KiCad (`hardware/dash_nodo/`) está en `.gitignore` "hasta que el esquemático esté revisado". Decisión del usuario: cuándo meterlo al repo.
 
@@ -25,7 +25,7 @@ Cómo se revisa una hoja (así se hicieron la 1 y la 2):
 
 Dónde quedó todo al 26-oct-2026:
 - **Hecho y documentado:** Exp. 0 y 0b, sensor (barridos, corrida larga con vidrio y **al cielo abierto, S2b**), Documento Maestro **v2.3**, página del coach (W1), guía del esquemático v2, ADR-013.
-- **El usuario está haciendo:** el esquemático en KiCad (H1) con `hardware/guia_esquematico/guia_esquematico.pdf`, ya en la **v4.6** (29-nov-2026; v4 del 12-nov: auditoría y ADR-014; v4.2: VINA sin unir a VIN; v4.3: hoja de energía contra datasheets, R3 = 1 kΩ; v4.4: C19 de polímero; v4.5: hoja 2 contra datasheets; v4.6: hoja 1 contra su netlist, `PWR_FLAG` en el VCC del DW01A). La PCB no se manda a fabricar antes del Experimento 1.
+- **El usuario está haciendo:** el esquemático en KiCad (H1) con `hardware/guia_esquematico/guia_esquematico.pdf`, ya en la **v4.9** (1-dic-2026; v4.9: hojas 4 y 5, J7 DNP; v4.8: hoja 3 y botones con SW_MEC_5G; v4.7: hoja 2 contra su netlist; v4 del 12-nov: auditoría y ADR-014; v4.2: VINA sin unir a VIN; v4.3: hoja de energía contra datasheets, R3 = 1 kΩ; v4.4: C19 de polímero; v4.5: hoja 2 contra datasheets; v4.6: hoja 1 contra su netlist, `PWR_FLAG` en el VCC del DW01A). La PCB no se manda a fabricar antes del Experimento 1.
 - **Lo siguiente en banco, en este orden:**
   1. **E1**: riel de 3.3 V con osciloscopio.
   2. **Experimento 1**: necesita un segundo sensor cableado al nodo. Ahora tiene una pregunta concreta: el cambio de fase de ~9.9 ms en cada cruce (sensor, sección 12.5).
@@ -43,7 +43,7 @@ Cómo correr lo que ya existe:
 | # | Tarea | Criterio de cierre | Estado |
 |---|---|---|---|
 | E1 | Riel de 3.3 V del hub con osciloscopio bajo carga S3 (guía, sección 8) (requiere: Hub del 0b en modo ráfagas + teléfonos; batería y módulo buck-boost para la corrida 4) | Vmin de 3V3 medido en las 4 corridas; criterio propuesto ≥ 3.1 V con batería; predicción escrita antes | Siguiente en banco |
-| H1 | Esquemático de la placa de nodo en KiCad (`hardware/dash_nodo/`); lo dibuja el usuario con la **guía v4** para KiCad 10, con hoja de referencia rápida (`hardware/guia_esquematico/guia_esquematico.pdf`, ADR-013, ADR-014) | ERC sin errores y revisión contra "Cómo lo revisamos" (sección 9 de la guía) | En curso (usuario). Hoja 1 (`1_power`) completa y verificada contra su netlist (29-nov, guía v4.6). Hoja 2 revisada contra datasheets en la guía (v4.5, 23-nov); siguiente: el usuario decide las 2 PROPUESTAS, la dibuja y se compara su netlist |
+| H1 | Esquemático de la placa de nodo en KiCad (`hardware/dash_nodo/`); lo dibuja el usuario con la **guía v4** para KiCad 10, con hoja de referencia rápida (`hardware/guia_esquematico/guia_esquematico.pdf`, ADR-013, ADR-014) | ERC sin errores y revisión contra "Cómo lo revisamos" (sección 9 de la guía) | En curso (usuario). Hoja 1 (`1_power`) verificada contra su netlist (29-nov, guía v4.6). Hoja 2 verificada y corregida (1-dic, v4.7). Hojas 3–5 dibujadas por Claude y verificadas (1-dic, v4.8–v4.9); esquemático completo con ERC en 0 errores. Falta: revisión del usuario, PROPUESTAS (C23, R30, pull-ups a 3V3_MOD), buzzer y LCSC (H2) |
 
 ## Siguiente
 

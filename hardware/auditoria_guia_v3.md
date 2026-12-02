@@ -187,3 +187,79 @@ Cambios hechos por el usuario durante la revisión: `VBUS` y `+3V3` pasaron de e
 - La polaridad del cable real de la celda contra J1 (pin 1 = +): se revisa con multímetro en el portapilas.
 - Que la serigrafía de C19, C5, D1 y D6 marque el pad 1 (+ o cátodo): se revisa en el editor de PCB.
 - Los campos `LCSC` de todas las piezas siguen vacíos (H2).
+
+## 10. Hoja 2 (`2_usb_charging`) contra la netlist del archivo del usuario (1-dic-2026, guía v4.7)
+
+El usuario dibujó la hoja con las dos PROPUESTAS de la v4.5 (C23 en el pin 5 del USBLC6 a `+3V3`; R30 en serie con C7). Se exportó la netlist con `kicad-cli` (archivo guardado el 1-dic a las 23:05) y se comparó red por red contra la sección 5 de la guía. Las huellas se compararon contra la hoja de cada pieza.
+
+| Bloque | Qué se encontró | Resultado |
+|---|---|---|
+| J3 USB-C | Solo CC1/CC2 (R7, R8 a GND) y SHIELD estaban conectados. `VBUS` (A4/A9/B4/B9), `GND` (A1/A12/B1/B12), el par D+ y el par D- quedaban en redes propias del conector, sin salir a ningún lado. El ERC lo reportaba solo como "Hidden pin B1/B9 not connected" | **Corregido:** `VBUS` al símbolo de energía, `GND` al símbolo, D+ a `USB_DP` y D- a `USB_DN`. Sin esto la placa no carga ni enumera |
+| D2, D3 (LED de carga) | Los dos con el ánodo en el pin del TP4056 y el cátodo hacia `VBUS`: en inversa, nunca encienden. Además, el rojo estaba en `~STDBY` y el verde en `~CHRG` | **Corregido:** cada LED girado 180° (ánodo hacia `VBUS`); rojo D2 con R10 en `~CHRG` (pin 7), verde D3 con R11 en `~STDBY` (pin 6), como la aplicación típica de Top Power |
+| R27, UART | R27 unía el `TXD` (pin 2) del CH340C con su propio `RXD` (pin 3); no había etiquetas `TXD0`/`RXD0` | **Corregido:** `TXD` → R27 → `RXD0`; `RXD` ← `TXD0` |
+| J4 | Un `Conn_01x02` suelto, sin huella ni conexiones (J4 es el conector del sensor de la hoja 4) | **Borrado** |
+| U3 USBLC6 | 1 y 6 en `USB_DP`, 3 y 4 en `USB_DN`, 2 a GND, 5 a `+3V3` con C23 | Bien |
+| U4 TP4056 | `V_CC` y `CE` a `VBUS`; `BAT` a `BATP`; `GND` y EPAD a GND; R9 de 3 kΩ en PROG; C8 en `BATP`; R30 + C7 de `VBUS` a GND; TEMP con R23 desde `VBUS`, J5 y R24 (DNP) a GND | Bien |
+| U5 CH340C | `VCC` y `V3` a `+3V3` con C9 y C10; UD+/UD- a `USB_DP`/`USB_DN`; pines 7, 8, 9–12 y 15 con "no connect" | Bien |
+| Q3, Q4 auto-reset | Q3: base por R12 a `DTR`, emisor a `RTS`, colector a `EN`. Q4: base por R13 a `RTS`, emisor a `DTR`, colector a `IO0` | Bien (circuito de la DevKitC) |
+| Huellas | J3 `USB_C_Receptacle_HRO_TYPE-C-31-M-12` (diferencia de ranuras ya anotada en la sección 8); U4 `SOIC-8-1EP…EP2.41x3.3mm` contra el dibujo ESOP8 de Top Power (p. 14: cuerpo 4.8–5.0 × 3.8–4.0 mm, paso 1.27, almohadilla ~3.3 × 2.41 mm; la cota larga de la almohadilla se lee mal en el escaneo, el tamaño a escala coincide); U5 `SOIC-16_3.9x9.9mm` contra WCH (SOP-16 de 150 mil, paso 1.27); U3 y Q3/Q4 SOT-23(-6); J5 igual que J1 (`JST_PH_S2B-PH-SM4-TB`); C7/C8 0805, resto 0603 | Bien |
+
+Cambios de estética hechos en la misma pasada: textos de R7, R8, R30, C8, R27 y D3 fuera de los cables; la etiqueta `DTR` colgaba de un cable diagonal y ahora va en vertical sobre la rejilla. `USB_DP`/`USB_DN` pasan a forma `bidirectional` en las dos puntas.
+
+Cómo se corrigió: el usuario cerró KiCad y se editó `usb_charging.kicad_sch` como texto (respaldo en `hardware/dash_nodo/usb_charging-antes-revision-2026-12-01.kicad_sch.bak`). La netlist del archivo corregido se volvió a exportar y se comparó: solo cambiaron las redes de arriba.
+
+**ERC después de corregir:** 1 error y 23 advertencias. El error es "Input pin not driven" en el `RXD` del CH340C: lo maneja `TXD0` del ESP32, que llega con la hoja 3. Las advertencias: las mismas 19 `pin_to_pin` de la hoja 1 y 4 "Label connected to only one pin" (`EN`, `IO0`, `TXD0`, `RXD0`), también hasta la hoja 3.
+
+**Hueco de la guía (corregido en la v4.7):** la sección 5 no decía a qué red va cada pin del USB-C ni la polaridad y el pin de cada LED. Ahora lo dice, y "Cómo lo revisamos" lo comprueba.
+
+### Lo que la netlist no resuelve
+- Las dos PROPUESTAS (C23, R30) siguen como PROPUESTA en la guía: están dibujadas, pero el usuario no las ha decidido.
+- Que la serigrafía de D2 y D3 marque el cátodo, y la orientación de los LED en la huella: se revisa en el editor de PCB.
+- Los campos `LCSC` siguen vacíos (H2).
+
+## 11. Hoja 3 (`3_esp32`) dibujada por Claude y revisada contra las hojas de datos (1-dic-2026, guía v4.8)
+
+A pedido del usuario, la hoja la dibujó Claude: se generó `esp32.kicad_sch` como texto, se agregó su rectángulo a la raíz (página 4) y se comprobó con `kicad-cli` (netlist, ERC y PDF) antes de copiarla al proyecto con KiCad cerrado (respaldo de la raíz: `hardware/dash_nodo/dash_nodo-antes-hoja3-2026-12-01.kicad_sch.bak`).
+
+| Pieza | Hoja consultada | Qué se comprobó | Resultado |
+|---|---|---|---|
+| U6 ESP32-WROOM-32UE (C701344) | Espressif v2.1, tabla 3 y figuras 3 y 9 | Los 39 pines del símbolo `RF_Module:ESP32-WROOM-32UE` (hereda de `-32E`) contra la tabla 3; huella con pads 1–38 y 22 pads "39" de la almohadilla; circuito de referencia | Pines bien (GND apilados en 1, 15, 38, 39). **Cambio:** C11 de 10 a 22 µF, como la figura 9. RC de EN 10 kΩ / 1 µF, como recomienda la sección 9 |
+| SW1, SW2 TS-1187A (C318884) | XKB, dibujo TS-1187A | Esquema interno: A–B unidos, C–D unidos, el botón conecta los dos pares; patrón de pads 7.0/5.0 × 4.5/3.0 mm contra la huella importada (pads ±3.0, ±1.85; 1.0 × 0.75 mm) | Huella bien. **Hallazgo: con `Switch:SW_Push` (pines 1 y 2) los pads 1 y 2 son A y B, ya unidos por dentro: EN quedaba a GND para siempre y el ESP32 nunca arrancaba; el ERC no lo ve.** Se usa `Switch:SW_MEC_5G` (1 y 2 de un lado, 3 y 4 del otro). Vale igual para SW4/SW5 de la hoja 5 |
+| SW3 DIP (C6331180) | SHOU HAN, DSIC 2.54-2P | Patrón de pads (paso 2.54; 1.1 × 2.2 mm a 6.6/11 mm) y esquema (cada interruptor une su columna) contra la huella y contra `SW_DIP_x02` (1–4 y 2–3) | Bien |
+| R15, R16 | — | Pull-ups de EN e IO0 | **Cambio (PROPUESTA):** a `3V3_MOD` en lugar de `+3V3`. Con R14 sin soldar, desde `+3V3` alimentarían el módulo apagado por sus diodos (~0.3 mA cada uno, estimado). Sigue un camino igual por R27 desde el TXD del CH340C (~2.8 mA, estimado) mientras R14 no esté soldada |
+
+Netlist: `EN` une C14, R15, SW1 y el colector de Q3; `IO0` une R16, SW2 y el colector de Q4; `TXD0` (pin 35) llega al `RXD` del CH340C y `RXD0` (pin 34) a R27; `3V3_MOD` une R14 (DNP), C11–C13, R15, R16, C5 y el pin 2; los GPIO de la sección 3 llevan su etiqueta y el resto "no connect".
+
+**ERC con las hojas 1–3:** 0 errores y 28 advertencias. Las 19 `pin_to_pin` de la hoja 1 y 9 "Label connected to only one pin" de las señales que llegan con las hojas 4 y 5. El error de la hoja 2 (RXD del CH340C sin quién lo maneje) y las etiquetas solas `EN`, `IO0`, `TXD0` y `RXD0` desaparecieron.
+
+### Lo que esto no resuelve
+- El camino de ~2.8 mA del CH340C al módulo con R14 abierta (estimado): se mide en la primera prueba por bloques, o se decide un ADR si importa.
+- Código LCSC del 22 µF 0805 (H2), y si el módulo es N4 o N8 (pendiente del firmware).
+- Que el editor de PCB deje libre el espacio del conector U.FL y la orilla de la antena.
+
+## 12. Hojas 4 (`4_sensor`) y 5 (`5_ui_test`) dibujadas por Claude (1-dic-2026, guía v4.9)
+
+Igual que la hoja 3: se generaron `sensor.kicad_sch` y `ui_test.kicad_sch`, se agregaron a la raíz (páginas 5 y 6) y se comprobaron con `kicad-cli` antes de copiarlas con KiCad cerrado (respaldo de la raíz: `dash_nodo-antes-hojas4y5-2026-12-01.kicad_sch.bak`).
+
+| Bloque | Netlist | Contra la hoja de datos |
+|---|---|---|
+| Load switch Q5 | S (pin 2) en `+3V3`, D (pin 3) en `SENS_VIN` con C15 de 1 µF, G (pin 1) en `SENS_EN` con R19 de 10 kΩ a `+3V3` | AO3401A (AOS rev 3.1, ya verificada): 1 G, 2 S, 3 D. El diodo interno va de `SENS_VIN` a `+3V3`, así que el sensor apagado no alimenta nada |
+| I2C | `SDA`/`SCL` → R17/R18 de 33 Ω → `SDA_J`/`SCL_J` → J4.3/J4.4 | — |
+| J4 | 1 `SENS_VIN`, 2 GND, 3 `SDA_J`, 4 `SCL_J`, 5 `SENS_INT`, 6 `SENS_XSHUT` (Maestro) | Huella de KiCad: paso 2.0 mm, 6 pads + 2 de anclaje. El catálogo de JST no trae el patrón de pads legible: no se comparó a detalle |
+| Pull-ups R20–R22 (DNP) | De `SENS_VIN` a `SDA_J`, `SCL_J` y `SENS_INT` | — |
+| LED D4 | `LED` → R25 de 100 Ω → ánodo; cátodo a GND | KT-0603R (ya verificada): ≤ ~15 mA con 3.3 V |
+| Buzzer | `+3V3` → BZ1 → colector de Q6; D5 con el cátodo en `+3V3`; `BUZZ` → R26 de 1 kΩ → base; emisor a GND | 1N4148W (Semtech rev 05): SOD-123, pin 1 = cátodo. MMBT3904 (ya verificada). BZ1 **sin huella**: la pieza sigue PENDIENTE (≥ 12 mm) |
+| Botones SW4/SW5 + C16/C17 (DNP) | `BTN_A`/`BTN_B` a GND por pines 3–4 / 1–2 de `SW_MEC_5G`, con 100 nF en paralelo | Como SW1 (sección 11) |
+| J6 (DNP) | 1 `+3V3`, 2 GND, 3 `TXD0`, 4 `RXD0`, 5 `EN`, 6 `IO0` | — |
+| TP1–TP15, H1–H4 | 15 test points (energía, señales y 3 GND), fuera de la BOM; 4 agujeros M3 fuera de la BOM | — |
+
+**Hallazgo en la hoja 1:** J7 (pads I_MEAS, `PinHeader_1x02`) no estaba marcado DNP, aunque A8 lo pide; JLC habría soldado el header. **Corregido** (respaldo `energy-antes-J7-dnp-2026-12-01.kicad_sch.bak`).
+
+**ERC del esquemático completo:** 0 errores y 19 advertencias, todas `pin_to_pin` de los pines `unspecified` que trae easyeda2kicad en U2 y Q2 (hoja 1, sección 9). Todas las etiquetas globales tienen pareja. La BOM exportada lleva DNP en C16, C17, J6, J7, R4, R14, R20–R22, R24, SW4 y SW5, y no incluye TP ni H.
+
+### Lo que falta para cerrar H1
+- Excluir las 19 advertencias en el ERC con una nota (A10), o aceptarlas como están.
+- Las PROPUESTAS sin decidir: C23 y R30 (hoja 2) y los pull-ups de EN e IO0 a `3V3_MOD` (hoja 3).
+- Elegir el buzzer e importar su huella (BZ1).
+- Los códigos LCSC de todas las piezas (H2).
+- Revisión del usuario en KiCad de las hojas 3–5.
