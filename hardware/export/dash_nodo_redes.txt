@@ -1,0 +1,197 @@
+# Resumen legible de dash_nodo_netlist.xml (generado el 1-dic-2026). Componentes: ref | valor | símbolo | huella | hoja. Redes: pin(función/tipo).
+== COMPONENTES
+C1 | 100nF | Device:C | Capacitor_SMD:C_0603_1608Metric | /1_power/ | {}
+C2 | 10uF | Device:C | Capacitor_SMD:C_0805_2012Metric | /1_power/ | {}
+C3 | 10uF | Device:C | Capacitor_SMD:C_0805_2012Metric | /1_power/ | {}
+C4 | 100nF | Device:C | Capacitor_SMD:C_0603_1608Metric | /1_power/ | {}
+C5 | 470uF 6.3V | Device:C_Polarized | Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D | /1_power/ | {}
+C6 | 100nF | Device:C | Capacitor_SMD:C_0603_1608Metric | /1_power/ | {}
+C18 | 100nF | Device:C | Capacitor_SMD:C_0603_1608Metric | /1_power/ | {}
+C19 | 47uF 10V | Device:C_Polarized | Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B | /1_power/ | {}
+C20 | 22uF | Device:C | Capacitor_SMD:C_0805_2012Metric | /1_power/ | {}
+C21 | 22uF | Device:C | Capacitor_SMD:C_0805_2012Metric | /1_power/ | {}
+C22 | 22uF | Device:C | Capacitor_SMD:C_0805_2012Metric | /1_power/ | {}
+D1 | SMAJ5.0A | Diode:SMAJ5.0A | Diode_SMD:D_SMA | /1_power/ | {'Datasheet': 'https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet'}
+D6 | B5819W | Device:D_Schottky | Diode_SMD:D_SOD-123 | /1_power/ | {}
+F1 | 1.5A | Device:Polyfuse | Fuse:Fuse_1206_3216Metric | /1_power/ | {}
+J1 | BAT | Connector_Generic:Conn_01x02 | Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal | /1_power/ | {}
+J2 | SW_ON | Connector_Generic:Conn_01x02 | Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal | /1_power/ | {}
+J7 | I_MEAS | Connector_Generic:Conn_01x02 | Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical | /1_power/ | {}
+L1 | 1.5uH | Device:L | dash:IND-SMD_L5.0-W5.0_1 | /1_power/ | {}
+Q1 | AO3401A | Transistor_FET:AO3401A | Package_TO_SOT_SMD:SOT-23 | /1_power/ | {'Datasheet': 'http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf'}
+Q2 | FS8205A_C2830320 | dash:FS8205A_C2830320 | dash:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR | /1_power/ | {'Datasheet': 'https://www.lcsc.com/datasheet/C2830320.pdf'}
+Q7 | AO3401A | Transistor_FET:AO3401A | Package_TO_SOT_SMD:SOT-23 | /1_power/ | {'Datasheet': 'http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf'}
+R1 | 100k | Device:R | Resistor_SMD:R_0603_1608Metric | /1_power/ | {}
+R2 | 100 | Device:R | Resistor_SMD:R_0603_1608Metric | /1_power/ | {}
+R3 | 1k | Device:R | Resistor_SMD:R_0603_1608Metric | /1_power/ | {}
+R4 | 0 | Device:R | Resistor_SMD:R_1206_3216Metric | /1_power/ | {}
+R5 | 100k | Device:R | Resistor_SMD:R_0603_1608Metric | /1_power/ | {}
+R6 | 100k | Device:R | Resistor_SMD:R_0603_1608Metric | /1_power/ | {}
+R28 | 10k | Device:R | Resistor_SMD:R_0603_1608Metric | /1_power/ | {}
+R29 | 100k | Device:R | Resistor_SMD:R_0603_1608Metric | /1_power/ | {}
+TH1 | 100k B3950 | Device:Thermistor_NTC | Resistor_SMD:R_0603_1608Metric | /1_power/ | {}
+U1 | DW01A | Battery_Management:DW01A | Package_TO_SOT_SMD:SOT-23-6 | /1_power/ | {'Datasheet': 'https://hmsemi.com/downfile/DW01A.PDF'}
+U2 | TPS63021DSJR | dash:TPS63021DSJR | dash:VSON-14_L4.0-W3.0-P0.50-BL-EP_TI_DSJ | /1_power/ | {'Datasheet': 'https://lcsc.com/product-detail/DC-DC-Converters_TI_TPS63021DSJR_TPS63021DSJR_C202140.html'}
+C7 | 10uF | Device:C | Capacitor_SMD:C_0805_2012Metric | /2_usb_charging/ | {}
+C8 | 10uF | Device:C | Capacitor_SMD:C_0805_2012Metric | /2_usb_charging/ | {}
+C9 | 100nF | Device:C | Capacitor_SMD:C_0603_1608Metric | /2_usb_charging/ | {}
+C10 | 100nF | Device:C | Capacitor_SMD:C_0603_1608Metric | /2_usb_charging/ | {}
+C23 | 100nF | Device:C | Capacitor_SMD:C_0603_1608Metric | /2_usb_charging/ | {}
+D2 | RED | Device:LED | LED_SMD:LED_0603_1608Metric | /2_usb_charging/ | {}
+D3 | GREEN | Device:LED | LED_SMD:LED_0603_1608Metric | /2_usb_charging/ | {}
+J3 | USB_C_Receptacle_USB2.0_16P | Connector:USB_C_Receptacle_USB2.0_16P | Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12 | /2_usb_charging/ | {'Datasheet': 'https://www.usb.org/sites/default/files/documents/usb_type-c.zip'}
+J5 | NTC | Connector_Generic:Conn_01x02 | Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal | /2_usb_charging/ | {}
+Q3 | MMBT3904 | Transistor_BJT:MMBT3904 | Package_TO_SOT_SMD:SOT-23 | /2_usb_charging/ | {'Datasheet': 'https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf'}
+Q4 | MMBT3904 | Transistor_BJT:MMBT3904 | Package_TO_SOT_SMD:SOT-23 | /2_usb_charging/ | {'Datasheet': 'https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf'}
+R7 | 5.1k | Device:R | Resistor_SMD:R_0603_1608Metric | /2_usb_charging/ | {}
+R8 | 5.1k | Device:R | Resistor_SMD:R_0603_1608Metric | /2_usb_charging/ | {}
+R9 | 3k | Device:R | Resistor_SMD:R_0603_1608Metric | /2_usb_charging/ | {}
+R10 | 1k | Device:R | Resistor_SMD:R_0603_1608Metric | /2_usb_charging/ | {}
+R11 | 1k | Device:R | Resistor_SMD:R_0603_1608Metric | /2_usb_charging/ | {}
+R12 | 10k | Device:R | Resistor_SMD:R_0603_1608Metric | /2_usb_charging/ | {}
+R13 | 10k | Device:R | Resistor_SMD:R_0603_1608Metric | /2_usb_charging/ | {}
+R23 | 6.8k | Device:R | Resistor_SMD:R_0603_1608Metric | /2_usb_charging/ | {}
+R24 | 0 | Device:R | Resistor_SMD:R_0603_1608Metric | /2_usb_charging/ | {}
+R27 | 1k | Device:R | Resistor_SMD:R_0603_1608Metric | /2_usb_charging/ | {}
+R30 | 1.5 | Device:R | Resistor_SMD:R_0603_1608Metric | /2_usb_charging/ | {}
+U3 | USBLC6-2SC6 | Power_Protection:USBLC6-2SC6 | Package_TO_SOT_SMD:SOT-23-6 | /2_usb_charging/ | {'Datasheet': 'https://www.st.com/resource/en/datasheet/usblc6-2.pdf'}
+U4 | TP4056-42-ESOP8 | Battery_Management:TP4056-42-ESOP8 | Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias | /2_usb_charging/ | {'Datasheet': 'https://www.lcsc.com/datasheet/lcsc_datasheet_2410121619_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-ESOP8_C16581.pdf'}
+U5 | CH340C | Interface_USB:CH340C | Package_SO:SOIC-16_3.9x9.9mm_P1.27mm | /2_usb_charging/ | {'Datasheet': 'https://datasheet.lcsc.com/szlcsc/Jiangsu-Qin-Heng-CH340C_C84681.pdf'}
+C11 | 22uF | Device:C | Capacitor_SMD:C_0805_2012Metric | /3_esp32/ | {}
+C12 | 100nF | Device:C | Capacitor_SMD:C_0603_1608Metric | /3_esp32/ | {}
+C13 | 1uF | Device:C | Capacitor_SMD:C_0603_1608Metric | /3_esp32/ | {}
+C14 | 1uF | Device:C | Capacitor_SMD:C_0603_1608Metric | /3_esp32/ | {}
+R14 | 0 | Device:R | Resistor_SMD:R_1206_3216Metric | /3_esp32/ | {}
+R15 | 10k | Device:R | Resistor_SMD:R_0603_1608Metric | /3_esp32/ | {}
+R16 | 10k | Device:R | Resistor_SMD:R_0603_1608Metric | /3_esp32/ | {}
+SW1 | RESET | Switch:SW_MEC_5G | dash:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5 | /3_esp32/ | {'Datasheet': 'https://www.apem.com/medias/download/MEC_switches_serie_MULTIMEC5G.pdf'}
+SW2 | BOOT | Switch:SW_MEC_5G | dash:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5 | /3_esp32/ | {'Datasheet': 'https://www.apem.com/medias/download/MEC_switches_serie_MULTIMEC5G.pdf'}
+SW3 | ROLE | Switch:SW_DIP_x02 | dash:SW-SMD_2P-L5.1-W6.2-P2.54-LS9.4-BL | /3_esp32/ | {}
+U6 | ESP32-WROOM-32UE-N4 | RF_Module:ESP32-WROOM-32UE | RF_Module:ESP32-WROOM-32UE | /3_esp32/ | {'Datasheet': 'https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf'}
+C15 | 1uF | Device:C | Capacitor_SMD:C_0603_1608Metric | /4_sensor/ | {}
+J4 | SENSOR | Connector_Generic:Conn_01x06 | Connector_JST:JST_PH_S6B-PH-SM4-TB_1x06-1MP_P2.00mm_Horizontal | /4_sensor/ | {}
+Q5 | AO3401A | Transistor_FET:AO3401A | Package_TO_SOT_SMD:SOT-23 | /4_sensor/ | {'Datasheet': 'http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf'}
+R17 | 33 | Device:R | Resistor_SMD:R_0603_1608Metric | /4_sensor/ | {}
+R18 | 33 | Device:R | Resistor_SMD:R_0603_1608Metric | /4_sensor/ | {}
+R19 | 10k | Device:R | Resistor_SMD:R_0603_1608Metric | /4_sensor/ | {}
+R20 | 4.7k | Device:R | Resistor_SMD:R_0603_1608Metric | /4_sensor/ | {}
+R21 | 4.7k | Device:R | Resistor_SMD:R_0603_1608Metric | /4_sensor/ | {}
+R22 | 10k | Device:R | Resistor_SMD:R_0603_1608Metric | /4_sensor/ | {}
+BZ1 | BUZZER | Device:Buzzer | None | /5_ui_test/ | {}
+C16 | 100nF | Device:C | Capacitor_SMD:C_0603_1608Metric | /5_ui_test/ | {}
+C17 | 100nF | Device:C | Capacitor_SMD:C_0603_1608Metric | /5_ui_test/ | {}
+D4 | RED | Device:LED | LED_SMD:LED_0603_1608Metric | /5_ui_test/ | {}
+D5 | 1N4148W | Diode:1N4148W | Diode_SMD:D_SOD-123 | /5_ui_test/ | {'Datasheet': 'https://www.vishay.com/docs/85748/1n4148w.pdf'}
+H1 | M3 | Mechanical:MountingHole | MountingHole:MountingHole_3.2mm_M3 | /5_ui_test/ | {}
+H2 | M3 | Mechanical:MountingHole | MountingHole:MountingHole_3.2mm_M3 | /5_ui_test/ | {}
+H3 | M3 | Mechanical:MountingHole | MountingHole:MountingHole_3.2mm_M3 | /5_ui_test/ | {}
+H4 | M3 | Mechanical:MountingHole | MountingHole:MountingHole_3.2mm_M3 | /5_ui_test/ | {}
+J6 | PROG | Connector_Generic:Conn_01x06 | Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical | /5_ui_test/ | {}
+Q6 | MMBT3904 | Transistor_BJT:MMBT3904 | Package_TO_SOT_SMD:SOT-23 | /5_ui_test/ | {'Datasheet': 'https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf'}
+R25 | 100 | Device:R | Resistor_SMD:R_0603_1608Metric | /5_ui_test/ | {}
+R26 | 1k | Device:R | Resistor_SMD:R_0603_1608Metric | /5_ui_test/ | {}
+SW4 | BTN_A | Switch:SW_MEC_5G | dash:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5 | /5_ui_test/ | {'Datasheet': 'https://www.apem.com/medias/download/MEC_switches_serie_MULTIMEC5G.pdf'}
+SW5 | BTN_B | Switch:SW_MEC_5G | dash:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5 | /5_ui_test/ | {'Datasheet': 'https://www.apem.com/medias/download/MEC_switches_serie_MULTIMEC5G.pdf'}
+TP1 | +3V3 | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP2 | VBUS | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP3 | BATP | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP4 | VPATH | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP5 | VSYS | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP6 | VBB | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP7 | 3V3_MOD | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP8 | GND | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP9 | GND | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP10 | SDA | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP11 | SCL | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP12 | SENS_INT | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP13 | SENS_XSHUT | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP14 | TEMP_ADC | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+TP15 | GND | Connector:TestPoint | TestPoint:TestPoint_Pad_D1.5mm | /5_ui_test/ | {}
+== REDES
++3V3 : BZ1.1(+_1/passive) C10.1(/passive) C20.1(/passive) C21.1(/passive) C22.1(/passive) C23.1(/passive) C9.1(/passive) D5.1(K_1/passive) J6.1(Pin_1_1/passive) Q5.2(S_2/passive) R14.1(/passive) R19.1(/passive) R29.1(/passive) TP1.1(1_1/passive) U2.3(FB_3/unspecified) U2.4(VOUT_4/unspecified) U2.5(VOUT_5/unspecified) U3.5(VBUS_5/passive) U5.16(VCC_16/power_in) U5.4(V3_4/power_out)
+3V3_MOD : C11.1(/passive) C12.1(/passive) C13.1(/passive) C5.1(/passive) R14.2(/passive) R15.1(/passive) R16.1(/passive) TP7.1(1_1/passive) U6.2(VDD_2/power_in)
+BAT- : C1.2(/passive) D1.2(A2_2/passive) J1.2(Pin_2_2/passive) Q2.1(S1_1/unspecified) R1.1(/passive) U1.6(GND_6/power_in)
+BATP : C8.1(/passive) D1.1(A1_1/passive) F1.2(/passive) Q7.3(D_3/passive) R2.2(/passive) TP3.1(1_1/passive) U4.5(BAT_5/power_out)
+BTN_A : C16.1(/passive) SW4.3(B_3/passive) SW4.4(B_4/passive) U6.16(IO13_16/bidirectional)
+BTN_B : C17.1(/passive) SW5.3(B_3/passive) SW5.4(B_4/passive) U6.31(IO19_31/bidirectional)
+BUZZ : R26.1(/passive) U6.11(IO26_11/bidirectional)
+DTR : Q4.2(E_2/passive) R12.1(/passive) U5.13(~{DTR}_13/output)
+EN : C14.1(/passive) J6.5(Pin_5_5/passive) Q3.3(C_3/passive) R15.2(/passive) SW1.3(B_3/passive) SW1.4(B_4/passive) U6.3(EN_3/input)
+GND : C10.2(/passive) C11.2(/passive) C12.2(/passive) C13.2(/passive) C14.2(/passive) C15.2(/passive) C16.2(/passive) C17.2(/passive) C18.2(/passive) C19.2(/passive) C2.2(/passive) C20.2(/passive) C21.2(/passive) C22.2(/passive) C23.2(/passive) C3.2(/passive) C4.1(/passive) C5.2(/passive) C6.2(/passive) C7.2(/passive) C8.2(/passive) C9.2(/passive) D4.1(K_1/passive) J3.A1(GND_A1/passive) J3.A12(GND_A12/passive) J3.B1(GND_B1/passive) J3.B12(GND_B12/passive) J3.SH(SHIELD_SH/passive) J4.2(Pin_2_2/passive) J5.2(Pin_2_2/passive) J6.2(Pin_2_2/passive) Q2.3(S2_3/unspecified) Q6.2(E_2/passive) R24.2(/passive) R28.2(/passive) R3.2(/passive) R6.2(/passive) R7.2(/passive) R8.2(/passive) R9.2(/passive) SW1.1(A_1/passive) SW1.2(A_2/passive) SW2.1(A_1/passive) SW2.2(A_2/passive) SW3.3(/passive) SW3.4(/passive) SW4.1(A_1/passive) SW4.2(A_2/passive) SW5.1(A_1/passive) SW5.2(A_2/passive) TH1.2(/passive) TP15.1(1_1/passive) TP8.1(1_1/passive) TP9.1(1_1/passive) U2.15(PGND_15/unspecified) U2.2(GND_2/unspecified) U3.2(GND_2/passive) U4.3(GND_3/power_in) U4.9(EPAD_9/passive) U5.1(GND_1/power_in) U6.1(GND_1/power_in) U6.15(GND_15/power_in) U6.38(GND_38/power_in) U6.39(GND_39/power_in)
+IO0 : J6.6(Pin_6_6/passive) Q4.3(C_3/passive) R16.2(/passive) SW2.3(B_3/passive) SW2.4(B_4/passive) U6.25(IO0_25/bidirectional)
+LED : R25.1(/passive) U6.10(IO25_10/bidirectional)
+Net-(BZ1--) : BZ1.2(-_2/passive) D5.2(A_2/passive) Q6.3(C_3/passive)
+Net-(C7-Pad1) : C7.1(/passive) R30.1(/passive)
+Net-(D2-A) : D2.2(A_2/passive) R10.2(/passive)
+Net-(D2-K) : D2.1(K_1/passive) U4.7(~{CHRG}_7/open_collector)
+Net-(D3-A) : D3.2(A_2/passive) R11.1(/passive)
+Net-(D3-K) : D3.1(K_1/passive) U4.6(~{STDBY}_6/open_collector)
+Net-(D4-A) : D4.2(A_2/passive) R25.2(/passive)
+Net-(J3-CC1) : J3.A5(CC1_A5/bidirectional) R7.1(/passive)
+Net-(J3-CC2) : J3.B5(CC2_B5/bidirectional) R8.1(/passive)
+Net-(J5-Pin_1) : J5.1(Pin_1_1/passive) R23.2(/passive) R24.1(/passive) U4.1(TEMP_1/input)
+Net-(L1-Pad1) : L1.1(1_1/passive) U2.6(L2_6/unspecified) U2.7(L2_7/unspecified)
+Net-(L1-Pad2) : L1.2(2_2/passive) U2.8(L1_8/unspecified) U2.9(L1_9/unspecified)
+Net-(Q1-G) : Q1.1(G_1/input) R1.2(/passive)
+Net-(Q1-S) : F1.1(/passive) Q1.2(S_2/passive)
+Net-(Q2-D1/D2-Pad2) : Q2.2(D1/D2_2/unspecified) Q2.5(D1/D2_5/unspecified)
+Net-(Q2-G1) : Q2.6(G1_6/unspecified) U1.1(OD_1/output)
+Net-(Q2-G2) : Q2.4(G2_4/unspecified) U1.3(OC_3/output)
+Net-(Q3-B) : Q3.1(B_1/input) R12.2(/passive)
+Net-(Q4-B) : Q4.1(B_1/input) R13.2(/passive)
+Net-(Q6-B) : Q6.1(B_1/input) R26.2(/passive)
+Net-(U1-CS) : R3.1(/passive) U1.2(CS_2/input)
+Net-(U1-VCC) : C1.1(/passive) R2.1(/passive) U1.5(VCC_5/power_in)
+Net-(U2-VINA) : C4.2(/passive) U2.1(VINA_1/unspecified)
+Net-(U4-PROG) : R9.1(/passive) U4.2(PROG_2/passive)
+Net-(U5-TXD) : R27.1(/passive) U5.2(TXD_2/output)
+ROLE0 : SW3.1(/passive) U6.8(IO32_8/bidirectional)
+ROLE1 : SW3.2(/passive) U6.9(IO33_9/bidirectional)
+RTS : Q3.2(E_2/passive) R13.1(/passive) U5.14(~{RTS}_14/output)
+RXD0 : J6.4(Pin_4_4/passive) R27.2(/passive) U6.34(RXD0/IO3_34/bidirectional)
+SCL : R18.1(/passive) TP11.1(1_1/passive) U6.36(IO22_36/bidirectional)
+SCL_J : J4.4(Pin_4_4/passive) R18.2(/passive) R21.2(/passive)
+SDA : R17.1(/passive) TP10.1(1_1/passive) U6.33(IO21_33/bidirectional)
+SDA_J : J4.3(Pin_3_3/passive) R17.2(/passive) R20.2(/passive)
+SENS_EN : Q5.1(G_1/input) R19.2(/passive) U6.12(IO27_12/bidirectional)
+SENS_INT : J4.5(Pin_5_5/passive) R22.2(/passive) TP12.1(1_1/passive) U6.27(IO16_27/bidirectional)
+SENS_VIN : C15.1(/passive) J4.1(Pin_1_1/passive) Q5.3(D_3/passive) R20.1(/passive) R21.1(/passive) R22.1(/passive)
+SENS_XSHUT : J4.6(Pin_6_6/passive) TP13.1(1_1/passive) U6.28(IO17_28/bidirectional)
+TEMP_ADC : C18.1(/passive) R29.2(/passive) TH1.1(/passive) TP14.1(1_1/passive) U6.7(IO35_7/input)
+TXD0 : J6.3(Pin_3_3/passive) U5.3(RXD_3/input) U6.35(TXD0/IO1_35/bidirectional)
+USB_DN : J3.A7(D-_A7/bidirectional) J3.B7(D-_B7/bidirectional) U3.3(I/O2_3/passive) U3.4(I/O2_4/passive) U5.6(UD-_6/bidirectional)
+USB_DP : J3.A6(D+_A6/bidirectional) J3.B6(D+_B6/bidirectional) U3.1(I/O1_1/passive) U3.6(I/O1_6/passive) U5.5(UD+_5/bidirectional)
+VBAT : J1.1(Pin_1_1/passive) Q1.3(D_3/passive)
+VBAT_ADC : C6.1(/passive) R5.2(/passive) R6.1(/passive) U6.6(IO34_6/input)
+VBB : C19.1(/passive) C2.1(/passive) C3.1(/passive) J7.1(Pin_1_1/passive) R4.2(/passive) TP6.1(1_1/passive) U2.10(VIN_10/unspecified) U2.11(VIN_11/unspecified) U2.12(EN_12/unspecified) U2.13(PS/SYNC_13/unspecified)
+VBUS : D6.2(A_2/passive) J3.A4(VBUS_A4/passive) J3.A9(VBUS_A9/passive) J3.B4(VBUS_B4/passive) J3.B9(VBUS_B9/passive) Q7.1(G_1/input) R10.1(/passive) R11.2(/passive) R23.1(/passive) R28.1(/passive) R30.2(/passive) TP2.1(1_1/passive) U4.4(V_{CC}_4/power_in) U4.8(CE_8/input)
+VPATH : D6.1(K_1/passive) J2.1(Pin_1_1/passive) Q7.2(S_2/passive) TP4.1(1_1/passive)
+VSYS : J2.2(Pin_2_2/passive) J7.2(Pin_2_2/passive) R4.1(/passive) R5.1(/passive) TP5.1(1_1/passive)
+unconnected-(J3-SBU1-PadA8) : J3.A8(SBU1_A8/bidirectional+no_connect)
+unconnected-(J3-SBU2-PadB8) : J3.B8(SBU2_B8/bidirectional+no_connect)
+unconnected-(U1-TD-Pad4) : U1.4(TD_4/no_connect)
+unconnected-(U2-PG-Pad14) : U2.14(PG_14/unspecified+no_connect)
+unconnected-(U5-NC-Pad7) : U5.7(NC_7/no_connect)
+unconnected-(U5-NC-Pad8) : U5.8(NC_8/no_connect)
+unconnected-(U5-R232-Pad15) : U5.15(R232_15/input+no_connect)
+unconnected-(U5-~{CTS}-Pad9) : U5.9(~{CTS}_9/input+no_connect)
+unconnected-(U5-~{DCD}-Pad12) : U5.12(~{DCD}_12/input+no_connect)
+unconnected-(U5-~{DSR}-Pad10) : U5.10(~{DSR}_10/input+no_connect)
+unconnected-(U5-~{RI}-Pad11) : U5.11(~{RI}_11/input+no_connect)
+unconnected-(U6-IO2-Pad24) : U6.24(IO2_24/bidirectional+no_connect)
+unconnected-(U6-IO4-Pad26) : U6.26(IO4_26/bidirectional+no_connect)
+unconnected-(U6-IO5-Pad29) : U6.29(IO5_29/bidirectional+no_connect)
+unconnected-(U6-IO12-Pad14) : U6.14(IO12_14/bidirectional+no_connect)
+unconnected-(U6-IO14-Pad13) : U6.13(IO14_13/bidirectional+no_connect)
+unconnected-(U6-IO15-Pad23) : U6.23(IO15_23/bidirectional+no_connect)
+unconnected-(U6-IO18-Pad30) : U6.30(IO18_30/bidirectional+no_connect)
+unconnected-(U6-IO23-Pad37) : U6.37(IO23_37/bidirectional+no_connect)
+unconnected-(U6-NC-Pad17) : U6.17(NC_17/no_connect)
+unconnected-(U6-NC-Pad18) : U6.18(NC_18/no_connect)
+unconnected-(U6-NC-Pad19) : U6.19(NC_19/no_connect)
+unconnected-(U6-NC-Pad20) : U6.20(NC_20/no_connect)
+unconnected-(U6-NC-Pad21) : U6.21(NC_21/no_connect)
+unconnected-(U6-NC-Pad22) : U6.22(NC_22/no_connect)
+unconnected-(U6-NC-Pad32) : U6.32(NC_32/no_connect)
+unconnected-(U6-SENSOR_VN-Pad5) : U6.5(SENSOR_VN_5/input+no_connect)
+unconnected-(U6-SENSOR_VP-Pad4) : U6.4(SENSOR_VP_4/input+no_connect)

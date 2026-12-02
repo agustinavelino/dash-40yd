@@ -8,13 +8,30 @@
 
 ## Cómo retomar (leer primero en un chat nuevo)
 
-**Siguiente (H1): el usuario revisa en KiCad las hojas 3–5 y decide lo pendiente para cerrar H1** (auditoría, sección 12): PROPUESTAS (C23, R30, pull-ups a `3V3_MOD`), buzzer (BZ1 sin huella) y si excluye las 19 advertencias del ERC. Las hojas 4 y 5 las dibujó Claude el 1-dic-2026; ERC del esquemático completo: 0 errores. También se marcó J7 como DNP en la hoja 1. La hoja 3 (`esp32.kicad_sch`) la dibujó Claude a pedido del usuario el 1-dic-2026 y se verificó (auditoría, sección 11): ERC de las hojas 1–3 con 0 errores. Hallazgo: los botones TS-1187A necesitan `Switch:SW_MEC_5G`; con `SW_Push`, EN quedaba en corto a GND (vale para SW4/SW5 de la hoja 5). C11 pasa a 22 µF; pull-ups de EN e IO0 a `3V3_MOD` (PROPUESTA). La hoja 2 (`usb_charging.kicad_sch`) quedó revisada y corregida el 1-dic-2026 (auditoría, sección 10): el USB-C no estaba cableado a `VBUS`/`GND`/`USB_DP`/`USB_DN`, los dos LED de carga estaban al revés y con los colores cambiados, R27 unía TXD con RXD del propio CH340C y había un J4 suelto. Lo corrigió Claude editando el archivo con KiCad cerrado (respaldo `.bak` junto al archivo). ERC: 1 error esperado (RXD del CH340C sin quién lo maneje) y 4 etiquetas solas (`EN`, `IO0`, `TXD0`, `RXD0`); se van con la hoja 3.
-- **Pendiente del usuario: decidir las dos PROPUESTAS de la v4.5** (C23 en el pin 5 del USBLC6 a `+3V3`; R30 de 1.5 Ω en serie con C7). Ya están dibujadas; si las acepta, cambiar `PROPUESTA` por `DECIDIDO` en la guía.
-- **Hoja 1 (`1_power`): terminada y verificada contra su netlist el 29-nov-2026** (`hardware/auditoria_guia_v3.md`, sección 9). ERC: 1 error esperado ("Input Power pin not driven" en `+3V3`, se va al poner el CH340C, cuyo `V3` es `power_out`) y 19 advertencias `pin_to_pin` de las piezas importadas. No hay que tocarla salvo que la hoja 2 lo pida.
-- Ya puestos en la hoja 1 y que la hoja 2 reutiliza: `VBUS`, `+3V3` y `GND` son **símbolos de energía** (tecla P); `BATP` y las demás redes de energía son etiquetas globales. `VBUS` ya tiene su `PWR_FLAG`: no se repite en la hoja 2. **No poner** `PWR_FLAG` en `BATP` ni en `+3V3` (A11).
-- El proyecto de KiCad (`hardware/dash_nodo/`) está en `.gitignore` "hasta que el esquemático esté revisado". Decisión del usuario: cuándo meterlo al repo.
+**Esquemático completo (1-dic-2026):** 5 hojas en `hardware/dash_nodo/` (`energy`, `usb_charging`, `esp32`, `sensor`, `ui_test`), ERC con 0 errores y 19 advertencias `pin_to_pin` de las piezas importadas (U2, Q2). Exportado a `hardware/export/` (PDF, netlist, resumen de redes, BOM, ERC). Las hojas 3–5 y las correcciones de la 2 las hizo Claude editando el texto con KiCad cerrado; todo está en la auditoría, secciones 10–12, y los `.bak` junto a los archivos. Guía **v4.9**.
 
-Cómo se revisa una hoja (así se hicieron la 1 y la 2):
+**Siguiente, en paralelo:**
+1. **R1: revisión externa con Codex.** Instrucciones en `hardware/REVISION_CODEX.md`. Conexiones, piezas contra hojas de datos, veredicto de las PROPUESTAS, buzzer y códigos LCSC. Codex deja `hardware/revision_codex_resultados.md` y `hardware/lcsc_propuesta.csv`; después se decide con el usuario qué se aplica.
+2. **P1: huellas y colocación de la PCB** (tabla "Siguiente"). Se puede empezar sin esperar a R1: lo que R1 cambie se jala con "Update PCB from Schematic".
+
+**Pendiente del usuario para cerrar H1:**
+- Revisar las hojas 3–5 en KiCad.
+- Decidir las PROPUESTAS:
+  - C23 en el pin 5 del USBLC6 a `+3V3`;
+  - R30 de 1.5 Ω en serie con C7;
+  - pull-ups de EN e IO0 a `3V3_MOD`.
+
+  Las tres ya están dibujadas; si las acepta, cambiar `PROPUESTA` por `DECIDIDO` en la guía.
+- Elegir el buzzer (BZ1 sin huella; R1 propone pieza).
+- Decidir si excluye las 19 advertencias del ERC (A10).
+- Decidir cuándo meter `hardware/dash_nodo/` al repo (hoy en `.gitignore`).
+
+Convenciones ya fijadas en el esquemático:
+- **Símbolos de energía (P):** `VBUS`, `+3V3`, `GND`. Las demás redes de energía y las señales van con etiqueta global.
+- **`PWR_FLAG`** en VBAT, BAT-, GND, VBUS, VPATH, VSYS, VBB, 3V3_MOD y en el VCC del DW01A; no en BATP ni en `+3V3` (A11).
+- **Botones TS-1187A** con `Switch:SW_MEC_5G`, nunca `SW_Push`: A–B y C–D van unidos por dentro.
+
+Cómo se revisa una hoja (así se hicieron las 5):
 1. Leer la sección de la guía (`hardware/guia_esquematico/guia_esquematico.html`) y `hardware/datasheets/README.md`.
 2. Exportar la netlist y el ERC del archivo del usuario (solo lectura; KiCad puede estar abierto). Funcionó el 28 y el 29-nov:
    `"/mnt/c/Users/aagus/AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe" sch export netlist --format kicadxml -o "$(wslpath -w <scratchpad>/net.xml)" "$(wslpath -w hardware/dash_nodo/dash_nodo.kicad_sch)"`
@@ -25,7 +42,7 @@ Cómo se revisa una hoja (así se hicieron la 1 y la 2):
 
 Dónde quedó todo al 26-oct-2026:
 - **Hecho y documentado:** Exp. 0 y 0b, sensor (barridos, corrida larga con vidrio y **al cielo abierto, S2b**), Documento Maestro **v2.3**, página del coach (W1), guía del esquemático v2, ADR-013.
-- **El usuario está haciendo:** el esquemático en KiCad (H1) con `hardware/guia_esquematico/guia_esquematico.pdf`, ya en la **v4.9** (1-dic-2026; v4.9: hojas 4 y 5, J7 DNP; v4.8: hoja 3 y botones con SW_MEC_5G; v4.7: hoja 2 contra su netlist; v4 del 12-nov: auditoría y ADR-014; v4.2: VINA sin unir a VIN; v4.3: hoja de energía contra datasheets, R3 = 1 kΩ; v4.4: C19 de polímero; v4.5: hoja 2 contra datasheets; v4.6: hoja 1 contra su netlist, `PWR_FLAG` en el VCC del DW01A). La PCB no se manda a fabricar antes del Experimento 1.
+- **Esquemático (H1):** completo el 1-dic-2026; guía `hardware/guia_esquematico/guia_esquematico.pdf` **v4.9** (1-dic-2026; v4.9: hojas 4 y 5, J7 DNP; v4.8: hoja 3 y botones con SW_MEC_5G; v4.7: hoja 2 contra su netlist; v4 del 12-nov: auditoría y ADR-014; v4.2: VINA sin unir a VIN; v4.3: hoja de energía contra datasheets, R3 = 1 kΩ; v4.4: C19 de polímero; v4.5: hoja 2 contra datasheets; v4.6: hoja 1 contra su netlist, `PWR_FLAG` en el VCC del DW01A). La PCB no se manda a fabricar antes de E1 y del Exp. 2 (el Exp. 1 ya está aprobado); el diseño de la PCB sí puede avanzar.
 - **Lo siguiente en banco, en este orden:**
   1. **E1**: riel de 3.3 V con osciloscopio.
   2. **Experimento 1**: necesita un segundo sensor cableado al nodo. Ahora tiene una pregunta concreta: el cambio de fase de ~9.9 ms en cada cruce (sensor, sección 12.5).
@@ -43,18 +60,20 @@ Cómo correr lo que ya existe:
 | # | Tarea | Criterio de cierre | Estado |
 |---|---|---|---|
 | E1 | Riel de 3.3 V del hub con osciloscopio bajo carga S3 (guía, sección 8) (requiere: Hub del 0b en modo ráfagas + teléfonos; batería y módulo buck-boost para la corrida 4) | Vmin de 3V3 medido en las 4 corridas; criterio propuesto ≥ 3.1 V con batería; predicción escrita antes | Siguiente en banco |
-| H1 | Esquemático de la placa de nodo en KiCad (`hardware/dash_nodo/`); lo dibuja el usuario con la **guía v4** para KiCad 10, con hoja de referencia rápida (`hardware/guia_esquematico/guia_esquematico.pdf`, ADR-013, ADR-014) | ERC sin errores y revisión contra "Cómo lo revisamos" (sección 9 de la guía) | En curso (usuario). Hoja 1 (`1_power`) verificada contra su netlist (29-nov, guía v4.6). Hoja 2 verificada y corregida (1-dic, v4.7). Hojas 3–5 dibujadas por Claude y verificadas (1-dic, v4.8–v4.9); esquemático completo con ERC en 0 errores. Falta: revisión del usuario, PROPUESTAS (C23, R30, pull-ups a 3V3_MOD), buzzer y LCSC (H2) |
+| H1 | Esquemático de la placa de nodo en KiCad (`hardware/dash_nodo/`); lo dibuja el usuario con la **guía v4** para KiCad 10, con hoja de referencia rápida (`hardware/guia_esquematico/guia_esquematico.pdf`, ADR-013, ADR-014) | ERC sin errores y revisión contra "Cómo lo revisamos" (sección 9 de la guía) | Esquemático completo con ERC en 0 errores (1-dic, v4.9). Falta para cerrar: revisión del usuario en KiCad y sus decisiones (ver "Cómo retomar") |
+| R1 | Revisión externa del esquemático con Codex (`hardware/REVISION_CODEX.md`) | `hardware/revision_codex_resultados.md` con veredicto por sección (conexiones, piezas contra hojas, PROPUESTAS, buzzer, LCSC) y `hardware/lcsc_propuesta.csv`; cada hallazgo, aplicado o descartado con su razón en la auditoría | Listo para lanzar (usuario) |
 
 ## Siguiente
 
 | # | Tarea | Depende de | Criterio de cierre |
 |---|---|---|---|
+| P1 | Huellas y colocación de la PCB (`hardware/dash_nodo/dash_nodo.kicad_pcb`, vacío hoy). Pasos: (1) copiar la huella del USB-C a `dash.pretty` y corregir las ranuras a 1.4 mm y los postes a Ø 0.60 (guía, sección 10); (2) comparar contra su hoja las huellas importadas (FS8205A, TPS63021 VSON-14, L1 con separación de 1.6 contra 1.4 mm) y la JST de J4; (3) "Update PCB from Schematic"; (4) decidir con el usuario capas (2 o 4) y contorno; (5) colocar: USB-C en una orilla (DECIDIDO), antena U.FL con espacio libre, LED D4 en una orilla, J4 hacia la cuña del sensor, TPS63021 con L1 y sus capacitores según el layout de su hoja (SLVS916I), CH340C y USBLC6 junto al USB-C, test points accesibles, H1–H4 | H1 para las huellas (R1 puede correr en paralelo); el contorno depende del gabinete (se diseña alrededor de la placa) | Todas las huellas comparadas contra su hoja y registradas en la auditoría; colocación revisada con el usuario; DRC sin errores con las reglas de JLCPCB. El ruteo final y la fabricación esperan a E1, H2 y el Exp. 2 |
 | W2 | Embeber `webapp/index.html` en el hub (gzip en PROGMEM o LittleFS) e implementar PROTOCOLO.md en el firmware | Firmware de producto (o el hub del 0b como banco) | La página carga desde el teléfono en el SoftAP sin datos móviles; `probar.py` adaptado contra el hub real pasa |
-| H2 | Códigos LCSC de cada pieza y cotización de 5 placas ensambladas (JLCPCB) | H1 | Costo real contra los $600 MXN del Maestro 15.2; piezas sin stock sustituidas. Incluye las piezas que la v4 dejó sin código: D6 (C8598, hoja verificada el 16-nov), 22 µF 0805, R9 de 3 kΩ, NTC de 100 kΩ en 0603 y el buzzer de ≥ 12 mm; y el precio del módulo N4 contra el N8 |
+| H2 | Códigos LCSC de cada pieza y cotización de 5 placas ensambladas (JLCPCB); arranca de `hardware/lcsc_propuesta.csv` de R1 | H1, R1 | Costo real contra los $600 MXN del Maestro 15.2; piezas sin stock sustituidas. Incluye las piezas que la v4 dejó sin código: D6 (C8598, hoja verificada el 16-nov), 22 µF 0805, R9 de 3 kΩ, NTC de 100 kΩ en 0603 y el buzzer de ≥ 12 mm; y el precio del módulo N4 contra el N8 |
 
 ## Después
 
-Experimento 2 (sol y alcance) → ruteo y fabricación de la PCB (cuando estén E1, H2 y el Exp. 2) → firmware de producto (binario único, rol por jumpers) → embeber la webapp (W2) → Experimento 3 (gabinete) → Experimento 4 (campo) → nube.
+Experimento 2 (sol y alcance) → ruteo final y fabricación de la PCB (cuando estén E1, H2, P1 y el Exp. 2) → firmware de producto (binario único, rol por jumpers) → embeber la webapp (W2) → Experimento 3 (gabinete) → Experimento 4 (campo) → nube.
 
 ## Decisiones abiertas
 
