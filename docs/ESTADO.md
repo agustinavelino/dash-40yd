@@ -4,7 +4,7 @@
 > El Documento Maestro manda sobre la arquitectura; este archivo solo dice en qué paso vamos.
 > Cada tarea tiene un **criterio de cierre** medible: si no se cumple, la tarea no está cerrada.
 
-**Última actualización:** 1-dic-2026 (esquemático completo: hoja 2 corregida, hojas 3–5 dibujadas por Claude; ERC 0 errores; guía v4.9)
+**Última actualización:** 2-dic-2026 (P1, pasos 1–2: huellas comparadas contra sus hojas y corregidas; guía v4.10)
 
 ## Cómo retomar (leer primero en un chat nuevo)
 
@@ -12,7 +12,7 @@
 
 **Siguiente, en paralelo:**
 1. **R1: revisión externa con Codex.** Instrucciones en `hardware/REVISION_CODEX.md`. Conexiones, piezas contra hojas de datos, veredicto de las PROPUESTAS, buzzer y códigos LCSC. Codex deja `hardware/revision_codex_resultados.md` y `hardware/lcsc_propuesta.csv`; después se decide con el usuario qué se aplica.
-2. **P1: huellas y colocación de la PCB** (tabla "Siguiente"). Se puede empezar sin esperar a R1: lo que R1 cambie se jala con "Update PCB from Schematic".
+2. **P1: huellas y colocación de la PCB** (tabla "Siguiente"). **Pasos 1–2 hechos el 2-dic** (auditoría, sección 13). Cambian J3 (USB-C corregida en `dash.pretty`), Q2 (SOT-23-6 de KiCad) y C5 (7343-40), además de los pads de L1, la pasta y las vías del TPS63021 y los courtyards de todas las importadas. **Sigue la sección B:** el usuario decide capas y contorno; después, "Update PCB from Schematic". Se puede seguir sin esperar a R1: lo que R1 cambie se jala con "Update PCB from Schematic".
 
 **Pendiente del usuario para cerrar H1:**
 - Revisar las hojas 3–5 en KiCad.
@@ -107,6 +107,7 @@ Experimento 2 (sol y alcance) → ruteo final y fabricación de la PCB (cuando e
 
 | Fecha | Qué | Evidencia |
 |---|---|---|
+| 2-dic-2026 | **P1, pasos 1–2: huellas contra sus hojas (guía v4.10).** USB-C: copia corregida (pads de señal de 1.14 mm de −4.24 a −3.10, que KiCad pone de 1.45 de −4.77 a −3.32; ranuras de 1.4; postes de 0.60). Q2 a la SOT-23-6 de KiCad (la importada no cubre el talón en el peor caso). C5 a 7343-40 (3.8 mm de alto). L1 con 1.4 mm de separación. TPS63021 con la pasta de TI (81 %) y 8 vías térmicas. Courtyards de las 7 importadas rehechos (eran más chicos que los pads). ESP32, TP4056 y C19 coinciden con su hoja. ERC 0 errores | `hardware/auditoria_guia_v3.md` sección 13; `hardware/dash_nodo/lib/dash.pretty/` |
 | 29-nov-2026 | **S3: Experimento 1 APROBADO. σ_exp1 = 10.93 ms (IC 95 % 9.98–11.82) → σ por sensor 7.73 ms** (presupuesto ±10 ms, margen 1.3×). 215 pares en 220 ciclos, 0 pérdidas, corrida válida. Predicción escrita: 10.7 ms dentro del IC, 9.5 fuera; la hipótesis de S2b (13.6 ms) queda refutada. Distribución triangular (curtosis 2.55): domina la cuantización. Hallazgos: el periodo difiere 0.76 % entre los dos chips, y la rejilla de cada uno sigue sin moverse durante el cielo (fase predicha con < 1 ms en 206/214 cruces); el diente de sierra de la serie es aliasing. Control de interferencia: Δ media ≤ 0.9 mm. Sesgo −2.77 ms por el montaje | `experimentos/exp1/experimento1_resultados.md`; `exp1_2026-11-29.txt` |
 | 29-nov-2026 | **Hoja 1 (`1_power`) del esquemático verificada contra su netlist (guía v4.6).** Todas las conexiones coinciden con la sección 4 de la guía; símbolos y huellas importados (FS8205A, TPS63021, L1) contra su hoja. Corregido por el usuario: el − de C5 iba a una etiqueta `VDD` suelta (ahora GND); `VBUS` y `+3V3` como símbolos de energía; `PWR_FLAG` completos; hoja renombrada a `1_power`. Guía: `PWR_FLAG` en el VCC del DW01A (faltaba en A11). ERC: 1 error esperado (`+3V3` sin el CH340C) | `hardware/auditoria_guia_v3.md` sección 9 |
 | 23-nov-2026 | **Guía v4.5: hoja 2 (USB y carga) contra datasheets.** Sin netlist (la hoja estaba vacía): se revisó la guía. Hallazgo: el pull-up interno de D+ del CH340C (alimentado de +3V3) alimentaría `VBUS` por el diodo interno del USBLC6 (~2.2 V estimado) y dejaría a Q7 medio apagado en campo (VGS ≈ −1.1 a −1.4 V contra un umbral de −0.5 a −1.3 V). PROPUESTA: pin 5 del USBLC6 a +3V3 con C23 (figura 15 de ST). PROPUESTA: R30 de 1.5 Ω en serie con C7 contra el sobretiro al enchufar (TP4056 p. 13). Sin PWR_FLAG en BATP ni +3V3 (choque de `power_out`). R232 del CH340C puede quedar al aire. Huella del USB-C de KiCad: ranuras de 1.2 mm contra 1.4 mm de la hoja HRO | `hardware/auditoria_guia_v3.md` sección 8; `hardware/datasheets/README.md` |

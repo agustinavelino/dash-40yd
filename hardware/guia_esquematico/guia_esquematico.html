@@ -66,10 +66,10 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
 <body>
 
 <h1>Guía del esquemático — placa de nodo DASH</h1>
-<div class="sub">Para dibujarlo en <b>KiCad 10</b> · versión 4.9, 1 de diciembre de 2026 · Fuente: Documento Maestro v2.3 (11.2, 12, 15.1), ADR-013 (módulo soldado, ensamblado por el fabricante), ADR-014 (carga compartida) y la auditoría de la v3 (<code>hardware/auditoria_guia_v3.md</code>)</div>
+<div class="sub">Para dibujarlo en <b>KiCad 10</b> · versión 4.10, 2 de diciembre de 2026 · Fuente: Documento Maestro v2.3 (11.2, 12, 15.1), ADR-013 (módulo soldado, ensamblado por el fabricante), ADR-014 (carga compartida) y la auditoría de la v3 (<code>hardware/auditoria_guia_v3.md</code>)</div>
 
 <div class="caja">
-  <h3>Qué cambió en la versión 4 (4.1 a 4.9)</h3>
+  <h3>Qué cambió en la versión 4 (4.1 a 4.10)</h3>
   <ul style="margin:0">
     <li><b>TPS63021 completo según su hoja de datos</b>: PS/SYNC, VINA y PG; salida de 3 × 22 µF y entrada de 2 × 10 µF + 47 µF (la v3 sugería 10 µF).</li>
     <li><b>Carga compartida</b> (ADR-014): con USB, el sistema se alimenta del USB y la carga termina bien. Se programa sin celda.</li>
@@ -86,6 +86,7 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
     <li><b>v4.7:</b> la hoja 2 dibujada se revisó contra su netlist (auditoría, sección 10). La sección 5 ahora dice a qué red va cada pin del USB-C (<code>VBUS</code>, <code>GND</code>, <code>USB_DP</code>, <code>USB_DN</code>), la polaridad y el color de cada LED de carga (rojo D2 en <code>~CHRG</code>, verde D3 en <code>~STDBY</code>, ánodo hacia <code>VBUS</code>) y los pines de R27. <code>CH_TXD</code> deja de ser etiqueta global: esa red no sale de la hoja.</li>
     <li><b>v4.8:</b> hoja 3 (<code>3_esp32</code>) dibujada y revisada contra la hoja de cada pieza (auditoría, sección 11). <b>SW1/SW2 (y SW4/SW5) cambian de <code>Switch:SW_Push</code> a <code>Switch:SW_MEC_5G</code></b>: el TS-1187A une por dentro A con B y C con D, que en la huella son los pads 1–2 y 3–4; con <code>SW_Push</code> (pines 1 y 2) el botón quedaba en corto y <code>EN</code> pegado a GND. C11 pasa de 10 a <b>22 µF</b> (figura 9 de Espressif). Los pull-ups de <code>EN</code> e <code>IO0</code> van a <code>3V3_MOD</code>, no a <code>+3V3</code> <span class="e p">PROPUESTA</span>.</li>
     <li><b>v4.9:</b> hojas 4 (<code>4_sensor</code>) y 5 (<code>5_ui_test</code>) dibujadas y revisadas (auditoría, sección 12): el esquemático queda completo, con ERC en 0 errores. J7 (pads I_MEAS de la hoja 1) se marca DNP, como ya pedía A8. Se definen los 15 test points, y BZ1 queda sin huella hasta elegir la pieza.</li>
+    <li><b>v4.10:</b> huellas comparadas contra la hoja de cada pieza (auditoría, sección 13; paso 1–2 de P1). J3 pasa a una copia corregida de la USB-C (<code>dash:USB_C_Receptacle_HRO_TYPE-C-31-M-12_C165948</code>: pads de señal, ranuras y postes según HRO). Q2 pasa a <code>Package_TO_SOT_SMD:SOT-23-6</code>. C5 pasa a <code>CP_EIA-7343-40_Kemet-Y</code> (mismos pads; el 6TPB470M mide 3.8 mm de alto). En <code>dash.pretty</code>: pads de L1 a la separación de la hoja (1.4 mm), pasta y vías térmicas del TPS63021 según TI, y courtyard rehecho en todas las importadas.</li>
   </ul>
 </div>
 
@@ -422,20 +423,20 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
   <tr><td>U1</td><td>Protección de celda</td><td>Battery_<wbr>Management:<wbr>DW01A</td><td>(la trae) SOT-23-6</td><td>DW01A</td><td>C351410</td></tr>
   <tr><td>R2 · C1</td><td>Filtro de VCC del DW01A</td><td>Device:<wbr>R · Device:<wbr>C</td><td>R_<wbr>0603 · C_<wbr>0603</td><td>100 · 100nF</td><td>C22775 · C14663</td></tr>
   <tr><td>R3</td><td>CS del DW01A</td><td>Device:<wbr>R</td><td>R_<wbr>0603</td><td>1k</td><td>C21190 (la misma de los LED)</td></tr>
-  <tr><td>Q2</td><td>Doble MOSFET-N</td><td>dash:<wbr>FS8205A</td><td>dash:<wbr> (importada, SOT-23-6)</td><td>FS8205A</td><td>C2830320</td></tr>
+  <tr><td>Q2</td><td>Doble MOSFET-N</td><td>dash:<wbr>FS8205A</td><td>Package_<wbr>TO_<wbr>SOT_<wbr>SMD:<wbr>SOT-23-6 (v4.10; la importada no cubría el talón en el peor caso)</td><td>FS8205A</td><td>C2830320</td></tr>
   <tr><td>D6</td><td>Diodo de la carga compartida</td><td>Device:<wbr>D_<wbr>Schottky</td><td>Diode_<wbr>SMD:<wbr>D_<wbr>SOD-123</td><td>B5819W</td><td>C8598 · Basic (verificar)</td></tr>
   <tr><td>Q7</td><td>MOSFET de la carga compartida</td><td>Transistor_<wbr>FET:<wbr>AO3401A</td><td>(la trae) SOT-23</td><td>AO3401A</td><td>C15127 · Basic</td></tr>
   <tr><td>R28</td><td>Gate de Q7 a GND</td><td>Device:<wbr>R</td><td>R_<wbr>0603</td><td>10k</td><td>C25804 · Basic</td></tr>
   <tr><td>J2</td><td>Al interruptor del gabinete</td><td>Connector_<wbr>Generic:<wbr>Conn_<wbr>01x02</td><td>igual que J1</td><td>SW_ON</td><td>igual que J1</td></tr>
   <tr><td>R4</td><td>Puente 0 Ω VSYS → VBB (<b>DNP</b>)</td><td>Device:<wbr>R</td><td>R_<wbr>1206 (aguanta más corriente)</td><td>0</td><td>C17888 · Basic (se suelda a mano)</td></tr>
   <tr><td>J7</td><td>Pads para amperímetro, en paralelo con R4 (DNP)</td><td>Connector_<wbr>Generic:<wbr>Conn_<wbr>01x02</td><td>Connector_<wbr>PinHeader_<wbr>2.54mm:<wbr>PinHeader_<wbr>1x02_<wbr>P2.54mm_<wbr>Vertical</td><td>I_MEAS</td><td>sin LCSC (huella para usar a mano)</td></tr>
-  <tr><td>U2</td><td>Buck-boost 3.3 V</td><td>dash:<wbr>TPS63021DSJR</td><td>dash:<wbr> (importada, VSON-14 3×4)</td><td>TPS63021</td><td>C202140 · 184 en stock <span class="e x">PENDIENTE</span></td></tr>
-  <tr><td>L1</td><td>Inductor 1.5 µH</td><td>Device:<wbr>L</td><td>dash:<wbr> (importada, 5×5 mm)</td><td>1.5uH</td><td>C5120877 (Isat 6.3 A) <span class="e p">PROPUESTA</span></td></tr>
+  <tr><td>U2</td><td>Buck-boost 3.3 V</td><td>dash:<wbr>TPS63021DSJR</td><td>dash:<wbr>VSON-14_<wbr>L4.0-W3.0-P0.50-BL-EP_<wbr>TI_<wbr>DSJ (importada; pasta y vías térmicas según TI en v4.10)</td><td>TPS63021</td><td>C202140 · 184 en stock <span class="e x">PENDIENTE</span></td></tr>
+  <tr><td>L1</td><td>Inductor 1.5 µH</td><td>Device:<wbr>L</td><td>dash:<wbr>IND-SMD_<wbr>L5.0-W5.0_1 (importada; pads a la hoja de CENKER en v4.10)</td><td>1.5uH</td><td>C5120877 (Isat 6.3 A) <span class="e p">PROPUESTA</span></td></tr>
   <tr><td>C2 · C3</td><td>Entrada del TPS63021 (2 × 10 µF)</td><td>Device:<wbr>C</td><td>C_<wbr>0805</td><td>10uF</td><td>C15850 · Basic</td></tr>
   <tr><td>C19</td><td>Bulk de entrada del TPS63021 (polímero, + a VBB)</td><td>Device:<wbr>C_<wbr>Polarized</td><td>Capacitor_<wbr>Tantalum_<wbr>SMD:<wbr>CP_<wbr>EIA-3528-21_<wbr>Kemet-B</td><td>47uF 10V</td><td>C147768 (Panasonic 10TPE47MAZB; 7 532 en stock el 23-nov). Alternativa: C141441 (KEMET T520B476M010ATE035, misma huella y ESR)</td></tr>
   <tr><td>C4</td><td>VINA del TPS63021</td><td>Device:<wbr>C</td><td>C_<wbr>0603</td><td>100nF</td><td>C14663 · Basic</td></tr>
   <tr><td>C20–C22</td><td>Salida del TPS63021 (3 × 22 µF)</td><td>Device:<wbr>C</td><td>C_<wbr>0805</td><td>22uF</td><td>busca "22uF 0805" en Basic (X5R, ≥ 10 V) <span class="e x">PENDIENTE</span></td></tr>
-  <tr><td>C5</td><td>Bulk del módulo (en 3V3_MOD)</td><td>Device:<wbr>C_<wbr>Polarized</td><td>dash:<wbr> o Capacitor_<wbr>Tantalum_<wbr>SMD:<wbr>CP_<wbr>EIA-7343-31_<wbr>Kemet-D</td><td>470uF 6.3V</td><td>C76438 (polímero, 35 mΩ) <span class="e x">PENDIENTE</span></td></tr>
+  <tr><td>C5</td><td>Bulk del módulo (en 3V3_MOD)</td><td>Device:<wbr>C_<wbr>Polarized</td><td>Capacitor_<wbr>Tantalum_<wbr>SMD:<wbr>CP_<wbr>EIA-7343-40_<wbr>Kemet-Y (v4.10: el 6TPB470M, código D4, mide 3.8 mm de alto)</td><td>470uF 6.3V</td><td>C76438 (polímero, 35 mΩ) <span class="e x">PENDIENTE</span></td></tr>
   <tr><td>R5 · R6 · C6</td><td>Divisor de batería</td><td>Device:<wbr>R · Device:<wbr>C</td><td>R_<wbr>0603 · C_<wbr>0603</td><td>100k · 100k · 100nF</td><td>C25803 · C14663</td></tr>
   <tr><td>TH1 · R29 · C18</td><td>NTC de placa y su divisor</td><td>Device:<wbr>Thermistor_<wbr>NTC · Device:<wbr>R · Device:<wbr>C</td><td>R_<wbr>0603 · R_<wbr>0603 · C_<wbr>0603</td><td>100k B3950 · 100k · 100nF</td><td>NTC: busca "NTC 0603 100k 3950" <span class="e x">PENDIENTE</span> · C25803 · C14663</td></tr>
 </table>
@@ -457,7 +458,7 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
 
 <table class="piezas">
   <tr><th>Ref</th><th>Qué es</th><th>Símbolo</th><th>Huella</th><th>Valor</th><th>LCSC</th></tr>
-  <tr><td>J3</td><td>USB-C 16 pines</td><td>Connector:<wbr>USB_<wbr>C_<wbr>Receptacle_<wbr>USB2.0_<wbr>16P</td><td>Connector_<wbr>USB:<wbr>USB_<wbr>C_<wbr>Receptacle_<wbr>HRO_<wbr>TYPE-C-31-M-12</td><td>USB-C</td><td>C165948</td></tr>
+  <tr><td>J3</td><td>USB-C 16 pines</td><td>Connector:<wbr>USB_<wbr>C_<wbr>Receptacle_<wbr>USB2.0_<wbr>16P</td><td>dash:<wbr>USB_<wbr>C_<wbr>Receptacle_<wbr>HRO_<wbr>TYPE-C-31-M-12_<wbr>C165948 (v4.10: copia corregida contra la hoja de HRO)</td><td>USB-C</td><td>C165948</td></tr>
   <tr><td>R7 · R8</td><td>CC1 y CC2 a GND</td><td>Device:<wbr>R</td><td>R_<wbr>0603</td><td>5.1k</td><td>C23186 · Basic</td></tr>
   <tr><td>U3</td><td>Protección ESD</td><td>Power_<wbr>Protection:<wbr>USBLC6-2SC6</td><td>(la trae) SOT-23-6</td><td>USBLC6-2SC6</td><td>C7519</td></tr>
   <tr><td>C23</td><td>Pin 5 del USBLC6 (en <code>+3V3</code>)</td><td>Device:<wbr>C</td><td>C_<wbr>0603</td><td>100nF</td><td>C14663</td></tr>
@@ -608,8 +609,8 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
   <tr><td>Medición del riel de 3.3 V (sección 8)</td><td>Bulk, desacoplo, PTC</td><td>Corridas 1–4 con el osciloscopio</td></tr>
   <tr><td>Existencias del TPS63021 (184 piezas el 29-oct)</td><td>Buck-boost o su encapsulado</td><td>Revisar al cotizar; si no alcanza, buscar equivalente y registrar el cambio</td></tr>
   <tr><td>Disponibilidad y costo en el catálogo del fabricante</td><td>Piezas equivalentes, presupuesto (Maestro 15.2)</td><td>Códigos LCSC y cotización de 5 placas ensambladas</td></tr>
-  <tr><td>Huellas importadas (FS8205A, TPS63021, inductor, botones, DIP, buzzer)</td><td>Footprints</td><td>Compararlas con el dibujo de la hoja de datos antes de rutear</td></tr>
-  <tr><td>Huella del USB-C (la de KiCad)</td><td>Footprint de J3</td><td>Comparada el 23-nov contra la hoja de HRO (C165948, 2020): posiciones iguales, pero las dos ranuras de la carcasa del lado de la orilla miden 0.6 × <b>1.4</b> mm en la hoja y 0.6 × <b>1.2</b> mm en KiCad, y los dos postes de ubicación miden Ø 0.60 contra Ø 0.65. Antes de rutear, ajustar la huella (copia en <code>dash.pretty</code>) a la hoja del fabricante. Las patas de la carcasa son de inserción: confirmar con el fabricante que la ensambla</td></tr>
+  <tr><td>Huellas importadas (FS8205A, TPS63021, inductor, botones, DIP, buzzer)</td><td>Footprints</td><td><b>Cerrado el 2-dic (v4.10)</b>: comparadas contra su hoja y corregidas (auditoría, sección 13). Queda el buzzer, sin pieza</td></tr>
+  <tr><td>Huella del USB-C (la de KiCad)</td><td>Footprint de J3</td><td>Comparada el 23-nov contra la hoja de HRO (C165948, 2020): posiciones iguales, pero las dos ranuras de la carcasa del lado de la orilla miden 0.6 × <b>1.4</b> mm en la hoja y 0.6 × <b>1.2</b> mm en KiCad, y los dos postes de ubicación miden Ø 0.60 contra Ø 0.65. <b>Ajustada el 2-dic (v4.10)</b>: copia en <code>dash.pretty</code> con ranuras, postes y además los pads de señal (1.14 mm, de −4.24 a −3.10 mm; KiCad: 1.45 mm) según la hoja; auditoría, sección 13. Las patas de la carcasa son de inserción: confirmar con el fabricante que la ensambla</td></tr>
   <tr><td><code>VBUS</code> sin USB, con el sistema encendido</td><td>Pin 5 del USBLC6 (v4.5)</td><td>Medir <code>VBUS</code> con el interruptor encendido y sin cable. Predicción: ~0 V con el pin 5 en <code>+3V3</code>; ~2.2 V (estimado) si se hubiera dejado en <code>VBUS</code>. Criterio propuesto: &lt; 0.3 V <span class="e p">PROPUESTA</span></td></tr>
   <tr><td>Sobretiro al enchufar el USB con el interruptor apagado</td><td>R30, C7</td><td>Osciloscopio en <code>V_CC</code> del TP4056, disparo por flanco de subida, enchufando 10 veces con el cable más largo que se vaya a usar. Criterio propuesto: pico &lt; 7 V (máximo absoluto del TP4056: 8 V) <span class="e p">PROPUESTA</span></td></tr>
   <tr><td>I2C a 400 kHz</td><td>Poblar o no las resistencias DNP</td><td>Cerrado para la v0.1: el módulo trae 10 kΩ (medido) y basta a 100 kHz. Solo se reabre si se quiere 400 kHz</td></tr>
@@ -719,7 +720,7 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
 <tr><td>10 µF · puentes 0 Ω</td><td><code>C_0805_2012Metric</code> · <code>R_1206_3216Metric</code></td></tr>
 <tr><td>LED</td><td><code>LED_SMD:LED_0603_1608Metric</code></td></tr>
 <tr><td>JST 2 · 6 vías</td><td><code>Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal</code> · <code>…S6B…1x06…</code></td></tr>
-<tr><td>USB-C</td><td><code>Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12</code></td></tr>
+<tr><td>USB-C</td><td><code>dash:USB_C_Receptacle_HRO_TYPE-C-31-M-12_C165948</code></td></tr>
 <tr><td>PTC</td><td><code>Fuse:Fuse_1206_3216Metric</code></td></tr>
 <tr><td>Test point</td><td><code>TestPoint:TestPoint_Pad_D1.5mm</code></td></tr>
 <tr><td>J6 · J7</td><td><code>PinHeader_1x06_P2.54mm_Vertical</code> · <code>…1x02…</code></td></tr>

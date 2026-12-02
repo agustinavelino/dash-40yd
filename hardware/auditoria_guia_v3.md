@@ -263,3 +263,37 @@ Igual que la hoja 3: se generaron `sensor.kicad_sch` y `ui_test.kicad_sch`, se a
 - Elegir el buzzer e importar su huella (BZ1).
 - Los códigos LCSC de todas las piezas (H2).
 - Revisión del usuario en KiCad de las hojas 3–5.
+
+## 13. Huellas contra las hojas de datos (2-dic-2026, guía v4.10; P1 pasos 1–2)
+
+Lo hizo Claude con KiCad cerrado. Para revisar y guardar las huellas se usó el Python que trae KiCad 10 (`pcbnew` 10.0.3; `FootprintSave` falla en los bindings, se guardó con `PCB_IO_KICAD_SEXPR`). Respaldos: `lib/dash.pretty-antes-P1-2026-12-02.bak/`, `lib/dash-antes-P1-2026-12-02.kicad_sym.bak`, `energy-antes-P1-huellas-2026-12-02.kicad_sch.bak` y `usb_charging-antes-P1-huellas-2026-12-02.kicad_sch.bak`. ERC después del cambio: 0 errores, las mismas 19 advertencias. Exportación (netlist, BOM, ERC) regenerada.
+
+### Huellas que cambiaron
+
+| Ref | Hoja de datos (cota) | Huella antes | Ahora |
+|---|---|---|---|
+| J3 | HRO 2020-12-08, patrón recomendado. Postes Ø 0.60 a ±2.89. Ranuras traseras de 0.6 × 1.7 a 0.50 mm de los postes; delanteras de 0.6 × 1.4, 4.18 mm más adelante. **Pads de señal de 1.64 − 0.50 = 1.14 mm**, de −4.24 a −3.10 mm (y = 0 en el centro de la huella). Orilla de la PCB a 5.79 mm de los postes (y = +3.19) | KiCad `USB_C_Receptacle_HRO_TYPE-C-31-M-12`. Ranuras delanteras de 1.2, postes de 0.65, ranuras 0.03 mm corridas. **Pads de 1.45 mm de −4.77 a −3.32**: salen 0.53 mm más hacia atrás y se quedan cortos 0.22 mm por delante | Copia `dash:USB_C_Receptacle_HRO_TYPE-C-31-M-12_C165948` con las cotas de la hoja. El cobre de las ranuras deja 0.2 mm de anillo, como KiCad (la hoja dibuja 0.15). Se agregó una línea `PCB EDGE` en Cmts.User y la serigrafía se recortó a la orilla |
+| Q2 | TECH PUBLIC p. 3: SOT-23-6, E de 2.65 a 2.95, L de 0.3 a 0.6. El talón puede quedar a 0.725 mm del centro | `dash:SOT-23-6_L2.9…` (easyeda2kicad): pads de 0.8 a 1.9 mm del centro. Cubre el pie nominal, no el talón en el peor caso | `Package_TO_SOT_SMD:SOT-23-6` (IPC, de 0.475 a 1.8), la misma de U1 y U3. Misma numeración 1–6 en sentido antihorario: no cambia ninguna conexión. También se cambió en `dash.kicad_sym`, para que no salga `lib_symbol_mismatch` |
+| C5 | Panasonic TPB: 470 µF a 6.3 V es el código **D4**, de 7.3 × 4.3 × **3.8 mm** | `CP_EIA-7343-31_Kemet-D` (3.1 mm de alto) | `CP_EIA-7343-40_Kemet-Y`: pads idénticos (2.07 × 2.59 a ±3.12), altura y modelo 3D correctos para el gabinete |
+| L1 | CENKER p. 2, CKCS5040: F = 1.4 (separación), G = 1.8, H = 4.2 | Pads de 1.8 × 4.2 con 1.6 de separación (centros a ±1.7); sin courtyard | Centros a ±1.6 (separación de 1.4); courtyard y contorno en Fab de 5 × 5 |
+| U2 | TI SLVS916I, land pattern 4210895-2/E. Pines de 0.24 × 0.6 en filas a ±1.40. Almohadilla de 2.85 × 1.58 con dedos hasta 4.4 mm. Stencil: 4 ventanas de 1.25 × 0.66 y 8 dedos de 0.85 × 0.2 (81 %). 15 vías de Ø 0.2 | Pines de 0.25 × 0.7 a ±1.45 (cubre el patrón: mismo borde interior, 0.1 mm más afuera). Almohadilla igual. **Pasta al 100 %, sin vías y courtyard más chico que los pads** | Pasta de la almohadilla según el stencil de TI. **8 vías de 0.3/0.5** a GND en tresbolillo (TI dibuja 15 de 0.2, que en JLCPCB ya no es proceso estándar; la nota C de TI dice que la cantidad depende de las restricciones). Courtyard rehecho |
+
+### Huellas que se comprobaron y no cambian
+
+| Ref | Contra qué | Resultado |
+|---|---|---|
+| U6 | Espressif v2.1, figura 14 | Pads de 1.5 × 0.9, columnas a 17.5 mm, 16.51 del pin 1 al 14, fila inferior a ±5.715 (3.285 desde la orilla), almohadilla de 3.7 con 9 subpads de 0.9 a 7.5 / 10.67 mm de las orillas: todo coincide con `RF_Module:ESP32-WROOM-32UE` (trae vías en la almohadilla) |
+| U4 | Top Power REV 2.4, p. 14 | Almohadilla de 2.413 × 3.302 mm (la cota está rasterizada y se lee "3.302" o "5.502"; 5.5 no cabe en un cuerpo de 4.8–5.0) = `SOIC-8-1EP…EP2.41x3.3mm`. B1 de 5.8 a 6.2 mm, como un SOIC-8 |
+| C19 | Panasonic 10TPE47MAZB: 3.5 × 2.8 × 1.9 | `CP_EIA-3528-21_Kemet-B` |
+| SW1–SW5, SW3 | Patrón de pads verificado el 1-dic (sección 11) | Solo se rehízo el courtyard (abajo) |
+| Pasivos, SOT-23, SOIC-16, SOD-123, SMA, 1206, 0603 | Encapsulados estándar | Huellas IPC de KiCad 10; courtyard correcto en todas |
+| J1, J2, J4, J5 | JST (generadas por KiCad del catálogo de JST) | Sin cambio; el patrón no se comparó a detalle (sección 12). J1, J2 y J5 siguen sin código LCSC |
+
+### Hallazgo general: courtyards de easyeda2kicad
+
+Las 7 huellas importadas traían como courtyard el contorno del cuerpo, más chico que los pads (y el inductor no traía ninguno). Con eso el DRC no avisa si dos piezas quedan encimadas. **Corregido:** courtyard = rectángulo que envuelve pads, cuerpo y courtyard viejo, más 0.25 mm (0.5 mm en el USB-C, como hace KiCad con los conectores), redondeado a 0.05 mm. La ruta de su modelo 3D apuntaba a `${KIPRJMOD}/hardware/dash_nodo/lib/…` y no cargaba; ahora apunta a `${KIPRJMOD}/lib/…`. Comprobado: las 8 huellas de `dash.pretty` (7 importadas y la USB-C) cargan en `pcbnew` y su courtyard envuelve todos los pads.
+
+### Lo que esto no resuelve
+- Las patas del USB-C son de inserción: confirmar con JLCPCB que las suelda en el ensamblado (H2).
+- BZ1 sigue sin huella hasta que se elija la pieza.
+- Las vías térmicas en la almohadilla del TPS63021 van sin tapar: JLCPCB puede ofrecer vías rellenas (via-in-pad); se decide al cotizar (H2). Con 0.3 mm la pérdida de soldadura es menor, y TI dibuja las suyas igual, dentro del stencil.

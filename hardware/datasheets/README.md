@@ -20,20 +20,20 @@ Descargadas el 22-nov-2026 desde la página de LCSC de cada código, salvo donde
 | F1 | SMD1206P150TF | RUILON | C20802 | `SMD1206P150TF_RUILON_C20802.pdf` | A6, 2026-03-09 | 16-nov: Ihold 1.5 A, Itrip 3 A, Vmax 6 V, reducción por temperatura | |
 | D1 | SMAJ5.0A | RUILON | C10758 | `SMAJ5.0A_RUILON_C10758.pdf` | DEC-16 | 16-nov: VRWM 5 V, VC 9.2 V, IR ≤ 800 µA a 5 V | |
 | U1 | DW01A | PUOLOP | C351410 | `DW01A_PUOLOP_C351410.pdf` | Rev B, 2016-04-12 | 16-nov: pinout, aplicación típica p. 3 (R1 100 Ω, C1 0.1 µF, **R2 1 kΩ**), TD al aire | |
-| Q2 | FS8205A | TECH PUBLIC | C2830320 | `FS8205A_TECHPUBLIC_C2830320.pdf` | sin revisión | 16-nov: pinout, VGS ±10 V, RDS(on) | |
+| Q2 | FS8205A | TECH PUBLIC | C2830320 | `FS8205A_TECHPUBLIC_C2830320.pdf` | sin revisión | 16-nov: pinout, VGS ±10 V, RDS(on). 2-dic: p. 3 (SOT-23-6), huella pasa a la de KiCad | |
 | D6 | B5819W | JSCJ | C8598 | `B5819W_JSCJ_C8598.pdf` | D, mar-2015 | 16-nov: VF ≤ 0.6 V a 1 A, IR | |
-| U2 | TPS63021 | TI | C202140 | `TPS63021_TI_SLVS916I_revI_C202140.pdf` (de ti.com) | **Rev I, oct-2019** | 16-nov: pinout, VINA, capacitores, inductor | |
+| U2 | TPS63021 | TI | C202140 | `TPS63021_TI_SLVS916I_revI_C202140.pdf` (de ti.com) | **Rev I, oct-2019** | 16-nov: pinout, VINA, capacitores, inductor. 2-dic: patrón y stencil (p. 31–33) contra la huella | |
 | — | Tarjeta de evaluación TPS63020EVM-487 | TI | — | `TPS63020EVM_TI_SLVU365.pdf` (de ti.com) | SLVU365 | 16-nov: VINA solo con 0.1 µF a GND (fig. 9) | |
-| L1 | CKCS5040-1.5uH | CENKER | C5120877 | `CKCS5040-1.5uH_CENKER_C5120877.pdf` | — | 16-nov: Isat 6.3 A, Irms 4.0 A, DCR 18 mΩ | |
+| L1 | CKCS5040-1.5uH | CENKER | C5120877 | `CKCS5040-1.5uH_CENKER_C5120877.pdf` | — | 16-nov: Isat 6.3 A, Irms 4.0 A, DCR 18 mΩ. 2-dic: patrón F/G/H (p. 2), huella corregida | |
 | C19 | 10TPE47MAZB (polímero) | Panasonic | C147768 | `10TPE47MAZB_Panasonic_C147768.pdf` (en chino; los números de la tabla se leen igual) | dic-2017 | 23-nov: 47 µF, 10 V (8 V a 105 °C), ESR 35 mΩ, 3.5 × 2.8 × 1.9 mm | |
 | C19 (alternativa) | T520B476M010ATE035 (polímero) | KEMET | C141441 | `T520B476M010ATE035_KEMET_C141441.pdf` | 9/5/2017 | 23-nov: 47 µF, 10 V, ESR 35 mΩ; reducción recomendada: 90 % del nominal hasta 10 V | |
-| C5 | 6TPB470M (serie TPB) | Panasonic | C76438 | `6TPB470M_Panasonic_C76438.pdf` | hoja de serie, 1 página | 22-nov: 470 µF, 6.3 V, ESR 35 mΩ | |
+| C5 | 6TPB470M (serie TPB) | Panasonic | C76438 | `6TPB470M_Panasonic_C76438.pdf` | hoja de serie, 1 página | 22-nov: 470 µF, 6.3 V, ESR 35 mΩ. 2-dic: código D4, 3.8 mm de alto → huella 7343-40 | |
 
 ## 2_usb_carga (hoja 2)
 
 | Ref | Pieza | Fabricante | LCSC | Archivo | Revisión de la hoja | Verificado | También en |
 |---|---|---|---|---|---|---|---|
-| J3 | TYPE-C-31-M-12 | HRO | C165948 | `TYPE-C-31-M-12_HRO_C165948.pdf` | 2020-12-08 | 23-nov: pines; huella de KiCad con ranuras de 1.2 mm (la hoja pide 1.4) y postes de Ø 0.65 (la hoja: 0.60) | |
+| J3 | TYPE-C-31-M-12 | HRO | C165948 | `TYPE-C-31-M-12_HRO_C165948.pdf` | 2020-12-08 | 23-nov: pines; huella de KiCad con ranuras de 1.2 mm (la hoja pide 1.4) y postes de Ø 0.65 (la hoja: 0.60). 2-dic: huella corregida en `dash.pretty`, también los pads de señal (auditoría 13) | |
 | U3 | USBLC6-2SC6 | ST | C7519 | `USBLC6-2SC6_ST_C7519.pdf` | **Rev 5, oct-2011 (vieja; bajar la vigente de st.com a mano)** | 23-nov: pinout, topología con diodos a VBUS (2.1), figura 15; pin 5 pasa a +3V3 (guía v4.5) | |
 | U4 | TP4056 | Top Power | C16581 | `TP4056_TopPower_C16581.pdf` | REV 2.4 | 16-nov: CE, capacitores, LED, TEMP 45–80 %, I = 1100 V / RPROG. 23-nov: pinout contra el símbolo; 1.5 Ω en serie con el cerámico de VCC (p. 13); TEMP 43–45 / 80–82 % | |
 | U5 | CH340C | WCH | C84681 | `CH340C_WCH_C84681.pdf` | V3C (2024) | 23-nov: pinout, R232 con pull-down interno, figura 7.6, VCC 3.1–3.6 V, −20 a 70 °C | |
@@ -44,7 +44,7 @@ Descargadas el 22-nov-2026 desde la página de LCSC de cada código, salvo donde
 
 | Ref | Pieza | Fabricante | LCSC | Archivo | Revisión de la hoja | Verificado | También en |
 |---|---|---|---|---|---|---|---|
-| U6 | ESP32-WROOM-32UE-N4 | Espressif | C701344 | `ESP32-WROOM-32E-32UE_Espressif_v2.1_C701344.pdf` (de espressif.com, en inglés; la de LCSC está en chino) | v2.1 | 1-dic: tabla 3 de pines contra el símbolo de KiCad (todos coinciden; GND en 1, 15, 38, 39); figura 9: 22 µF + 0.1 µF en 3V3, RC de EN 10 kΩ / 1 µF | |
+| U6 | ESP32-WROOM-32UE-N4 | Espressif | C701344 | `ESP32-WROOM-32E-32UE_Espressif_v2.1_C701344.pdf` (de espressif.com, en inglés; la de LCSC está en chino) | v2.1 | 1-dic: tabla 3 de pines contra el símbolo de KiCad (todos coinciden; GND en 1, 15, 38, 39); figura 9: 22 µF + 0.1 µF en 3V3, RC de EN 10 kΩ / 1 µF. 2-dic: figura 14 contra la huella de KiCad (coincide) | |
 | SW1, SW2 | TS-1187A-B-A-B | XKB | C318884 | `TS-1187A-B-A-B_XKB_C318884.pdf` | — | 1-dic: A–B y C–D unidos por dentro; huella `dash:SW-SMD_4P…` con pads 1–4 = A–D y patrón 7.0/5.0 × 4.5/3.0 mm. Símbolo `SW_MEC_5G`, no `SW_Push` | SW4, SW5 (hoja 4) |
 | SW3 | DIP de 2 posiciones | SHOU HAN | C6331180 | `DIP-2P_SHOUHAN_C6331180.pdf` | — | 1-dic: paso 2.54, pads 1.1 × 2.2 mm a 6.6/11 mm; cada interruptor une su columna (1–4, 2–3), igual que `SW_DIP_x02` | |
 

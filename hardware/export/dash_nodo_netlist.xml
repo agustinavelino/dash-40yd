@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>hardware/dash_nodo/dash_nodo.kicad_sch</source>
-    <date>2026-12-01T23:54:43</date>
+    <source>\\wsl.localhost\FedoraLinux-43\home\aagus\dev\dash\hardware\dash_nodo\dash_nodo.kicad_sch</source>
+    <date>2026-12-02T00:16:11</date>
     <tool>Eeschema 10.0.3</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -10,7 +10,7 @@
         <company/>
         <rev/>
         <date/>
-        <source>hardware/dash_nodo/dash_nodo.kicad_sch</source>
+        <source>dash_nodo.kicad_sch</source>
         <comment number="1" value="Agustín Avelino"/>
         <comment number="2" value="https://github.com/agustinavelino/dash-40yd"/>
         <comment number="3" value=""/>
@@ -28,7 +28,7 @@
         <company/>
         <rev/>
         <date/>
-        <source>hardware/dash_nodo/dash_nodo.kicad_sch</source>
+        <source>energy.kicad_sch</source>
         <comment number="1" value="Agustín Avelino"/>
         <comment number="2" value="https://github.com/agustinavelino/dash-40yd"/>
         <comment number="3" value=""/>
@@ -46,7 +46,7 @@
         <company/>
         <rev/>
         <date/>
-        <source>hardware/dash_nodo/dash_nodo.kicad_sch</source>
+        <source>usb_charging.kicad_sch</source>
         <comment number="1" value="Agustín Avelino"/>
         <comment number="2" value="https://github.com/agustinavelino/dash-40yd"/>
         <comment number="3" value=""/>
@@ -64,7 +64,7 @@
         <company/>
         <rev/>
         <date/>
-        <source>hardware/dash_nodo/dash_nodo.kicad_sch</source>
+        <source>esp32.kicad_sch</source>
         <comment number="1" value="Agustín Avelino"/>
         <comment number="2" value="https://github.com/agustinavelino/dash-40yd"/>
         <comment number="3" value=""/>
@@ -82,7 +82,7 @@
         <company/>
         <rev/>
         <date/>
-        <source>hardware/dash_nodo/dash_nodo.kicad_sch</source>
+        <source>sensor.kicad_sch</source>
         <comment number="1" value="Agustín Avelino"/>
         <comment number="2" value="https://github.com/agustinavelino/dash-40yd"/>
         <comment number="3" value=""/>
@@ -100,7 +100,7 @@
         <company/>
         <rev/>
         <date/>
-        <source>hardware/dash_nodo/dash_nodo.kicad_sch</source>
+        <source>ui_test.kicad_sch</source>
         <comment number="1" value="Agustín Avelino"/>
         <comment number="2" value="https://github.com/agustinavelino/dash-40yd"/>
         <comment number="3" value=""/>
@@ -216,10 +216,10 @@
     </comp>
     <comp ref="C5">
       <value>470uF 6.3V</value>
-      <footprint>Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D</footprint>
+      <footprint>Capacitor_Tantalum_SMD:CP_EIA-7343-40_Kemet-Y</footprint>
       <description>Polarized capacitor</description>
       <fields>
-        <field name="Footprint">Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D</field>
+        <field name="Footprint">Capacitor_Tantalum_SMD:CP_EIA-7343-40_Kemet-Y</field>
         <field name="Datasheet"/>
         <field name="Description">Polarized capacitor</field>
       </fields>
@@ -595,13 +595,13 @@
     </comp>
     <comp ref="Q2">
       <value>FS8205A_C2830320</value>
-      <footprint>dash:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR</footprint>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
       <datasheet>https://www.lcsc.com/datasheet/C2830320.pdf</datasheet>
       <fields>
         <field name="Manufacturer">TECH PUBLIC(台舟)</field>
         <field name="MPN">FS8205A</field>
         <field name="LCSC Part">C2830320</field>
-        <field name="Footprint">dash:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
         <field name="Datasheet">https://www.lcsc.com/datasheet/C2830320.pdf</field>
         <field name="Description"/>
       </fields>
@@ -1134,11 +1134,11 @@
     </comp>
     <comp ref="J3">
       <value>USB_C_Receptacle_USB2.0_16P</value>
-      <footprint>Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12</footprint>
+      <footprint>dash:USB_C_Receptacle_HRO_TYPE-C-31-M-12_C165948</footprint>
       <datasheet>https://www.usb.org/sites/default/files/documents/usb_type-c.zip</datasheet>
       <description>USB 2.0-only 16P Type-C Receptacle connector</description>
       <fields>
-        <field name="Footprint">Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12</field>
+        <field name="Footprint">dash:USB_C_Receptacle_HRO_TYPE-C-31-M-12_C165948</field>
         <field name="Datasheet">https://www.usb.org/sites/default/files/documents/usb_type-c.zip</field>
         <field name="Description">USB 2.0-only 16P Type-C Receptacle connector</field>
       </fields>
@@ -3499,7 +3499,7 @@
       <fields>
         <field name="Reference">Q</field>
         <field name="Value">FS8205A_C2830320</field>
-        <field name="Footprint">dash:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
         <field name="Datasheet">https://www.lcsc.com/datasheet/C2830320.pdf</field>
         <field name="Description"/>
         <field name="Manufacturer">TECH PUBLIC(台舟)</field>
