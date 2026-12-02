@@ -66,10 +66,10 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
 <body>
 
 <h1>Guía del esquemático — placa de nodo DASH</h1>
-<div class="sub">Para dibujarlo en <b>KiCad 10</b> · versión 4.10, 2 de diciembre de 2026 · Fuente: Documento Maestro v2.3 (11.2, 12, 15.1), ADR-013 (módulo soldado, ensamblado por el fabricante), ADR-014 (carga compartida) y la auditoría de la v3 (<code>hardware/auditoria_guia_v3.md</code>)</div>
+<div class="sub">Para dibujarlo en <b>KiCad 10</b> · versión 4.11, 2 de diciembre de 2026 · Fuente: Documento Maestro v2.3 (11.2, 12, 15.1), ADR-013 (módulo soldado, ensamblado por el fabricante), ADR-014 (carga compartida) y la auditoría de la v3 (<code>hardware/auditoria_guia_v3.md</code>)</div>
 
 <div class="caja">
-  <h3>Qué cambió en la versión 4 (4.1 a 4.10)</h3>
+  <h3>Qué cambió en la versión 4 (4.1 a 4.11)</h3>
   <ul style="margin:0">
     <li><b>TPS63021 completo según su hoja de datos</b>: PS/SYNC, VINA y PG; salida de 3 × 22 µF y entrada de 2 × 10 µF + 47 µF (la v3 sugería 10 µF).</li>
     <li><b>Carga compartida</b> (ADR-014): con USB, el sistema se alimenta del USB y la carga termina bien. Se programa sin celda.</li>
@@ -87,6 +87,7 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
     <li><b>v4.8:</b> hoja 3 (<code>3_esp32</code>) dibujada y revisada contra la hoja de cada pieza (auditoría, sección 11). <b>SW1/SW2 (y SW4/SW5) cambian de <code>Switch:SW_Push</code> a <code>Switch:SW_MEC_5G</code></b>: el TS-1187A une por dentro A con B y C con D, que en la huella son los pads 1–2 y 3–4; con <code>SW_Push</code> (pines 1 y 2) el botón quedaba en corto y <code>EN</code> pegado a GND. C11 pasa de 10 a <b>22 µF</b> (figura 9 de Espressif). Los pull-ups de <code>EN</code> e <code>IO0</code> van a <code>3V3_MOD</code>, no a <code>+3V3</code> <span class="e p">PROPUESTA</span>.</li>
     <li><b>v4.9:</b> hojas 4 (<code>4_sensor</code>) y 5 (<code>5_ui_test</code>) dibujadas y revisadas (auditoría, sección 12): el esquemático queda completo, con ERC en 0 errores. J7 (pads I_MEAS de la hoja 1) se marca DNP, como ya pedía A8. Se definen los 15 test points, y BZ1 queda sin huella hasta elegir la pieza.</li>
     <li><b>v4.10:</b> huellas comparadas contra la hoja de cada pieza (auditoría, sección 13; paso 1–2 de P1). J3 pasa a una copia corregida de la USB-C (<code>dash:USB_C_Receptacle_HRO_TYPE-C-31-M-12_C165948</code>: pads de señal, ranuras y postes según HRO). Q2 pasa a <code>Package_TO_SOT_SMD:SOT-23-6</code>. C5 pasa a <code>CP_EIA-7343-40_Kemet-Y</code> (mismos pads; el 6TPB470M mide 3.8 mm de alto). En <code>dash.pretty</code>: pads de L1 a la separación de la hoja (1.4 mm), pasta y vías térmicas del TPS63021 según TI, y courtyard rehecho en todas las importadas.</li>
+    <li><b>v4.11:</b> al crear la PCB (auditoría, sección 14), U4 y U6 pasan a copias de sus huellas de KiCad con las vías térmicas de 0.3 mm en lugar de 0.2, el taladro estándar de JLCPCB: <code>dash:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias0.3</code> y <code>dash:ESP32-WROOM-32UE_Via0.3</code>.</li>
   </ul>
 </div>
 
@@ -462,7 +463,7 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
   <tr><td>R7 · R8</td><td>CC1 y CC2 a GND</td><td>Device:<wbr>R</td><td>R_<wbr>0603</td><td>5.1k</td><td>C23186 · Basic</td></tr>
   <tr><td>U3</td><td>Protección ESD</td><td>Power_<wbr>Protection:<wbr>USBLC6-2SC6</td><td>(la trae) SOT-23-6</td><td>USBLC6-2SC6</td><td>C7519</td></tr>
   <tr><td>C23</td><td>Pin 5 del USBLC6 (en <code>+3V3</code>)</td><td>Device:<wbr>C</td><td>C_<wbr>0603</td><td>100nF</td><td>C14663</td></tr>
-  <tr><td>U4</td><td>Cargador</td><td>Battery_<wbr>Management:<wbr>TP4056-42-ESOP8</td><td>(la trae) Package_<wbr>SO:<wbr>SOIC-8-1EP_<wbr>3.9x4.9mm_<wbr>P1.27mm_<wbr>EP2.41x3.3mm_<wbr>ThermalVias</td><td>TP4056</td><td>C16581</td></tr>
+  <tr><td>U4</td><td>Cargador</td><td>Battery_<wbr>Management:<wbr>TP4056-42-ESOP8</td><td>dash:<wbr>SOIC-8-1EP_<wbr>3.9x4.9mm_<wbr>P1.27mm_<wbr>EP2.41x3.3mm_<wbr>ThermalVias0.3 (v4.11: copia de la de KiCad con las vías de 0.2 a 0.3 mm)</td><td>TP4056</td><td>C16581</td></tr>
   <tr><td>C7 · C8</td><td>V_CC y BAT del TP4056</td><td>Device:<wbr>C</td><td>C_<wbr>0805</td><td>10uF</td><td>C15850 · Basic</td></tr>
   <tr><td>R30</td><td>En serie con C7 (contra el sobretiro)</td><td>Device:<wbr>R</td><td>R_<wbr>0603</td><td>1.5</td><td>busca "1.5Ω 0603" en Basic (código en H2)</td></tr>
   <tr><td>R9</td><td>PROG (≈ 400 mA)</td><td>Device:<wbr>R</td><td>R_<wbr>0603</td><td>3k</td><td>busca "3kΩ 0603" en Basic (código en H2)</td></tr>
@@ -493,7 +494,7 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
 </ol>
 <table class="piezas">
   <tr><th>Ref</th><th>Qué es</th><th>Símbolo</th><th>Huella</th><th>Valor</th><th>LCSC</th></tr>
-  <tr><td>U6</td><td>Módulo ESP32</td><td>RF_<wbr>Module:<wbr>ESP32-WROOM-32UE</td><td>(la trae) RF_<wbr>Module:<wbr>ESP32-WROOM-32UE</td><td>ESP32-WROOM-32UE-N4</td><td>C701344 (4 MB de flash)</td></tr>
+  <tr><td>U6</td><td>Módulo ESP32</td><td>RF_<wbr>Module:<wbr>ESP32-WROOM-32UE</td><td>dash:<wbr>ESP32-WROOM-32UE_<wbr>Via0.3 (v4.11: copia de la de KiCad con las vías de 0.2 a 0.3 mm)</td><td>ESP32-WROOM-32UE-N4</td><td>C701344 (4 MB de flash)</td></tr>
   <tr><td>C11 · C12 · C13</td><td>Desacoplo del VDD</td><td>Device:<wbr>C</td><td>C_<wbr>0805 · C_<wbr>0603 · C_<wbr>0603</td><td>22uF · 100nF · 1uF</td><td>22 µF 0805: código en H2 · C14663 · C15849</td></tr>
   <tr><td>R14</td><td>Puente 0 Ω +3V3 → 3V3_MOD (<b>DNP</b>)</td><td>Device:<wbr>R</td><td>R_<wbr>1206</td><td>0</td><td>C17888 (se suelda a mano)</td></tr>
   <tr><td>R15 · C14</td><td>RC de EN</td><td>Device:<wbr>R · Device:<wbr>C</td><td>R_<wbr>0603 · C_<wbr>0603</td><td>10k · 1uF</td><td>C25804 · C15849</td></tr>

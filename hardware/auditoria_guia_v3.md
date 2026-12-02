@@ -297,3 +297,74 @@ Las 7 huellas importadas traían como courtyard el contorno del cuerpo, más chi
 - Las patas del USB-C son de inserción: confirmar con JLCPCB que las suelda en el ensamblado (H2).
 - BZ1 sigue sin huella hasta que se elija la pieza.
 - Las vías térmicas en la almohadilla del TPS63021 van sin tapar: JLCPCB puede ofrecer vías rellenas (via-in-pad); se decide al cotizar (H2). Con 0.3 mm la pérdida de soldadura es menor, y TI dibuja las suyas igual, dentro del stencil.
+
+## 14. PCB creada desde el esquemático: 4 capas, contorno y reglas (2-dic-2026, guía v4.11; P1 sección B)
+
+**Decidido por el usuario (2-dic-2026):** 4 capas y un contorno inicial de ~50 × 70 mm, ajustable después de colocar. Razón de las 4 capas: TI pide un plano de tierra sólido bajo el lazo del TPS63021, y con un plano completo el ruteo es más directo. La fabricación tarda algo más, pero la placa no se manda antes de E1 y del Exp. 2.
+
+Lo hizo Claude con KiCad cerrado. `hardware/scripts_kicad/crear_pcb.py` (Python de KiCad 10.0.3) lee `export/dash_nodo_netlist.xml` y hace lo mismo que "Update PCB from Schematic": carga cada huella; le pone referencia, valor, enlace al símbolo (`/hoja/símbolo`), hoja, DNP, exclusión de la BOM y campos; y asigna los nets a los pads. Respaldos: `dash_nodo-antes-P1B-2026-12-02.kicad_pcb.bak` (la PCB vacía) y `….kicad_pro.bak`. Los scripts de la sección 13 están en la misma carpeta.
+
+| Qué | Valor | Razón |
+|---|---|---|
+| Capas | F.Cu señales · In1.Cu `GND` (plano) · In2.Cu `PWR` (mixta) · B.Cu señales; 1.6 mm | Plano de GND pegado a la capa de arriba. El stackup exacto de JLCPCB (JLC04161H-7628) solo importa con impedancia controlada, y aquí no hay: el U.FL viene en el módulo y el USB es full-speed |
+| Contorno | 50 × 70 mm, esquinas de R 2 mm, en (100, 50)–(150, 120); origen de fabricación en la esquina inferior izquierda | Decisión del usuario |
+| H1–H4 | M3 a 4 mm de cada orilla, fijos; referencia oculta (chocaba con la orilla) | Guía, sección 5 |
+| Plano GND | Zona en In1.Cu sobre toda la placa, separación 0.3 mm, conexión sólida | El de In2.Cu se decide al rutear |
+| Reglas mínimas | Pista y separación ≥ 0.127 mm; vía ≥ 0.5 mm con taladro ≥ 0.3 y anillo ≥ 0.1; agujero a agujero ≥ 0.25; cobre a la orilla ≥ 0.3; texto ≥ 1.0 × 0.15 mm | Proceso estándar de JLCPCB para 4 capas, con margen. **Reconfirmar en su página de capacidades al cotizar (H2)** |
+| Clase Default | Pista 0.2, separación 0.15, vía 0.6/0.3 | — |
+| Clase Power | Pista 0.5, separación 0.2, vía 0.6/0.3. Redes: `+3V3`, `3V3_MOD`, `GND`, `VBAT`, `BAT-`, `BATP`, `VBUS`, `VPATH`, `VSYS`, `VBB`, los dos nodos de L1, `Net-(Q1-S)` y el drenaje común de Q2 | Corriente pico del buck-boost (~1–2 A en L1); 0.5 mm en cobre exterior de 1 oz la lleva con poco calentamiento. **Estimado:** se revisa con la calculadora de KiCad al rutear |
+
+**Hallazgo al correr el DRC:** U6 (`RF_Module:ESP32-WROOM-32UE`, 12 vías) y U4 (`SOIC-8-1EP…ThermalVias`, 6 vías) traen vías térmicas de **0.2 mm**, abajo del taladro estándar. **Corregido:** copias en `dash.pretty` (`ESP32-WROOM-32UE_Via0.3` y `…ThermalVias0.3`) con taladro de 0.3. Anillo de 0.15 y 0.1 mm; pared entre agujeros de 0.69 y 0.9 mm (`scripts_kicad/vias03.py`). Cambiado en el esquemático (respaldos `esp32-antes-P1B-…` y `usb_charging-antes-P1B-…`); ERC sin cambios (0 errores, 19 advertencias).
+
+**Otros dos detalles del script, corregidos antes de guardar:**
+- KiCad guarda la `/` de `Net-(Q2-D1/D2-Pad2)` como `{slash}`, y sin escaparla salía un `net_conflict`.
+- Los campos Datasheet, Description, Manufacturer y Sim.* se copian a las huellas, como hace KiCad.
+
+**DRC final** (`kicad-cli pcb drc --schematic-parity --refill-zones`):
+
+| Resultado | Cantidad | Esperado |
+|---|---|---|
+| Errores de reglas | 0 | Sí |
+| Advertencia: cobre aislado en el plano GND | 1 | Sí: todavía no hay pads de GND dentro de la placa |
+| Conexiones sin rutear | 223 | Sí |
+| Paridad con el esquemático | 1 (BZ1 sin huella) | Sí |
+
+Las 106 huellas están fuera de la placa, a la derecha, agrupadas por hoja. La colocación es la sección C.
+
+### Lo que esto no resuelve
+- El stackup no quedó guardado en el archivo: KiCad crea el de 1.6 mm por defecto al abrir Board Setup → Physical Stackup. Si JLCPCB lo pide, se pone el JLC04161H-7628 ahí.
+- **Comprobado por el usuario (2-dic-2026):** "Update PCB from Schematic" (F8) no trae cambios. Solo da 1 error, BZ1 sin huella (esperado), y 8 advertencias "No net found for … pad MP" en J1, J2, J4 y J5. Los MP son las 2 pestañas de anclaje de cada JST SMD; el símbolo `Conn_01x0N` no tiene ese pin y quedan sin red, que es lo correcto (solo sujetan el conector). Se dejan así: cambiar a `Conn_01x0N_MountingPin` solo quitaría la advertencia.
+
+## 15. Colocación (2-dic-2026; P1 sección C, paso 5)
+
+Lo hizo Claude con KiCad cerrado. El método:
+1. `scripts_kicad/planificador.py` calcula el courtyard de cada pieza con su rotación, detecta choques y piezas fuera de la orilla, y dibuja la placa con el ratsnest (árbol mínimo por red, sin GND).
+2. Se iteró la colocación hasta 0 choques (`scripts_kicad/colocacion_v3.py`).
+3. `scripts_kicad/aplicar_colocacion.py` la escribe en la PCB. Respaldo: `dash_nodo-antes-P1C-2026-12-02.kicad_pcb.bak`.
+4. Comprobación: el pad 1 de J1, J4, U3 y L1 quedó en KiCad exactamente donde lo calcula el planificador, así que la convención de rotación coincide.
+
+**El contorno pasa de 50 × 70 a 50 × 80 mm.** En 50 × 70 la primera colocación dio más de 50 choques. Lo que más ocupa: 4 JST con pestañas (~96 mm² cada uno; J4, 178), 4 botones de 7.6 × 5.8, el DIP, el buzzer de ≥ 12 mm, 15 test points, J6 y los 4 M3 (~48 mm² cada uno). En 50 × 80 la v2 dio 9 choques y la v3, 0. 80 mm se parece al largo de un portapilas de 18650 (~77 mm), así que placa y celda pueden ir lado a lado en el gabinete (**preferencia**, el gabinete todavía no existe). El usuario había elegido "~50 × 70, ajustable": **lo confirma en la revisión.**
+
+| Zona | Qué va | Por qué |
+|---|---|---|
+| Arriba, centro | U6 (ESP32), con el U.FL hacia la orilla de arriba | Solo los M3 de las esquinas cerca del extremo del U.FL, para que el cable salga libre |
+| Franja izquierda junto a U6 | R14 (puente a mano), C11, C12, C13 en el pin 2; R15/C14 (EN); divisores de VBAT y TEMP; TH1; R26; TP14; C5 (470 µF) a ~9 mm del pin 2 | Los pines 2–12 del módulo están de ese lado. R14 queda en una zona despejada para el cautín |
+| Orilla izquierda | D4 (LED de estado); J1 (BAT), J2 (SW_ON), J5 (NTC) con la entrada del cable hacia afuera; reserva de 13 × 13 mm para BZ1 | LED visible por una ventanita; los cables salen por un solo lado; el orificio acústico va en la pared izquierda |
+| Centro | Protección (Q1, F1, Q2, U1, D1) junto a J1; R4 y J7 (puente a mano y amperímetro); TPS63021 con C19/C2/C3 arriba (VBB), L1 a la derecha y C20–C22 abajo (+3V3); fila de energía TP1–TP9 | Orden del camino de energía de la guía: celda → protección → VPATH → interruptor → R4 → buck-boost |
+| Abajo a la izquierda | Carga (U4, Q7, D6, R9, R23, R24, R28, C7, R30, C8), driver del buzzer (Q6, D5); D2/D3 (carga) en la orilla de abajo | Junto a J5 (TEMP) y J2 (VPATH); los LED de carga se ven junto al USB |
+| Abajo, centro | J3 (USB-C; la línea `PCB EDGE` de la huella cae en la orilla), U3 (ESD) pegado a sus pads de datos, R7/R8 (CC), C23 | Guía: USB-C en una orilla (DECIDIDO) |
+| Derecha | J4 (sensor) con la entrada hacia la orilla derecha; R17/R18 (33 Ω), R20–R22; TP10–TP13 y TP15; Q5/C15/R19 junto al pin 1 de J4 | Pines de I2C, INT y XSHUT del lado derecho del módulo |
+| Derecha, abajo | U5 (CH340C), Q3/Q4/R12/R13 (auto-reset), R27, C9, C10; J6 en la orilla; SW1, SW2, SW3 y SW4/SW5 (DNP) juntos | TXD0/RXD0 del lado derecho del módulo; los controles agrupados en una sola zona |
+
+**Desviación de la lista de P1:** el CH340C no quedó "junto al USB-C", sino a ~25 mm, junto al módulo. Así el UART queda corto y el USB full-speed (12 Mb/s) no lo resiente con ese largo de pista. El USBLC6 sí quedó pegado al conector, que es lo que importa para el ESD.
+
+**DRC** (`--schematic-parity --refill-zones`): 0 errores de reglas; 216 conexiones sin rutear; paridad, solo BZ1. Quedan 135 advertencias de serigrafía: 70 textos encimados, 62 sobre cobre y 3 en la orilla (U6, D4, C5). Son textos de referencia y se arreglan en la pasada de serigrafía.
+
+Para revisar sin KiCad: `export/dash_nodo_pcb_colocacion_plano.png` (cajas de courtyard y ratsnest) y `export/dash_nodo_pcb_colocacion_3d.png` (render; faltan los modelos 3D del módulo, los JST y el USB-C porque no están instalados).
+
+### Lo que falta para cerrar P1
+- **Revisión del usuario:** el contorno de 50 × 80; qué orilla da hacia afuera (LED D4, J4 hacia la cuña, controles); si los LED de carga se quieren junto al USB.
+- **Pasada de serigrafía:** referencias legibles y sin encimarse (o solo en F.Fab las de pasivos chicos, **decisión del usuario**), y los textos de la guía (sección 5): versión, "DO NOT CHARGE IN THE FIELD", tabla de roles, nombre de cada conector y su pin 1.
+- BZ1: elegir la pieza, importar su huella y colocarla en la reserva. **La R1 (`revision_codex_resultados.md` §4, terminada mientras se colocaba) propone un piezo Murata PKM22 de Ø 22 mm, de pines pasantes y 12.5 mm de alto, que no cabe en la reserva de 13 × 13. La alternativa que cita, magnética de 12 mm (C409843, 50 mA a 3 V), sí cabe.** Si se elige el de 22 mm, hay que reacomodar la zona de abajo a la izquierda, o crecer la placa. Decisión del usuario, junto con el resto de la R1.
+- La R1 marca como **crítica** la protección de polaridad de Q1 con el cargador activo (§2). Si cambia el circuito de entrada, puede cambiar la zona de J1 y la protección.
+- El ruteo espera a E1, H2 y el Exp. 2.

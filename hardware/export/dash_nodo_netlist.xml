@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>\\wsl.localhost\FedoraLinux-43\home\aagus\dev\dash\hardware\dash_nodo\dash_nodo.kicad_sch</source>
-    <date>2026-12-02T00:16:11</date>
+    <date>2026-12-02T00:28:19</date>
     <tool>Eeschema 10.0.3</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1568,11 +1568,11 @@
     </comp>
     <comp ref="U4">
       <value>TP4056-42-ESOP8</value>
-      <footprint>Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias</footprint>
+      <footprint>dash:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias0.3</footprint>
       <datasheet>https://www.lcsc.com/datasheet/lcsc_datasheet_2410121619_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-ESOP8_C16581.pdf</datasheet>
       <description>1A Standalone Linear Li-ion/LiPo single-cell battery charger, 4.2V ±1% charge voltage, VCC = 4.0..8.0V, SOIC-8 (SOP-8)</description>
       <fields>
-        <field name="Footprint">Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias</field>
+        <field name="Footprint">dash:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias0.3</field>
         <field name="Datasheet">https://www.lcsc.com/datasheet/lcsc_datasheet_2410121619_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-ESOP8_C16581.pdf</field>
         <field name="Description">1A Standalone Linear Li-ion/LiPo single-cell battery charger, 4.2V ±1% charge voltage, VCC = 4.0..8.0V, SOIC-8 (SOP-8)</field>
       </fields>
@@ -1900,11 +1900,11 @@
     </comp>
     <comp ref="U6">
       <value>ESP32-WROOM-32UE-N4</value>
-      <footprint>RF_Module:ESP32-WROOM-32UE</footprint>
+      <footprint>dash:ESP32-WROOM-32UE_Via0.3</footprint>
       <datasheet>https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf</datasheet>
       <description>RF Module, ESP32-D0WD-V3 SoC, without PSRAM, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 2.7-3.6V, external antenna, SMD</description>
       <fields>
-        <field name="Footprint">RF_Module:ESP32-WROOM-32UE</field>
+        <field name="Footprint">dash:ESP32-WROOM-32UE_Via0.3</field>
         <field name="Datasheet">https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf</field>
         <field name="Description">RF Module, ESP32-D0WD-V3 SoC, without PSRAM, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 2.7-3.6V, external antenna, SMD</field>
       </fields>

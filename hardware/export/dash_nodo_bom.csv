@@ -84,6 +84,6 @@
 "U1","DW01A","Package_TO_SOT_SMD:SOT-23-6","1",""
 "U2","TPS63021DSJR","dash:VSON-14_L4.0-W3.0-P0.50-BL-EP_TI_DSJ","1",""
 "U3","USBLC6-2SC6","Package_TO_SOT_SMD:SOT-23-6","1",""
-"U4","TP4056-42-ESOP8","Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias","1",""
+"U4","TP4056-42-ESOP8","dash:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias0.3","1",""
 "U5","CH340C","Package_SO:SOIC-16_3.9x9.9mm_P1.27mm","1",""
-"U6","ESP32-WROOM-32UE-N4","RF_Module:ESP32-WROOM-32UE","1",""
+"U6","ESP32-WROOM-32UE-N4","dash:ESP32-WROOM-32UE_Via0.3","1",""
