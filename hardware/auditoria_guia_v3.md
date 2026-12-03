@@ -507,3 +507,111 @@ Para un bulk esa distancia no importa: actúa en decenas de µs, no en los MHz d
 **Al soldarlos:** el + al pad cuadrado (pad 1); en la serigrafía de abajo va el "+" y la mitad sombreada marca el −. En la pasada de serigrafía (paso 6) agregar arriba "C24 +" y "C25 +" junto al pad 1.
 
 **E1 pasa a la primera placa** (sección 18): carga S3, punta en TP7 (`3V3_MOD`) con la tierra corta, celda llena y celda a ~3.0 V. Criterio propuesto: Vmin ≥ 3.1 V. Si no cumple: soldar C24; si sigue, C25; después, potencia de TX en el firmware. La predicción se escribe en `docs/ESTADO.md` antes de medir.
+
+## 20. Existencias para 5 placas (2-dic-2026; H2, primera parte)
+
+Codex revisó las existencias (91 referencias de la BOM v4.14; 76 pobladas con 38 códigos). Claude lo verificó el mismo día con la consulta de datos de las páginas de JLCPCB (`cart.jlcpcb.com/shoppingCart/smtGood/getComponentDetail?componentCode=…`; la página pública no muestra el stock sin JavaScript), código por código y con la cantidad × 5:
+- **37 de 38 códigos con stock suficiente**; el más justo es L1 (C5120877): 894 contra 5.
+- **U2 TPS63021DSJR (C202140): 0.** Se cambia a **TPS63021DSJT (C2070616): 248**. Según JLCPCB, los dos son VSON-14-EP (3 × 4); la diferencia es el carrete (DSJR, 3000; DSJT, 250). Misma huella y pinout: no cambia nada en KiCad.
+- Las "discrepancias" que había marcado la R1 en 22 µF (C45783: 4 546 720) y en 10 kΩ (C25804: 37 290 812) no eran reales.
+- Se comprobó R30 (C22769): JLCPCB la describe como 1.5 Ω (en el código de UNI-ROYAL, "150K" = 150 × 0.01).
+
+El stock no se reserva hasta pagar: se vuelve a revisar al cotizar.
+
+## 21. Decisiones antes de rutear (2-dic-2026, guía v4.15; P1)
+
+El usuario decidió cuatro puntos abiertos:
+
+| Punto | Antes | Decisión | Qué cambió en KiCad |
+|---|---|---|---|
+| Tres PROPUESTAS de la v4.5/v4.8 | PROPUESTA | **DECIDIDO**: pin 5 del USBLC6 a +3V3 con C23; R30 de 1.5 Ω en serie con C7; pull-ups de EN e IO0 a 3V3_MOD | Nada: ya estaban así en el esquemático |
+| R19, fuente de Q5, R29 | +3V3 | **3V3_MOD** (hallazgo de la R1) | Con R14 abierta para medir corriente, el módulo seguía alimentado desde +3V3 a través de los diodos de protección de GPIO27/GPIO35. `dominio_modulo.py` cambia el símbolo +3V3 por la etiqueta global 3V3_MOD en `sensor.kicad_sch` (104.14, 63.5) y `energy.kicad_sch` (167.64, 52.07) |
+| Huella de F1 | `Fuse_1206_3216Metric` (patrón IPC) | **Patrón de RUILON** | Huella nueva `dash:Fuse_1206_RUILON_SMD1206P_C20802`: pads de 1.0 × 1.9 mm con 2.0 mm de hueco (centros a ±1.5 mm), comprobados contra el dibujo "Recommended Pad Layout" de la p. 6 de `SMD1206P150TF_RUILON_C20802.pdf` (A6, 2026-03-09); courtyard ±2.25 × ±1.2 mm |
+| Ruteo | — | **Las rutas críticas a mano + autorruteo** | Sección 22 |
+
+Las huellas y las redes nuevas se pasan del esquemático a la PCB con `scripts_kicad/sincronizar_pcb.py <pcb> <net.xml> "dash=<ruta de dash.pretty>"`. El script cambia las huellas que difieren (conserva posición, cara y rotación), reasigna las redes de cada pad y copia la hoja de datos y la descripción. Con eso, la paridad esquemático–PCB queda en 0.
+
+## 22. Ruteo (2-dic-2026, guía v4.15; P1 sección D)
+
+**Método.** Las rutas de potencia y de conmutación se trazaron a mano con un script (`scripts_kicad/preruteo_energia.py`, 65 segmentos fijados). El resto lo ruteó Freerouting, que respeta lo fijado. La primera corrida sin prerruteo dejó caminos largos y serpenteantes en la batería: VSYS medía 81 mm y BATP 60 mm, los dos a 0.5 mm, con varias vías. Por eso se prerruteó la ruta de la batería completa.
+
+**Lo que se trazó a mano** (F.Cu salvo que se indique):
+- Planos: In1 = GND y In2 = +3V3, ambos en toda la placa y con tipo de capa `power`. La zona de +3V3 se llama `PWR_3V3`.
+- TPS63021 (U2):
+  - VBB de C3/C2 a los pines 10–13 con pistas de 1.0 y 0.8 mm. El tramo diagonal rodea el pad de L1, porque la primera versión pasaba a 0.066 mm de él.
+  - Los dos nodos de L1 van de los pines 8/9 y 6/7 a los pads de L1 con 0.8 mm y tramos muy cortos.
+  - VOUT: los pines 3–5 llegan a un bus de 0.8 mm en y = 86.9 y bajan a C20/C21. C22 va por vía al plano de +3V3.
+  - El pin 2 (GND) va al pad expuesto. Cada pad de GND de C2, C3, C19, C20, C21 y C22 tiene un par de vías a GND. Las de C4 se movieron a la izquierda para no tocar el bus de +3V3.
+- Batería:
+  - VBAT → Q1 → F1 → BATP, que baja por B.Cu con 1.0 mm hasta Q7.
+  - VPATH y VSYS con 1.0 mm; VSYS pasa por B.Cu hasta R4. R4 → VBB con 1.0 mm.
+  - BAT- con 0.8 mm. Q2.3 tiene dos vías a GND.
+
+**Autorruteo.** Freerouting 2.6.0 con Java 25 (Temurin; la 2.6 exige class file 69), sin interfaz y con la telemetría apagada:
+```
+FREEROUTING__USAGE_AND_DIAGNOSTIC_DATA__DISABLE_ANALYTICS=true \
+java -jar freerouting.jar -de dash.dsn -do dash.ses --router.autorouter.max_passes=100 \
+     --gui.enabled=false --api_server.enabled=false --usage_and_diagnostic_data.disable_analytics=true
+```
+- El DSN se exporta y el SES se importa con `pcbnew` (`scripts_kicad/freerouting/`); ahí quedan también `dash.dsn` y `dash.ses` de esta corrida.
+- Freerouting terminó en 4 pasadas con 0 conexiones sin rutear y 0 violaciones, y luego optimizó. El log no mostró ningún envío de analítica.
+- Clases de red: Default 0.2/0.15 mm; Power 0.5/0.2 mm; vías de 0.6/0.3 mm.
+
+**Resultado** (archivo del proyecto, con los planos llenos):
+
+| Comprobación | Valor |
+|---|---|
+| DRC (`--refill-zones --schematic-parity`) | **0 errores eléctricos, 0 sin conectar, 0 diferencias con el esquemático**; quedan las 135 advertencias de serigrafía que ya había (62 sobre cobre, 70 traslapes, 3 en el borde) para la pasada de serigrafía |
+| Planos | In1 GND: 1 sola isla de 3727 mm²; In2 +3V3: 1 sola isla de 3639 mm² (de 4000). Las vías no los parten |
+| Cobre | F.Cu: 401 segmentos, 865 mm. B.Cu: 162 segmentos, 742 mm. 141 vías |
+| Anchos | 0.2 mm (349 segmentos), 0.25 (10), 0.38 (2), 0.5 (147), 0.6 (16), 0.8 (23), 1.0 (16) |
+| Par USB (CH340C, full speed) | USB_DP 42.0 mm, USB_DN 47.4 mm a 0.2 mm. A 12 Mb/s la diferencia de 5.4 mm (~30 ps) no importa, porque el flanco dura nanosegundos |
+| Potencia | 3V3_MOD 95.9 mm a 0.5 mm, contando las ramas a Q5, R19, R29, C5 y C24. VBUS 83.7 mm a 0.5 mm. VSYS 80.6 mm y BATP 61.1 mm: el tramo de corriente va a 1.0 mm; el resto son ramas de 0.5 mm a puntos de prueba y conectores |
+
+El módulo es el WROOM-32**UE** (antena externa por U.FL), así que no necesita zona libre de cobre bajo la antena.
+
+**Limitaciones.** El DRC comprueba distancias y conectividad, no calidad eléctrica. Lo siguiente sigue **sin medir**: la caída en VSYS/BATP con la corriente de pico, la temperatura de F1 y el ripple de U2 con esta disposición. Eso se mide en E1 sobre la primera placa (ver la sección 18).
+
+**Copias de respaldo:** `dash_nodo-antes-ruteo-2026-12-02.kicad_pcb.bak` (colocada, sin rutear) y los `.bak` anteriores de cada paso.
+
+## 23. Serigrafía (2-dic-2026, guía v4.16; P1)
+
+**Reglas** (JLCPCB, página de capacidades, consultada el 2-dic-2026): texto ≥ 1.0 mm de alto y trazo ≥ 0.15 mm (se usó 1.0/0.15 mm; el título va a 1.5 y la advertencia a 1.2); serigrafía a ≥ 0.15 mm de los pads. Además, criterios propios (preferencias, no reglas del fabricante):
+- 0.5 mm entre textos, para que se lean como palabras separadas; con 0.15 se pegaban ("C11C12").
+- 0.4 mm a la orilla.
+- Nada dentro del courtyard de una pieza, porque al ensamblar queda tapado.
+- Las vías están cubiertas por máscara en las dos caras, así que pasar sobre ellas solo penaliza.
+
+**Método.** Script en tres pasos (`scripts_kicad/serigrafia/`; la configuración está en `etiquetas.json`):
+1. `volcar_geometria.py` (Python de KiCad) vuelca pads, trazos, courtyards rellenos y vías, y mide la tinta real de cada texto. La caja de renglón de KiCad mide 1.7 mm de alto para un texto de 1.0.
+2. `colocar.py` (numpy) rasteriza a 0.05 mm y pone cada texto en la posición libre de menor costo. El costo suma la distancia a sus pads, quedar más cerca de otra pieza que de la suya, el giro y las vías. Se empieza por el texto más restringido.
+3. `aplicar.py` (Python de KiCad) escribe el resultado. Se puede volver a correr porque primero borra lo que agregó.
+
+**Qué quedó:**
+- **Referencias** de 1.0 mm junto a cada pieza. Cinco pasivos no caben sin quedar bajo otra pieza (R5, R6, R15, R22, C6): su referencia sale solo en el plano de ensamble.
+- **Etiquetas de función** en lugar de la referencia (la referencia queda en el plano de ensamble):
+  - Conectores: BAT, SW_ON, NTC, SENSOR, PROG, I_MEAS y USB, cada una dentro de la altura de su conector. El pin 1 lo marcan las huellas de KiCad.
+  - Botones: RST, BOOT, A y B, girados a la altura de cada botón; ROLE bajo el DIP.
+  - Puntos de prueba: el nombre corto de su red (3V3, VBUS, BATP, VPATH, VSYS, VBB, 3V3M, GND, SDA, SCL, INT, XSHUT, TEMP), girado bajo cada pad en la fila y a la altura del pad en la columna.
+- **TP7–TP12 sin etiqueta junto al pad.** Están encerrados entre U5, Q3/Q4, el módulo y J4, y moverlos obligaría a rerutear. Por eso la cara B lleva una leyenda con el orden completo:
+  - fila, de izquierda a derecha vista desde arriba: 3V3 VBUS BATP VPATH VSYS VBB **3V3M** GND GND;
+  - columna, de arriba abajo: SDA SCL INT XSHUT GND.
+  
+  **TP7 (3V3M) es el séptimo de la fila, después de VBB: es el punto de E1.**
+- **"+" en la cara F** junto al pad 1 de C24 y C25. Se sueldan desde arriba con el cuerpo abajo. El "+" queda al menos 1.2 mm más cerca del pad 1 que del 2, porque en la primera corrida el de C25 quedaba a medio camino. BZ1 ya traía su "+".
+- **SW3:** se quitaron los textos "ON", "1" y "2" de la huella (en la placa y en `dash.pretty`). Chocaban con sus propios pads, y el cuerpo del DIP ya los trae impresos. Se comprobó contra la hoja de SHOU HAN (C6331180, p. 1): ON hacia arriba, interruptor 1 a la izquierda (pads 1–4) y 2 a la derecha (pads 2–3).
+- **Cara B, textos de tablero:**
+  - "DASH Node v0.1 · 2026-12", "DO NOT CHARGE IN THE FIELD" y la URL del repositorio;
+  - la leyenda de puntos de prueba;
+  - la tabla de roles, por posición de cada interruptor: START 0 yd = ON ON; SPLIT 10 yd = ON OFF; SPLIT 20 yd = OFF ON; FINISH+HUB 40 yd = OFF OFF (SW3-1, SW3-2).
+
+  Es la convención de la guía (cerrado = 0; 00 inicio … 11 meta + hub), leyendo los dos dígitos en el orden de los interruptores 1 y 2.
+- **Regla para el firmware de producto** (la fija la serigrafía): `rol = 2·ROLE0 + ROLE1` (ROLE0 = interruptor 1, GPIO32; ROLE1 = interruptor 2, GPIO33; abierto = 1 por el pull-up). 0 = START, 1 = SPLIT 10, 2 = SPLIT 20, 3 = FINISH + HUB.
+
+**Resultado:** DRC con los planos llenos en **0 avisos** (antes había 135 de serigrafía), 0 sin conectar y paridad 0. Nuevo en `hardware/export/`:
+- `dash_nodo_ensamble.pdf`: capas Fab con todas las referencias, pads en contorno y DNP tachados; la cara B, espejada;
+- `dash_nodo_pcb_ruteo.png`, que ahora incluye la serigrafía.
+
+Respaldo: `dash_nodo-antes-serigrafia-2026-12-02.kicad_pcb.bak`.
+
+**Recordatorio (no es de serigrafía):** R4 y R14 (0 Ω, 1206) son DNP a propósito (guía §7). Se sueldan a mano después de probar cada bloque, así que hay que tener puentes de 0 Ω 1206 a la mano: 2 por placa.

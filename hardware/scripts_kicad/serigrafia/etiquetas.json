@@ -1,0 +1,307 @@
+{
+ "etiquetas": {
+  "J1": "BAT",
+  "J2": "SW_ON",
+  "J3": "USB",
+  "J4": "SENSOR",
+  "J5": "NTC",
+  "J6": "PROG",
+  "J7": "I_MEAS",
+  "SW1": "RST",
+  "SW2": "BOOT",
+  "SW3": "ROLE",
+  "SW4": "A",
+  "SW5": "B",
+  "TP1": "3V3",
+  "TP2": "VBUS",
+  "TP3": "BATP",
+  "TP4": "VPATH",
+  "TP5": "VSYS",
+  "TP6": "VBB",
+  "TP7": "3V3M",
+  "TP8": "GND",
+  "TP9": "GND",
+  "TP15": "GND",
+  "TP10": "SDA",
+  "TP11": "SCL",
+  "TP12": "INT",
+  "TP13": "XSHUT",
+  "TP14": "TEMP"
+ },
+ "borrar_textos": {
+  "SW3": [
+   "ON",
+   "1",
+   "2"
+  ]
+ },
+ "mas": [
+  {
+   "ref": "C24",
+   "texto": "+",
+   "lado": "F",
+   "pad": "1"
+  },
+  {
+   "ref": "C25",
+   "texto": "+",
+   "lado": "F",
+   "pad": "1"
+  }
+ ],
+ "bloques_B": [
+  {
+   "nombre": "titulo",
+   "lineas": [
+    [
+     "DASH Node v0.1 · 2026-12",
+     1.5
+    ],
+    [
+     "DO NOT CHARGE IN THE FIELD",
+     1.2
+    ],
+    [
+     "github.com/agustinavelino/dash-40yd",
+     1.0
+    ]
+   ]
+  },
+  {
+   "nombre": "roles",
+   "tabla": [
+    [
+     "ROLE",
+     "SW3-1",
+     "SW3-2"
+    ],
+    [
+     "START 0 yd",
+     "ON",
+     "ON"
+    ],
+    [
+     "SPLIT 10 yd",
+     "ON",
+     "OFF"
+    ],
+    [
+     "SPLIT 20 yd",
+     "OFF",
+     "ON"
+    ],
+    [
+     "FINISH+HUB 40 yd",
+     "OFF",
+     "OFF"
+    ]
+   ],
+   "alto": 1.0
+  },
+  {
+   "nombre": "tp",
+   "lineas": [
+    [
+     "TEST POINTS, TOP SIDE",
+     1.0
+    ],
+    [
+     "row, left to right:",
+     1.0
+    ],
+    [
+     "3V3 VBUS BATP VPATH VSYS",
+     1.0
+    ],
+    [
+     "VBB 3V3M GND GND",
+     1.0
+    ],
+    [
+     "column, top to bottom:",
+     1.0
+    ],
+    [
+     "SDA SCL INT XSHUT GND",
+     1.0
+    ]
+   ]
+  }
+ ],
+ "textos": [
+  [
+   "DASH Node v0.1 · 2026-12",
+   1.5
+  ],
+  [
+   "DO NOT CHARGE IN THE FIELD",
+   1.2
+  ],
+  [
+   "github.com/agustinavelino/dash-40yd",
+   1.0
+  ],
+  [
+   "ROLE",
+   1.0
+  ],
+  [
+   "SW3-1",
+   1.0
+  ],
+  [
+   "SW3-2",
+   1.0
+  ],
+  [
+   "START 0 yd",
+   1.0
+  ],
+  [
+   "SPLIT 10 yd",
+   1.0
+  ],
+  [
+   "SPLIT 20 yd",
+   1.0
+  ],
+  [
+   "FINISH+HUB 40 yd",
+   1.0
+  ],
+  [
+   "ON",
+   1.0
+  ],
+  [
+   "OFF",
+   1.0
+  ],
+  [
+   "+",
+   1.0
+  ],
+  [
+   "TEST POINTS, TOP SIDE",
+   1.0
+  ],
+  [
+   "row, left to right:",
+   1.0
+  ],
+  [
+   "3V3 VBUS BATP VPATH VSYS",
+   1.0
+  ],
+  [
+   "VBB 3V3M GND GND",
+   1.0
+  ],
+  [
+   "column, top to bottom:",
+   1.0
+  ],
+  [
+   "SDA SCL INT XSHUT GND",
+   1.0
+  ]
+ ],
+ "alinear": {
+  "TP1": {
+   "eje": "x",
+   "giro": 90
+  },
+  "TP2": {
+   "eje": "x",
+   "giro": 90
+  },
+  "TP3": {
+   "eje": "x",
+   "giro": 90
+  },
+  "TP4": {
+   "eje": "x",
+   "giro": 90
+  },
+  "TP5": {
+   "eje": "x",
+   "giro": 90
+  },
+  "TP6": {
+   "eje": "x",
+   "giro": 90
+  },
+  "TP7": {
+   "eje": "x",
+   "giro": 90
+  },
+  "TP8": {
+   "eje": "x",
+   "giro": 90
+  },
+  "TP9": {
+   "eje": "x",
+   "giro": 90
+  },
+  "TP10": {
+   "eje": "y",
+   "giro": 0
+  },
+  "TP11": {
+   "eje": "y",
+   "giro": 0
+  },
+  "TP12": {
+   "eje": "y",
+   "giro": 0
+  },
+  "TP13": {
+   "eje": "y",
+   "giro": 0
+  },
+  "TP15": {
+   "eje": "y",
+   "giro": 0
+  },
+  "SW1": {
+   "eje": "y",
+   "giro": 90
+  },
+  "SW2": {
+   "eje": "y",
+   "giro": 90
+  },
+  "SW4": {
+   "eje": "y",
+   "giro": 90
+  },
+  "SW5": {
+   "eje": "y",
+   "giro": 0,
+   "tol": 0.5
+  },
+  "SW3": {
+   "eje": "x",
+   "giro": 0
+  },
+  "J7": {
+   "eje": "x",
+   "giro": 0
+  },
+  "J1": {
+   "eje": "y",
+   "giro": 0,
+   "tol": 3.0
+  },
+  "J2": {
+   "eje": "y",
+   "giro": 0,
+   "tol": 3.0
+  },
+  "J5": {
+   "eje": "y",
+   "giro": 0,
+   "tol": 3.0
+  }
+ }
+}
