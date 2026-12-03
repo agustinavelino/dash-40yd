@@ -66,10 +66,10 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
 <body>
 
 <h1>Guía del esquemático — placa de nodo DASH</h1>
-<div class="sub">Para dibujarlo en <b>KiCad 10</b> · versión 4.12, 2 de diciembre de 2026 · Fuente: Documento Maestro v2.3 (11.2, 12, 15.1), ADR-013 (módulo soldado, ensamblado por el fabricante), ADR-014 (carga compartida) y la auditoría de la v3 (<code>hardware/auditoria_guia_v3.md</code>)</div>
+<div class="sub">Para dibujarlo en <b>KiCad 10</b> · versión 4.14, 2 de diciembre de 2026 · Fuente: Documento Maestro v2.3 (11.2, 12, 15.1), ADR-013 (módulo soldado, ensamblado por el fabricante), ADR-014 (carga compartida) y la auditoría de la v3 (<code>hardware/auditoria_guia_v3.md</code>)</div>
 
 <div class="caja">
-  <h3>Qué cambió en la versión 4 (4.1 a 4.12)</h3>
+  <h3>Qué cambió en la versión 4 (4.1 a 4.14)</h3>
   <ul style="margin:0">
     <li><b>TPS63021 completo según su hoja de datos</b>: PS/SYNC, VINA y PG; salida de 3 × 22 µF y entrada de 2 × 10 µF + 47 µF (la v3 sugería 10 µF).</li>
     <li><b>Carga compartida</b> (ADR-014): con USB, el sistema se alimenta del USB y la carga termina bien. Se programa sin celda.</li>
@@ -89,6 +89,8 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
     <li><b>v4.10:</b> huellas comparadas contra la hoja de cada pieza (auditoría, sección 13; paso 1–2 de P1). J3 pasa a una copia corregida de la USB-C (<code>dash:USB_C_Receptacle_HRO_TYPE-C-31-M-12_C165948</code>: pads de señal, ranuras y postes según HRO). Q2 pasa a <code>Package_TO_SOT_SMD:SOT-23-6</code>. C5 pasa a <code>CP_EIA-7343-40_Kemet-Y</code> (mismos pads; el 6TPB470M mide 3.8 mm de alto). En <code>dash.pretty</code>: pads de L1 a la separación de la hoja (1.4 mm), pasta y vías térmicas del TPS63021 según TI, y courtyard rehecho en todas las importadas.</li>
     <li><b>v4.11:</b> al crear la PCB (auditoría, sección 14), U4 y U6 pasan a copias de sus huellas de KiCad con las vías térmicas de 0.3 mm en lugar de 0.2, el taladro estándar de JLCPCB: <code>dash:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias0.3</code> y <code>dash:ESP32-WROOM-32UE_Via0.3</code>.</li>
     <li><b>v4.12:</b> BZ1 elegido: buzzer magnético pasivo de 12 mm <b>Fengming YS-MBZ12085C03R16</b> (C409843; 3 V, bobina de 16 ± 4 Ω, 50 mA máx., 85 dB mín. a 10 cm). Huella propia <code>dash:Buzzer_Magnetic_D12mm_P6.5mm_Fengming_YS-MBZ12085C03R16_C409843</code> (patas Ø 0.6 a 6.5 mm, taladro 1.0). La hoja dice que <b>solo admite soldadura manual</b>. <b>R26 pasa de 1 kΩ a 330 Ω</b> (C23138) para que Q6 sature a 50 mA (auditoría, sección 16). D5 se queda como rueda libre.</li>
+    <li><b>v4.13:</b> decisiones del usuario sobre el buzzer (auditoría, sección 17). <b>R31 nueva: 100 kΩ de la base de Q6 a GND</b> (C25803, Basic, la misma de R1), para que Q6 no conduzca mientras GPIO26 está en alta impedancia (reset y arranque). <b>BZ1 pasa a DNP</b>: JLCPCB no lo monta y se suelda a mano, porque su hoja prohíbe la soldadura de ola. Regla de firmware (PROPUESTA, para el firmware de producto): el buzzer solo con LEDC y el pin en BAJO en reposo.</li>
+    <li><b>v4.14:</b> E1 no se hizo antes de pedir la placa. Con las hojas (auditoría, sección 18), C5 se queda en 470 µF. Se agregan dos lugares de reserva <b>C24</b> (en <code>3V3_MOD</code>, paralelo a C5) y <b>C25</b> (en <code>VBB</code>, paralelo a C19): radiales THT de Ø 8 mm y paso de 3.5 mm, <b>DNP</b> y con el cuerpo por la cara de abajo. Se sueldan solo si la primera placa muestra caídas en el riel (E1 con la primera placa; auditoría, sección 19).</li>
   </ul>
 </div>
 
@@ -328,8 +330,9 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
   <li>Los <b>pull-ups opcionales del sensor</b> (R20–R22).</li>
   <li>Los <b>botones de interfaz</b> SW4/SW5 y sus capacitores (el hub los pobla a mano si los necesita).</li>
   <li>El <b>header de programación</b> J6 y los pads de corriente J7 (son huellas para usar a mano).</li>
+  <li>Los <b>bulk de reserva</b> C24 y C25 (v4.14): THT, por la cara de abajo; solo si la primera placa muestra caídas en el riel.</li>
 </ul>
-<p>El <b>buzzer ya no es DNP</b>: va en las 4 unidades.</p>
+<p>El <b>buzzer</b> va en las 4 unidades, pero <b>como DNP</b> (v4.13): su hoja prohíbe la soldadura de ola, así que se compra aparte y se suelda a mano (2 patas pasantes por placa), igual que R4 y R14.</p>
 <p class="leyenda">KiCad 10 trae <b>variantes de diseño</b> (<span class="menu">Tools → Variants</span>): servirían para una BOM "hub" y otra "nodo". Es opcional; con DNP basta para la v0.1.</p>
 
 <h3>A9. Numerar (anotar)</h3>
@@ -439,6 +442,7 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
   <tr><td>C4</td><td>VINA del TPS63021</td><td>Device:<wbr>C</td><td>C_<wbr>0603</td><td>100nF</td><td>C14663 · Basic</td></tr>
   <tr><td>C20–C22</td><td>Salida del TPS63021 (3 × 22 µF)</td><td>Device:<wbr>C</td><td>C_<wbr>0805</td><td>22uF</td><td>busca "22uF 0805" en Basic (X5R, ≥ 10 V) <span class="e x">PENDIENTE</span></td></tr>
   <tr><td>C5</td><td>Bulk del módulo (en 3V3_MOD)</td><td>Device:<wbr>C_<wbr>Polarized</td><td>Capacitor_<wbr>Tantalum_<wbr>SMD:<wbr>CP_<wbr>EIA-7343-40_<wbr>Kemet-Y (v4.10: el 6TPB470M, código D4, mide 3.8 mm de alto)</td><td>470uF 6.3V</td><td>C76438 (polímero, 35 mΩ) <span class="e x">PENDIENTE</span></td></tr>
+  <tr><td>C24 · C25</td><td>Bulk de reserva, THT (v4.14): C24 en <code>3V3_MOD</code>, C25 en <code>VBB</code></td><td>Device:<wbr>C_<wbr>Polarized</td><td>Capacitor_<wbr>THT:<wbr>CP_<wbr>Radial_<wbr>D8.0mm_<wbr>P3.50mm, cuerpo por abajo</td><td>470uF 10V · 470uF 16V</td><td><b>DNP</b>: electrolítico low-ESR de 105 °C, Ø 8 mm, paso 3.5 mm; se compra aparte. Solo si E1 en la primera placa da Vmin &lt; 3.1 V <span class="e p">PROPUESTA</span></td></tr>
   <tr><td>R5 · R6 · C6</td><td>Divisor de batería</td><td>Device:<wbr>R · Device:<wbr>C</td><td>R_<wbr>0603 · C_<wbr>0603</td><td>100k · 100k · 100nF</td><td>C25803 · C14663</td></tr>
   <tr><td>TH1 · R29 · C18</td><td>NTC de placa y su divisor</td><td>Device:<wbr>Thermistor_<wbr>NTC · Device:<wbr>R · Device:<wbr>C</td><td>R_<wbr>0603 · R_<wbr>0603 · C_<wbr>0603</td><td>100k B3950 · 100k · 100nF</td><td>NTC: busca "NTC 0603 100k 3950" <span class="e x">PENDIENTE</span> · C25803 · C14663</td></tr>
 </table>
@@ -526,7 +530,7 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
 <h3>Interfaz (hoja 5_ui_test)</h3>
 <ul>
   <li><b>LED</b>: GPIO25 → 100 Ω → LED → GND <span class="e f">MAESTRO</span>. En el símbolo <code>Device:LED</code>, el triángulo apunta del ánodo (A) al cátodo (K): el cátodo va a GND. En la PCB, ponlo en una orilla, alineado con una ventanita o guía de luz del gabinete: si no se ve desde fuera, no sirve.</li>
-  <li><b>Buzzer pasivo</b> <span class="e f">DECIDIDO</span>: <b>poblado en las 4 unidades</b> (el Maestro 12.1 lo ponía solo en el hub). Además de los avisos del hub, ayuda a alinear los trípodes: pita al detectar (REQ-NF-04, instalar en ≤ 10 min). GPIO26 → 1 kΩ → base de un NPN, emisor a GND. Buzzer entre +3V3 y el colector, con diodo de rueda libre (cátodo a +3V3) si es magnético. <span class="e x">PENDIENTE</span>: elegir uno más grande que el MLT-5030 (≥ 12 mm, 2–4 kHz, de excitación externa). El gabinete lleva un orificio acústico con membrana impermeable o una pared delgada frente al buzzer. Criterio propuesto: se escucha a 15 m con ruido de entrenamiento.</li>
+  <li><b>Buzzer pasivo</b> <span class="e f">DECIDIDO</span>: <b>poblado en las 4 unidades</b> (el Maestro 12.1 lo ponía solo en el hub). Además de los avisos del hub, ayuda a alinear los trípodes: pita al detectar (REQ-NF-04, instalar en ≤ 10 min). GPIO26 → R26 (330 Ω desde v4.12) → base de un NPN, emisor a GND, y <b>R31 de 100 kΩ de la base a GND</b> (v4.13) para que no conduzca mientras el pin flota. <b>Firmware</b> <span class="e p">PROPUESTA</span>: el buzzer solo se maneja con LEDC (2048 Hz, 50 %) y en reposo el pin queda en BAJO; si se quedara en alto, la bobina pasaría 165–275 mA en directa (auditoría, sección 16). Buzzer entre +3V3 y el colector, con diodo de rueda libre (cátodo a +3V3) si es magnético. <span class="e x">PENDIENTE</span>: elegir uno más grande que el MLT-5030 (≥ 12 mm, 2–4 kHz, de excitación externa). El gabinete lleva un orificio acústico con membrana impermeable o una pared delgada frente al buzzer. Criterio propuesto: se escucha a 15 m con ruido de entrenamiento.</li>
   <li><b>Botones</b> (DNP en nodos) <span class="e f">MAESTRO</span>: GPIO13 y GPIO19 a GND, con 100 nF en paralelo. SW4, SW5, C16 y C17 sin poblar (A8); símbolo <code>SW_MEC_5G</code> como SW1 (v4.8).</li>
   <li><b>Header de programación J6</b> (DNP) <span class="e f">DECIDIDO</span>: huella de header 1×6 de 2.54 mm con <code>+3V3</code>, <code>GND</code>, <code>TXD0</code>, <code>RXD0</code>, <code>EN</code> e <code>IO0</code>. Es el plan B si el USB o el CH340C fallan: se suelda un header y se programa con un adaptador USB-serial o una DevKit. Gracias a R27 (sección 5), el adaptador externo se impone sobre el CH340C en <code>RXD0</code>. El auto-reset es de colector abierto, así que tampoco pelea en <code>EN</code> ni en <code>IO0</code>.</li>
   <li><b>Agujeros de montaje</b> <span class="e f">DECIDIDO</span>: H1–H4, símbolo <code>Mechanical:MountingHole</code>, huella <code>MountingHole:MountingHole_3.2mm_M3</code>. No llevan LCSC ni van en la BOM. Su posición se fija en la PCB; el gabinete se diseña alrededor de la placa.</li>
@@ -534,8 +538,8 @@ pre { font-family: "Noto Sans Mono", Consolas, monospace; font-size: 8.2pt; back
 <table class="piezas">
   <tr><th>Ref</th><th>Qué es</th><th>Símbolo</th><th>Huella</th><th>Valor</th><th>LCSC</th></tr>
   <tr><td>D4 · R25</td><td>LED indicador</td><td>Device:<wbr>LED · Device:<wbr>R</td><td>LED_<wbr>0603 · R_<wbr>0603</td><td>RED · 100</td><td>C2286 · C22775</td></tr>
-  <tr><td>BZ1</td><td>Buzzer (en las 4)</td><td>Device:<wbr>Buzzer</td><td>dash:<wbr>Buzzer_<wbr>Magnetic_<wbr>D12mm_<wbr>P6.5mm_<wbr>Fengming_<wbr>YS-MBZ12085C03R16_<wbr>C409843 (v4.12)</td><td>YS-MBZ12085C03R16</td><td>C409843 · magnético pasivo de 12 mm, 2048 Hz; pin 1 = + a <code>+3V3</code>. <b>Soldadura manual</b> (la hoja prohíbe la ola) <span class="e f">DECIDIDO</span></td></tr>
-  <tr><td>Q6 · R26</td><td>Driver del buzzer</td><td>Transistor_<wbr>BJT:<wbr>MMBT3904 · Device:<wbr>R</td><td>(la trae) · R_<wbr>0603</td><td>MMBT3904 · 330 (v4.12; era 1k)</td><td>C20526 · C23138</td></tr>
+  <tr><td>BZ1</td><td>Buzzer (en las 4)</td><td>Device:<wbr>Buzzer</td><td>dash:<wbr>Buzzer_<wbr>Magnetic_<wbr>D12mm_<wbr>P6.5mm_<wbr>Fengming_<wbr>YS-MBZ12085C03R16_<wbr>C409843 (v4.12)</td><td>YS-MBZ12085C03R16</td><td>C409843 · magnético pasivo de 12 mm, 2048 Hz; pin 1 = + a <code>+3V3</code>. <b>DNP: se suelda a mano</b> (la hoja prohíbe la ola; v4.13) <span class="e f">DECIDIDO</span></td></tr>
+  <tr><td>Q6 · R26 · R31</td><td>Driver del buzzer</td><td>Transistor_<wbr>BJT:<wbr>MMBT3904 · Device:<wbr>R</td><td>(la trae) · R_<wbr>0603</td><td>MMBT3904 · 330 (v4.12; era 1k) · 100k (v4.13, base a GND)</td><td>C20526 · C23138 · C25803</td></tr>
   <tr><td>D5</td><td>Rueda libre (si el buzzer es magnético)</td><td>Diode:<wbr>1N4148W</td><td>(la trae) Diode_<wbr>SMD:<wbr>D_<wbr>SOD-123</td><td>1N4148W</td><td>C81598 · Basic</td></tr>
   <tr><td>SW4 · SW5 · C16 · C17</td><td>Botones A y B (DNP)</td><td>Switch:<wbr>SW_<wbr>MEC_<wbr>5G · Device:<wbr>C</td><td>dash:<wbr> (como SW1) · C_<wbr>0603</td><td>BTN_A · BTN_B · 100nF</td><td>C318884 · C14663</td></tr>
   <tr><td>J6</td><td>Header de programación (DNP)</td><td>Connector_<wbr>Generic:<wbr>Conn_<wbr>01x06</td><td>Connector_<wbr>PinHeader_<wbr>2.54mm:<wbr>PinHeader_<wbr>1x06_<wbr>P2.54mm_<wbr>Vertical</td><td>PROG</td><td>sin LCSC (se suelda a mano si hace falta)</td></tr>

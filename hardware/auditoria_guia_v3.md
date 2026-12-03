@@ -417,3 +417,93 @@ El dibujo no marca cuál pata es el +. Estas piezas suelen traer un "+" impreso 
 ### Lo que esto no resuelve
 - El volumen en campo: 85 dB a 10 cm no garantizan que se escuche a 15 m. Se mide con el gabinete cerrado y el orificio acústico (pared izquierda, junto a BZ1).
 - La polaridad física de la pieza, que se verifica con la primera pieza en mano.
+
+## 17. Buzzer: R31 en la base de Q6 y BZ1 soldado a mano (2-dic-2026, guía v4.13; P1)
+
+Decisiones del usuario (2-dic-2026) sobre lo que la sección 16 dejó abierto:
+
+| Punto de la sección 16 | Decisión | Qué cambió |
+|---|---|---|
+| 2. Resistencia de la base de Q6 a GND | **Sí** | R31 de 100 kΩ, 0603, C25803 (Basic; la misma pieza de R1, R5, R6 y R29) |
+| Ensamblado de BZ1 | **A mano**; JLCPCB no lo monta | BZ1 con DNP en el esquemático y en la huella (`attr through_hole dnp`) |
+| 1. Regla de firmware (LEDC, pin en BAJO en reposo, duración máxima por nota) | Sin decidir; queda como PROPUESTA para el firmware de producto | Solo la nota de la hoja 5 y la guía |
+
+**R31, por qué 100 kΩ (estimado, con los números de la sección 16):** con el pin en alto, R31 se lleva VBE / 100 kΩ ≈ 0.95 V / 100 kΩ ≈ 10 µA de los ≥ 4.6 mA que da R26, un 0.2 %: la beta forzada sigue en ~11. Con el pin en alta impedancia, cualquier fuga hacia la base (del orden de µA o menos) deja menos de 0.1 V en la base, lejos de los ~0.6 V con los que el MMBT3904 empieza a conducir. Además, la pista de la base es larga: R26 está junto al módulo (114, 65.8) y Q6 junto al buzzer (116.5, 112), ~46 mm, y R31 la deja amarrada a GND en el extremo de Q6.
+
+**Esquemático (hoja 5, `ui_test`):** R31 vertical desde la unión de R26 con la base (57.15, 96.52) a GND. Nota nueva en inglés: *"R31 = 100k: holds Q6 off while GPIO26 floats."*; la de BZ1 agrega *"DNP at JLCPCB"*. De paso se separaron la referencia y el valor de R26, que se encimaban ("R26330"). ERC: 0 errores y las mismas 19 advertencias (A10). Netlist: `Net-(Q6-B)` = Q6.1, R26.2, R31.1; R31.2 en GND. Respaldo: `ui_test-antes-R31-2026-12-02.kicad_sch.bak`.
+
+**PCB:** `scripts_kicad/agregar_r31.py` (como `agregar_bz1.py`: toma la huella y las redes de la netlist). R31 en (120.0, 112.0) a 270°, en el hueco a la derecha de Q6 (libre hasta C23 en x 123.47 y U3 en y 114.7). La base de Q6 es su pad de arriba a la izquierda (115.56, 111.05), así que el pad 1 de R31 (base) queda arriba (120.0, 111.17) y la pista pasa por encima de Q6, entre su courtyard y el de C7; el pad 2 (GND) queda abajo, para una vía al plano In1. Referencia de serigrafía a la derecha del cuerpo (por defecto caía sobre el pad 3 de Q6 y sumaba un aviso). DRC (`--schematic-parity --refill-zones`): **0 errores de reglas, paridad 0**, 220 sin rutear (218 + los 2 de R31) y los mismos 135 avisos de serigrafía de la sección 15. Respaldo: `dash_nodo-antes-R31-2026-12-02.kicad_pcb.bak`. Plano regenerado (`export/dash_nodo_pcb_colocacion_plano.png`; R31 agregada a `colocacion_v3.py`); el render 3D no se regeneró (R31 es una 0603).
+
+**BZ1 DNP:** sale en la BOM exportada con "DNP", como R4 y R14. Al preparar los archivos de JLCPCB (paso 8 del camino a la orden) hay que quitar los DNP de la BOM y del CPL (`kicad-cli pcb export pos` tiene `--exclude-dnp`). Los buzzers se compran aparte en LCSC (C409843) junto con la orden. Al soldarlo: el + de la pieza al pad cuadrado (pad 1, `+3V3`), donde está el "+" de la serigrafía (sección 16).
+
+### Lo que esto no resuelve
+- La regla de firmware sigue sin decidir: R31 cubre el pin flotando, no el pin pegado en alto.
+- La polaridad física del buzzer y el volumen en campo (sección 16).
+
+## 18. Bulk del riel de 3.3 V sin E1: investigación (2-dic-2026; sin cambios todavía)
+
+El usuario necesita pedir la placa sin haber hecho E1. Aquí se junta lo que ya sabemos para fijar el bulk sin adivinar. **Todavía no cambia nada en el esquemático ni en la PCB**: la propuesta del final espera la decisión del usuario.
+
+### Lo que dicen las hojas (verificado)
+| Fuente | Dato |
+|---|---|
+| ESP32-WROOM-32E/UE v2.1, tabla 16 | TX 802.11b a 19.5 dBm: 239 mA promedio, **379 mA pico**; 802.11n MCS7: 258 mA pico. RX: 112 mA |
+| Misma hoja, tabla 14 | VDD33 de **3.0 a 3.6 V**; la fuente debe entregar **≥ 0.5 A** |
+| Misma hoja, figura 9 | En la aplicación típica, 22 µF + 0.1 µF en 3V3 y RC de 10 kΩ / 1 µF en EN (la placa ya los tiene: C11, C12, R15, C14) |
+| Espressif, *Schematic Checklist* (ESP32) | ≥ 10 µF a la entrada de alimentación, 0.1 µF junto a los pines; fuente de ≥ 500 mA. No pide un bulk grande |
+| TI SLVS916I, figura 22 | TPS63021 con la aplicación típica (3 × 22 µF, 1.5 µH, PWM forzado), VIN 4.2 V, escalón de **500 mA a 1.5 A**: la salida baja **~45 mV** (leído de la gráfica: 50 mV/div, 2 ms/div; la punta es angosta y podría ser algo más honda de lo que muestra la pantalla) |
+| TI SLVS916I, 8.2.2.3 | *"no upper limit for the output capacitance"*; más capacidad, menos caída en los transitorios |
+| TI SLVS916I, 7.4.1 y 7.3.2 | Arranque suave: el límite de corriente sube desde 400 mA mientras sube la salida. Con VIN < 2.3 V el límite de corriente baja; UVLO a 1.5 V |
+| DW01A (PUOLOP) | Sobredescarga a 2.50 ± 0.1 V; sobrecorriente a 150 ± 20 mV sobre el FS8205A |
+| SMD1206P150TF (RUILON) | Resistencia de 0.025 Ω mínima y 0.13 Ω máxima después de un disparo |
+| AO3401A (AOS) | R<sub>DS(on)</sub> < 85 mΩ a V<sub>GS</sub> = −2.5 V |
+
+### Lo que se concluye
+1. **El brownout del Exp. 0b no se traslada a esta placa.** El hub era una tarjeta de desarrollo alimentada por el USB de la laptop, con su propio regulador lineal. En la placa, el ESP32 se alimenta del TPS63021, que regula de 1.8 a 5.5 V a la entrada y entrega 2 A. La corrida 4 de E1 (celda + módulo TPS63020) era la única que se parecía a la placa. *Hipótesis, sin medir:* el bucle de 422 reinicios fue del USB y del regulador de la tarjeta (ya se sospechaba en el reporte del 0b).
+2. **El escalón real es chico.** El ESP32 pide ~0.4 A de pico (379 mA, más el sensor, el LED y el buzzer de 50 mA), contra el escalón de 1 A de la figura 22. Escalado linealmente (estimado), la caída con solo los cerámicos queda en ~20 mV. El margen hasta los 3.0 V es de 300 mV, y el detector de brownout del ESP32 (nivel por omisión, ~2.43 V; fuentes secundarias, no la hoja de Espressif) está todavía más abajo.
+3. **Qué hace el bulk y qué no.** Un paquete a 1 Mb/s dura milisegundos, y ningún capacitor razonable lo sostiene solo: lo entrega el regulador. El bulk solo cubre los primeros microsegundos, mientras el lazo del TPS63021 reacciona. Con 470 µF más los cerámicos (~35 µF efectivos, estimado con la pérdida por voltaje DC), para que caiga ≤ 100 mV con 0.45 A hay **~110 µs** de margen (t = C·ΔV/I). El lazo de un convertidor de 2.4 MHz reacciona en decenas de µs (estimado). **470 µF ya es varias veces lo necesario**, y la figura 22 muestra que el chip cumple incluso sin bulk. Subir a 1000 µF o más casi no cambia nada en régimen; solo hace más lento el arranque (~4 ms para cargar 0.54 mF con 0.4 A; con 1000 µF, ~9 ms, todavía dentro del RC de EN de ~10 ms).
+4. **El bulk de salida no carga a la celda al encender.** Se carga por el arranque suave del TPS63021 (empieza en 400 mA), no directo desde la batería. El que sí ve la celda al cerrar el interruptor es C19 (entrada).
+5. **El caso de riesgo real es la celda casi vacía.** Cadena de la celda al TPS63021 (estimado, máximos de hoja): celda ~0.1 Ω + FS8205A ~0.05 (sin dato en su hoja) + F1 0.13 + Q1 0.085 + Q7 0.085 + interruptor, cables y JST ~0.05 ≈ **0.5 Ω**. Con 0.45 A a 3.3 V y 85 % de eficiencia:
+   - celda a 3.0 V: ~0.58 A de entrada, VIN ≈ 2.7 V; bien.
+   - celda a 2.6 V: ~0.72 A, VIN ≈ 2.2 V, por debajo de 2.3 V, donde el TPS63021 baja su límite de corriente; sigue regulando hasta 1.8 V. El DW01A corta a 2.5 V de todos modos.
+
+   Ningún capacitor de salida arregla esto. Lo que ayuda es un bulk en la entrada (VBB), que con los ~0.5 Ω de la cadena forma un filtro: τ = 0.5 Ω × 47 µF ≈ 24 µs hoy, y con 470 µF ≈ 0.24 ms. Además, el firmware puede avisar por `VBAT_ADC` antes de llegar ahí.
+6. **Lo que más importa para no tener brownout ya no es el valor, es el ruteo:** el lazo de entrada y salida del TPS63021 corto (SLVS916I, layout), pistas anchas (clase Power) y vías al plano GND junto a C5, C11 y el pin 2 del módulo.
+
+### Propuesta (PROPUESTA, decisión del usuario)
+- **C5 se queda: 470 µF de polímero SMD (C76438), montado por JLCPCB.** Es el valor del Maestro y, según lo anterior, ya sobra margen.
+- **Pads THT de reserva, DNP, en paralelo:** C24 en `3V3_MOD` junto a C5 y C25 en `VBB` junto a C19. Huella radial de Ø 8 mm y paso de 3.5 mm (cabe 470–1000 µF / 6.3–16 V). **El cuerpo va por la cara de abajo**, que está vacía (se suelda desde arriba); arriba solo ocupan 2 pads. JLCPCB no los toca, así que la placa sigue con piezas en una sola cara. Si el primer prototipo muestra caídas, se sueldan sin quitar nada; si algo sale mal, un THT se desuelda fácil con cautín y malla.
+- **E1 pasa a la primera placa:** misma tabla de la guía (sección 8), midiendo en TP7 (`3V3_MOD`) y TP6, con la carga S3 y la celda a 3.0 V. Criterio propuesto: Vmin ≥ 3.1 V. Predicción (Claude, del punto 2): caída < 100 mV con celda llena. Si no cumple: primero C24, después C25; en firmware, bajar la potencia de TX.
+- **Firmware (sin costo):** `VBAT_ADC` para avisar con la celda baja; si hiciera falta, `esp_wifi_set_max_tx_power` y la tasa de ESP-NOW (el pico de 379 mA es de 802.11b a 19.5 dBm).
+
+### Fuentes
+- ESP32-WROOM-32E/UE v2.1 (`datasheets/3_esp32/`), tablas 14 y 16, figura 9.
+- TI SLVS916I rev. I (`datasheets/1_energia/`), figura 22, 7.3.2, 7.4.1, 8.2.2.3.
+- Espressif, *ESP32 Schematic Checklist*: https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html
+- Umbral del brownout (~2.43 V, nivel mínimo y por omisión en ESP32): foro de Espressif, https://www.esp32.com/viewtopic.php?t=4266 (secundaria).
+- JLCPCB, ensamblado THT a mano: +1 día y $3.5 + ~$0.017 por soldadura; piezas sin stock por compra global en 9–15 días: https://jlcpcb.com/help/article/pcb-assembly-faqs y https://jlcpcb.com/capabilities/pcb-assembly-capabilities
+
+## 19. C24 y C25: bulk THT de reserva (2-dic-2026, guía v4.14; P1)
+
+**Decisión del usuario (2-dic-2026):** se aplica la propuesta de la sección 18. C5 se queda en 470 µF SMD (montado por JLCPCB) y se agregan dos lugares THT de reserva, DNP. No se pasa nada más a THT: JLCPCB ensambla todo como estaba.
+
+| Ref | Red | En paralelo con | Valor de referencia | Huella |
+|---|---|---|---|---|
+| C24 | `3V3_MOD` (pad 1, +) / GND | C5 y el pin 2 de U6 | 470 µF 10 V | `Capacitor_THT:CP_Radial_D8.0mm_P3.50mm` |
+| C25 | `VBB` (pad 1, +) / GND | C19 y los VIN de U2 | 470 µF 16 V (VBB llega a 5.5 V con USB; máx. absoluto del TPS63021: 7 V) | la misma |
+
+El valor es de referencia: como son DNP, se compra lo que pida la medición. Pieza: electrolítico low-ESR de 105 °C, Ø 8 mm, paso 3.5 mm, ≥ 10 V (C24) y ≥ 16 V (C25).
+
+**Esquemático (hoja `1_power`):** `scripts_kicad/agregar_c24_c25_sch.py` clona C5 con su GND y su etiqueta. C24 queda a la derecha de C5 con la etiqueta `3V3_MOD`; C25 queda debajo de C19 con la etiqueta global `VBB` (a la derecha de C19 no hay lugar en la hoja). Lleva una nota en inglés con la condición para soldarlos. ERC: 0 errores y las mismas 19 advertencias. Netlist: `3V3_MOD` = C24.1, C5.1, U6.2; `VBB` = C25.1, C19.1, U2.10–13. Respaldo: `energy-antes-C24C25-2026-12-02.kicad_sch.bak`.
+
+**PCB:** `scripts_kicad/agregar_c24_c25_pcb.py`. Las dos huellas van **volteadas a B.Cu**: el cuerpo queda abajo (la cara de abajo estaba vacía) y arriba solo los dos pads, que se sueldan desde arriba. Los lugares se buscaron con un barrido (pads fuera de los courtyards de arriba, círculo de courtyard de R 4.25 mm libre de pasantes y de los tornillos). Con el margen normal salían junto a C5 (107.2, 62) y bajo los pads de U6 (123.45, 72.45), pero a ~0.7–0.9 mm de cobre a cobre, demasiado poco para soldar a mano. Se repitió con **1 mm de holgura extra**:
+- C24: pads en (113.2, 68.45) `3V3_MOD` y (113.2, 71.95) GND, entre R26/TP14 y U6; a ~10 mm de C5.
+- C25: pads en (124.45, 91.45) `VBB` y (127.95, 91.45) GND, debajo de C20–C22, cerca de los VIN de U2; a ~13 mm de C19.
+
+Para un bulk esa distancia no importa: actúa en decenas de µs, no en los MHz del convertidor (los cerámicos C2, C3 y C20–C22 se quedan pegados a U2). DRC (`--schematic-parity --refill-zones`): **0 errores, paridad 0**, 222 sin rutear (+4) y los mismos 135 avisos de serigrafía. El planificador solo modela la cara de arriba: C24 y C25 le salen como "sin colocar"; el plano no cambia. Respaldo: `dash_nodo-antes-C24C25-2026-12-02.kicad_pcb.bak`.
+
+**Para el gabinete:** un electrolítico de Ø 8 × 11.5 mm por abajo pide **≥ 13 mm libres bajo la placa** (separadores M3 de esa altura), o bien una pieza más baja (Ø 8 × 7–9 mm), o doblar las patas para que quede acostado.
+
+**Al soldarlos:** el + al pad cuadrado (pad 1); en la serigrafía de abajo va el "+" y la mitad sombreada marca el −. En la pasada de serigrafía (paso 6) agregar arriba "C24 +" y "C25 +" junto al pad 1.
+
+**E1 pasa a la primera placa** (sección 18): carga S3, punta en TP7 (`3V3_MOD`) con la tierra corta, celda llena y celda a ~3.0 V. Criterio propuesto: Vmin ≥ 3.1 V. Si no cumple: soldar C24; si sigue, C25; después, potencia de TX en el firmware. La predicción se escribe en `docs/ESTADO.md` antes de medir.

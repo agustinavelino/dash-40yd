@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>\\wsl.localhost\FedoraLinux-43\home\aagus\dev\dash\hardware\dash_nodo\dash_nodo.kicad_sch</source>
-    <date>2026-12-02T01:13:57</date>
+    <date>2026-12-02T09:07:27</date>
     <tool>Eeschema 10.0.3</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -380,6 +380,58 @@
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/1_power/" tstamps="/809a47fa-4ace-4f06-b0a2-ad9f219396d3/"/>
       <tstamps>60743290-45a4-4b0d-8e93-699caf50800e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C24">
+      <value>470uF 10V</value>
+      <footprint>Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</footprint>
+      <description>Polarized capacitor</description>
+      <fields>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="Sheetname" value="1_power"/>
+      <property name="Sheetfile" value="energy.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/1_power/" tstamps="/809a47fa-4ace-4f06-b0a2-ad9f219396d3/"/>
+      <tstamps>59d39732-3abb-42f8-a656-bdac996212fe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C25">
+      <value>470uF 16V</value>
+      <footprint>Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</footprint>
+      <description>Polarized capacitor</description>
+      <fields>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="Sheetname" value="1_power"/>
+      <property name="Sheetfile" value="energy.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/1_power/" tstamps="/809a47fa-4ace-4f06-b0a2-ad9f219396d3/"/>
+      <tstamps>4efce8bd-2cb6-4b03-9f34-b126c9a4db99</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2208,6 +2260,7 @@
       <libsource lib="Device" part="Buzzer" description="Buzzer, polarized"/>
       <property name="Sheetname" value="5_ui_test"/>
       <property name="Sheetfile" value="ui_test.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="quartz resonator ceramic"/>
       <property name="ki_fp_filters" value="*Buzzer*"/>
       <sheetpath names="/5_ui_test/" tstamps="/22c5bf6d-f893-4d27-ae2c-01d1ecea3dd8/"/>
@@ -2514,6 +2567,31 @@
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/5_ui_test/" tstamps="/22c5bf6d-f893-4d27-ae2c-01d1ecea3dd8/"/>
       <tstamps>81f4286e-b7fe-4aca-bd8e-91ad5a6ef978</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R31">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Sheetname" value="5_ui_test"/>
+      <property name="Sheetfile" value="ui_test.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/5_ui_test/" tstamps="/22c5bf6d-f893-4d27-ae2c-01d1ecea3dd8/"/>
+      <tstamps>7344e5fe-5a0f-4104-a69e-84c2c913b48e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3616,6 +3694,7 @@
       <node ref="C11" pin="1" pintype="passive"/>
       <node ref="C12" pin="1" pintype="passive"/>
       <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C24" pin="1" pintype="passive"/>
       <node ref="C5" pin="1" pintype="passive"/>
       <node ref="R14" pin="2" pintype="passive"/>
       <node ref="R15" pin="1" pintype="passive"/>
@@ -3686,6 +3765,8 @@
       <node ref="C21" pin="2" pintype="passive"/>
       <node ref="C22" pin="2" pintype="passive"/>
       <node ref="C23" pin="2" pintype="passive"/>
+      <node ref="C24" pin="2" pintype="passive"/>
+      <node ref="C25" pin="2" pintype="passive"/>
       <node ref="C3" pin="2" pintype="passive"/>
       <node ref="C4" pin="1" pintype="passive"/>
       <node ref="C5" pin="2" pintype="passive"/>
@@ -3707,6 +3788,7 @@
       <node ref="R24" pin="2" pintype="passive"/>
       <node ref="R28" pin="2" pintype="passive"/>
       <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R31" pin="2" pintype="passive"/>
       <node ref="R6" pin="2" pintype="passive"/>
       <node ref="R7" pin="2" pintype="passive"/>
       <node ref="R8" pin="2" pintype="passive"/>
@@ -3832,6 +3914,7 @@
     <net code="32" name="Net-(Q6-B)" class="Default">
       <node ref="Q6" pin="1" pinfunction="B_1" pintype="input"/>
       <node ref="R26" pin="2" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
     </net>
     <net code="33" name="Net-(U1-CS)" class="Default">
       <node ref="R3" pin="1" pintype="passive"/>
@@ -3955,6 +4038,7 @@
     <net code="56" name="VBB" class="Default">
       <node ref="C19" pin="1" pintype="passive"/>
       <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C25" pin="1" pintype="passive"/>
       <node ref="C3" pin="1" pintype="passive"/>
       <node ref="J7" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="R4" pin="2" pintype="passive"/>

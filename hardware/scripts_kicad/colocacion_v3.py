@@ -40,6 +40,7 @@ P={
 'C16':(133.0,121.0,90),'C17':(131.5,106.0,0),
 'J6':(148.1,84.0,0),
 'Q6':(116.5,112.0,0),'D5':(116.5,116.0,0),
+'R31':(120.0,112.0,270),  # 100 k de la base de Q6 a GND (2-dic-2026, auditoria 17); pad 1 (base) arriba
 'BZ1':(107.0,112.0,0),  # buzzer magnetico C409843, centro de la antigua reserva; pad 1 (+3V3) a la izquierda
 }
 tp_e=['TP1','TP2','TP3','TP4','TP5','TP6','TP7','TP8','TP9']
